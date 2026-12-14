@@ -860,6 +860,46 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .seg-p.run i::after{animation-duration:var(--dur,6s)!important}
 }
+/* v0.15 focus orbit (pomodoro) */
+.po-panel{gap:16px;margin-top:10px}
+.po-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.po-head .hint{margin-left:auto}
+.po-logo{width:40px;height:40px;flex:none}
+.po-title h3{margin:0}.po-title .eyebrow{margin:0}
+.po-body{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;align-items:center}
+@media (max-width:640px){.po-body{grid-template-columns:minmax(0,1fr)}.po-head .hint{margin-left:0;flex-basis:100%}}
+.po-dial{position:relative;width:100%;max-width:260px;aspect-ratio:1;justify-self:center}
+.po-dial svg{display:block;width:100%;height:100%}
+.po-dial .po-track{fill:none;stroke:rgba(160,175,255,.22);stroke-width:2;stroke-dasharray:2 6}
+.po-dial .po-arc{fill:none;stroke:var(--pc);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+.po-dial .po-moon{fill:var(--pc);filter:drop-shadow(0 0 6px var(--pc))}
+.po-dial .po-moon-core{fill:#fff;opacity:.85}
+.po-mid{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;color:#E6EAF7;text-align:center;pointer-events:none}
+.po-ph{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pc)}
+.po-dg{font-family:var(--f-mono);font-size:44px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.po-dg.paused{opacity:.55}
+.po-for{font-size:12px;color:#A9B2D3;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.po-side{display:grid;gap:14px;align-content:center;min-width:0}
+.po-rounds{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.po-rounds svg{width:30px;height:30px}
+.po-rounds .cur{animation:po-pulse 2s ease-in-out infinite}
+@keyframes po-pulse{50%{opacity:.45}}
+.po-today{font-size:13px;color:var(--muted)}
+.po-btns{display:flex;gap:8px;flex-wrap:wrap}
+.po-field{display:grid;gap:6px;font-size:13px;font-weight:600}
+.po-field select{font:inherit;font-weight:500;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);max-width:340px}
+.po-adj{border:1px solid var(--line);border-radius:14px;padding:10px 14px;background:var(--bg)}
+.po-adj summary{cursor:pointer;font-weight:600;font-size:14px}
+.po-adj[open] summary{margin-bottom:10px}
+.po-presets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.po-presets .on{border-color:var(--accent);background:var(--accent-soft)}
+.po-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:480px){.po-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.po-nums label{display:grid;gap:4px;font-size:12px;color:var(--muted);font-weight:600}
+.po-nums input{font:inherit;font-family:var(--f-mono);font-size:15px;color:var(--ink);padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--surface);width:100%;box-sizing:border-box}
+.po-auto{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:10px}
+.po-done{padding:10px 12px;border-radius:12px;background:var(--good-soft);color:var(--good);font-weight:700;font-size:14px}
+@media (prefers-reduced-motion: reduce){.po-rounds .cur{animation:none}.po-dial .po-arc{transition:none}}
 </style>
 
 <header class="topbar">
@@ -1220,6 +1260,8 @@ function normalizePlan(p) {
   if (!/^\d{4}-\d\d-\d\d$/.test(p.shields.since || '')) p.shields.since = dkey(new Date());  // shields only cover days from the update onward
   p.galaxySeen = Number.isFinite(p.galaxySeen) ? p.galaxySeen : null;
   p.reportSeen = typeof p.reportSeen === 'string' ? p.reportSeen : '';
+  // v0.15: focus orbit (pomodoro) settings and the running cycle
+  p.pomo = normPomo(p.pomo);
   if (p.active && !p.habits.find(h => h.id === p.active.habitId)) p.active = null;
   return p;
 }
@@ -2252,6 +2294,181 @@ function applyNudgeChrome() {
   if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.querySelector('.nb-state').textContent = on ? 'On' : 'Off'; }
 }
 
+/* ---------- v0.15 focus orbit (pomodoro): focus, short break, repeat for a few rounds, then an optional long break.
+   State lives in S.plan.pomo; while a focus phase runs for a habit, the normal habit timer runs too (marked active.pomo),
+   so focus minutes count toward that habit exactly like Start/Stop. ---------- */
+const POMO_PRESETS = [[25, 5], [50, 10], [15, 3]];
+const POMO_COLOR = {focus: '#8191FF', break: '#5ED6C1', long: '#FFD27A'};
+const POMO_NAME = {focus: 'Focus', break: 'Short break', long: 'Long break'};
+const POMO_LATE = 90;   // seconds: if Orbit was asleep longer than this past a phase's end, wait for you before the next phase
+const POMO_ICON = `<svg class="po-logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16.5" fill="none" stroke="var(--line)" stroke-width="2.2"/><path d="M20 3.5A16.5 16.5 0 0 1 36.2 23" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="20" r="7.2" fill="var(--accent)"/><ellipse cx="20" cy="20" rx="11.5" ry="3.6" fill="none" stroke="var(--gold)" stroke-width="1.6" transform="rotate(-24 20 20)"/><circle cx="36.2" cy="23" r="3.2" fill="var(--gold)"/></svg>`;
+function normPomo(PO) {
+  PO = PO && typeof PO === 'object' ? PO : {};
+  const n = (v, a, b, d) => { v = Math.round(+v); return Number.isFinite(v) ? clamp(v, a, b) : d; };
+  const r = PO.run && POMO_NAME[PO.run.phase] || (PO.run && PO.run.phase === 'done') ? PO.run : null;
+  return {focus: n(PO.focus, 1, 180, 25), brk: n(PO.brk, 1, 60, 5), long: n(PO.long, 0, 60, 15), rounds: n(PO.rounds, 1, 12, 4),
+    hid: typeof PO.hid === 'string' ? PO.hid : '', auto: PO.auto !== false, run: r,
+    done: PO.done && typeof PO.done.k === 'string' ? {k: PO.done.k, n: +PO.done.n || 0} : {k: '', n: 0}};
+}
+const pomo = () => S.plan.pomo || (S.plan.pomo = normPomo());
+const pomoLen = ph => { const P = pomo(); return (ph === 'focus' ? P.focus : ph === 'long' ? P.long : P.brk) * 60; };
+function pomoLeft(now = new Date()) {
+  const r = pomo().run; if (!r || r.phase === 'done') return 0;
+  return r.left != null ? r.left : Math.max(0, (new Date(r.endsAt) - now) / 1000);
+}
+const pomoHabits = now => S.plan.habits.filter(h => activeOn(h, dkey(now)) && !pausedOn(h, dkey(now)));
+// start/stop the linked habit timer (without moving focus or scrolling the page)
+function pomoHabitOn(at) {
+  const r = pomo().run, h = r && r.hid && habit(r.hid); if (!h) return;
+  const a = S.plan.active;
+  if (a && a.habitId === h.id && !a.forDay) return;    // already timing this habit: leave it as it is
+  if (a) stopTimer(false);
+  S.plan.paused = null;
+  S.plan.active = {habitId: h.id, startedAt: at.toISOString(), pomo: true};
+  armGoal();
+}
+function pomoHabitOff(at) {
+  const a = S.plan.active;
+  if (a && a.pomo && a.habitId === (pomo().run || {}).hid) stopTimer(false, at);
+}
+function pomoBegin(phase, round, at, wait) {
+  const P = pomo(), hid = P.run ? P.run.hid : P.hid, len = pomoLen(phase);
+  P.run = {phase, round, hid, endsAt: new Date(+at + len * 1000).toISOString(), left: wait ? len : null, wait: !!wait};
+  if (phase === 'focus' && !wait) pomoHabitOn(at);
+}
+function pomoNext(r) {
+  const P = pomo();
+  if (r.phase === 'focus') return r.round >= P.rounds ? (P.long > 0 ? ['long', r.round] : null) : ['break', r.round];
+  if (r.phase === 'break') return ['focus', r.round + 1];
+  return null;
+}
+// end the current phase at time `end`; natural = it ran out (not skipped)
+function pomoAdvance(end, natural, late) {
+  const P = pomo(), r = P.run; if (!r || r.phase === 'done') return;
+  if (r.phase === 'focus') {
+    pomoHabitOff(end);
+    if (natural) { const k = dkey(end); P.done = P.done.k === k ? {k, n: P.done.n + 1} : {k, n: 1}; }
+  }
+  const nx = pomoNext(r);
+  if (!nx) { P.run = {phase: 'done', round: r.round, hid: r.hid}; }
+  else pomoBegin(nx[0], nx[1], end, late || !P.auto);
+  if (natural) {
+    const h = r.hid && habit(r.hid);
+    const msg = !nx ? ['All rounds done', 'You finished ' + r.round + ' focus round' + (r.round === 1 ? '' : 's') + '. Time for a real rest.']
+      : r.phase === 'focus' ? ['Focus round ' + r.round + ' done', (nx[0] === 'long' ? 'Long break: ' + P.long : 'Break: ' + P.brk) + ' min. Stand up and stretch.']
+      : ['Break over', 'Round ' + nx[1] + ' of ' + P.rounds + ': ' + P.focus + ' min of focus' + (h ? ' on ' + h.name : '') + '.'];
+    Snd.play(r.phase === 'focus' ? 'bell' : 'chime');
+    if (document.hidden) notify(msg[0], msg[1], 'pomo'); else toast(msg[0] + '. ' + msg[1]);
+  }
+}
+function pomoSave(render = true) { Store.savePlan(); if (render && !$('#view-planner').hidden) renderPlanner(); }
+const pomoAct = {
+  start() { Snd.unlock(); const P = pomo(); P.run = null; pomoBegin('focus', 1, new Date()); pomoSave(); focusKey('po-pause'); },
+  go() { Snd.unlock(); const r = pomo().run; if (!r || !r.wait) return; pomoBegin(r.phase, r.round, new Date()); pomoSave(); focusKey('po-pause'); },
+  pause() {
+    const r = pomo().run, now = new Date(); if (!r || r.left != null) return;
+    r.left = pomoLeft(now); if (r.phase === 'focus') pomoHabitOff(now);
+    pomoSave(); focusKey('po-resume');
+  },
+  resume() {
+    Snd.unlock(); const r = pomo().run, now = new Date(); if (!r || r.left == null) return;
+    r.endsAt = new Date(+now + r.left * 1000).toISOString(); r.left = null; r.wait = false;
+    if (r.phase === 'focus') pomoHabitOn(now);
+    pomoSave(); focusKey('po-pause');
+  },
+  skip() { const r = pomo().run; if (!r) return; pomoAdvance(new Date(), false); pomoSave(); focusKey(pomo().run && pomo().run.phase !== 'done' ? (pomo().run.wait ? 'po-go' : 'po-pause') : 'po-start'); },
+  reset() { const P = pomo(); if (P.run && P.run.phase === 'focus' && P.run.left == null) pomoHabitOff(new Date()); P.run = null; document.title = 'Orbit Habit Planner'; pomoSave(); focusKey('po-start'); },
+};
+function pomoTick(now) {
+  const P = S.plan.pomo, r = P && P.run; if (!r || r.phase === 'done') return;
+  if (r.left == null && now >= new Date(r.endsAt)) {
+    const end = new Date(r.endsAt);
+    pomoAdvance(end, true, (now - end) / 1000 > POMO_LATE);
+    // a break that already ran out while Orbit was asleep: catch up again next tick
+    pomoSave();
+    return;
+  }
+  if (r.left == null) document.title = fmtClock(pomoLeft(now)) + ' · ' + (r.phase === 'focus' ? 'Focus' : 'Break') + ' · Orbit';
+  pomoPaint(now);
+}
+// the dial: a dark sky, a dotted orbit, and a moon that travels the orbit as the phase goes by
+const PO_R = 92, PO_C = 2 * Math.PI * PO_R;
+function pomoGeom(now) {
+  const r = pomo().run, ph = r && r.phase !== 'done' ? r.phase : 'focus';
+  const len = r && r.phase !== 'done' ? pomoLen(ph) : 1, left = r && r.phase !== 'done' ? pomoLeft(now) : (r ? 0 : len);
+  const frac = clamp(1 - left / len, 0, 1), ang = (frac * 360 - 90) * Math.PI / 180;
+  return {ph, left, frac, mx: 110 + PO_R * Math.cos(ang), my: 110 + PO_R * Math.sin(ang)};
+}
+function pomoPaint(now) {
+  const g = pomoGeom(now), d = $('#po-dg'); if (!d) return;
+  d.textContent = fmtClock(g.left);
+  const a = $('#po-arc'); if (a) a.setAttribute('stroke-dashoffset', PO_C * (1 - g.frac));
+  const m = $('#po-moon'); if (m) m.setAttribute('transform', `translate(${g.mx.toFixed(2)} ${g.my.toFixed(2)})`);
+}
+const PO_STARS = (() => { let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280; return Array.from({length: 34}, () => [rnd() * 220, rnd() * 220, rnd() * 1.1 + .3, rnd() * .6 + .25]); })();
+function pomoDialHTML(now) {
+  const P = pomo(), r = P.run, g = pomoGeom(now), done = r && r.phase === 'done';
+  const h = r ? r.hid && habit(r.hid) : P.hid && habit(P.hid);
+  const color = done ? '#45C88F' : POMO_COLOR[g.ph];
+  const label = !r ? 'Ready' : done ? 'Complete' : POMO_NAME[g.ph] + (g.ph === 'focus' ? ` · ${r.round}/${P.rounds}` : '');
+  const sub = g.ph === 'focus' && !done ? (h ? 'for ' + esc(h.name) : 'just focus') : !r ? (h ? 'for ' + esc(h.name) : 'just focus') : done ? 'well done' : 'rest your eyes';
+  const stars = PO_STARS.map(([x, y, rr, o]) => (x - 110) ** 2 + (y - 110) ** 2 < 108 ** 2 ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(2)}" fill="#fff" opacity="${o.toFixed(2)}"/>` : '').join('');
+  return `<div class="po-dial" style="--pc:${color}" role="img" aria-label="${esc(label)}, ${fmtClock(g.left)} left">
+    <svg viewBox="0 0 220 220" aria-hidden="true"><defs><radialGradient id="po-sky" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#1D2257"/><stop offset="1" stop-color="#080B1E"/></radialGradient></defs>
+      <circle cx="110" cy="110" r="108" fill="url(#po-sky)"/>${stars}
+      <circle class="po-track" cx="110" cy="110" r="${PO_R}"/>
+      <circle class="po-arc" id="po-arc" cx="110" cy="110" r="${PO_R}" stroke-dasharray="${PO_C.toFixed(2)}" stroke-dashoffset="${(PO_C * (1 - g.frac)).toFixed(2)}" transform="rotate(-90 110 110)"/>
+      <g id="po-moon" transform="translate(${g.mx.toFixed(2)} ${g.my.toFixed(2)})"><circle class="po-moon" r="8"/><circle class="po-moon-core" r="3" cx="-2" cy="-2"/></g>
+    </svg>
+    <div class="po-mid"><div class="po-ph">${esc(label)}</div><div class="po-dg ${r && r.left != null ? 'paused' : ''}" id="po-dg">${fmtClock(g.left)}</div><div class="po-for">${sub}</div></div>
+  </div>`;
+}
+function pomoRoundsHTML() {
+  const P = pomo(), r = P.run, n = P.rounds;
+  const done = i => r && (r.phase === 'done' || i < r.round || (i === r.round && r.phase !== 'focus'));
+  return `<div class="po-rounds" aria-label="Rounds">${Array.from({length: n}, (_, j) => {
+    const i = j + 1, d = done(i), cur = r && r.phase === 'focus' && i === r.round && !r.wait;
+    return `<svg viewBox="0 0 30 30" class="${cur ? 'cur' : ''}" aria-label="Round ${i}${d ? ', done' : cur ? ', now' : ''}"><circle cx="15" cy="15" r="7" fill="${d || cur ? POMO_COLOR.focus : 'none'}" stroke="${POMO_COLOR.focus}" stroke-width="1.6"/><ellipse cx="15" cy="15" rx="12.5" ry="3.8" fill="none" stroke="${d ? '#FFD27A' : 'var(--line)'}" stroke-width="1.4" transform="rotate(-24 15 15)"/></svg>`;
+  }).join('')}</div>`;
+}
+function pomoHTML(now) {
+  const P = pomo(), r = P.run, hs = pomoHabits(now), today = P.done.k === dkey(now) ? P.done.n : 0;
+  const preset = POMO_PRESETS.findIndex(([f, b]) => f === P.focus && b === P.brk);
+  const running = r && r.phase !== 'done';
+  let btns;
+  if (!r) btns = `<button class="btn primary" data-act="pomo-start" data-fk="po-start">${ICON.play} Start focus</button>`;
+  else if (r.phase === 'done') btns = `<button class="btn primary" data-act="pomo-start" data-fk="po-start">${ICON.play} Start again</button><button class="btn" data-act="pomo-reset" data-fk="po-reset">Close</button>`;
+  else if (r.wait) btns = `<button class="btn primary" data-act="pomo-go" data-fk="po-go">${ICON.play} Start ${r.phase === 'focus' ? 'round ' + r.round : POMO_NAME[r.phase].toLowerCase()}</button><button class="btn" data-act="pomo-skip" data-fk="po-skip">Skip</button><button class="btn ghost" data-act="pomo-reset" data-fk="po-reset">Stop</button>`;
+  else btns = (r.left != null ? `<button class="btn primary" data-act="pomo-resume" data-fk="po-resume">${ICON.play} Resume</button>` : `<button class="btn" data-act="pomo-pause" data-fk="po-pause">Pause</button>`)
+    + `<button class="btn" data-act="pomo-skip" data-fk="po-skip" title="${r.phase === 'focus' ? 'End this focus round now and take the break' : 'End the break now'}">${r.phase === 'focus' ? 'Skip to break' : 'Skip break'}</button><button class="btn ghost" data-act="pomo-reset" data-fk="po-reset">Stop</button>`;
+  const hsel = running ? (r.hid && habit(r.hid) ? `<p class="po-today">Focus time counts toward <b>${esc(habit(r.hid).name)}</b>.</p>` : '')
+    : `<label class="po-field">Count focus time toward
+      <select id="po-hid" data-fk="po-hid"><option value="">Nothing, just focus</option>${hs.map(h => `<option value="${h.id}" ${h.id === P.hid ? 'selected' : ''}>${esc(h.name)}</option>`).join('')}</select></label>`;
+  return `<div class="po-head">${POMO_ICON}<div class="po-title"><p class="eyebrow">Focus orbit</p><h3>Pomodoro</h3></div>
+      <span class="hint">${P.focus} min focus · ${P.brk} min break · ${P.rounds} round${P.rounds === 1 ? '' : 's'}${P.long ? ' · ' + P.long + ' min long break' : ''}</span></div>
+    <div class="po-body">${pomoDialHTML(now)}
+      <div class="po-side">
+        ${r && r.phase === 'done' ? `<div class="po-done">All ${r.round} round${r.round === 1 ? '' : 's'} done. Your moon made it all the way around.</div>` : ''}
+        <div>${pomoRoundsHTML()}<p class="po-today">${today ? `${today} focus round${today === 1 ? '' : 's'} today` : 'A planet lights up for every round you finish.'}</p></div>
+        ${hsel}
+        <div class="po-btns">${btns}</div>
+        <details class="po-adj" ${POMO_ADJ_OPEN ? 'open' : ''}><summary data-act="pomo-adj">Adjust lengths</summary>
+          <div class="po-presets">${POMO_PRESETS.map(([f, b], i) => `<button class="btn sm ${i === preset ? 'on' : ''}" data-act="pomo-preset" data-v="${i}">${f} / ${b}</button>`).join('')}</div>
+          <div class="po-nums">
+            <label>Focus (min)<input type="number" id="po-focus" min="1" max="180" value="${P.focus}" inputmode="numeric"></label>
+            <label>Break (min)<input type="number" id="po-brk" min="1" max="60" value="${P.brk}" inputmode="numeric"></label>
+            <label>Rounds<input type="number" id="po-rounds" min="1" max="12" value="${P.rounds}" inputmode="numeric"></label>
+            <label>Long break (min)<input type="number" id="po-long" min="0" max="60" value="${P.long}" inputmode="numeric"></label>
+          </div>
+          <label class="po-auto"><input type="checkbox" id="po-auto" ${P.auto ? 'checked' : ''}> Start the next phase by itself</label>
+          <p class="hint" style="margin-top:6px">${running ? 'Changes apply from the next phase. ' : ''}Long break 0 means no long break at the end.</p>
+        </details>
+      </div>
+    </div>`;
+}
+let POMO_ADJ_OPEN = false;
+function renderPomo() { const p = $('#pomo-panel'); if (p) p.innerHTML = pomoHTML(new Date()); }
+
 /* ---------- timer ---------- */
 function startTimer(hid, forDay) {
   Snd.unlock();
@@ -2281,17 +2498,17 @@ function resumeTimer() {
   if (pz.mini) { S.plan.active.mini = true; S.plan.active.miniDone = !!pz.miniDone; }
   S.plan.paused = null; armGoal(); Store.savePlan(); renderPlanner(); focusKey('pause-panel');
 }
-function stopTimer(render = true) {
+function stopTimer(render = true, end) {
   const a = S.plan.active;
   if (!a) { if (S.plan.paused) { const hid = S.plan.paused.habitId; S.plan.paused = null; Store.savePlan(); document.title = 'Orbit Habit Planner'; if (render) { renderPlanner(); focusKey('start-' + hid); } } return; }
-  logSegment(a);
+  logSegment(a, end);
   S.plan.active = null; S.plan.paused = null; S.goalArm = null; Store.savePlan();
   document.title = 'Orbit Habit Planner';
   if (render) { renderPlanner(); focusKey('start-' + a.habitId); }
 }
 // Write the running segment into the day logs (exact to 0.1 s).
-function logSegment(a) {
-  const st = new Date(a.startedAt), now = new Date(); const changed = new Set();
+function logSegment(a, end) {
+  const st = new Date(a.startedAt), now = end && end < new Date() ? new Date(end) : new Date(); const changed = new Set();
   const put = (k, sec) => { const mk = k.slice(0, 7); const m = S.logs[mk] || (S.logs[mk] = {days: {}}); m.days = m.days || {}; const day = m.days[k] || (m.days[k] = {}); day[a.habitId] = Math.round(((day[a.habitId] || 0) + sec) * 10) / 10; changed.add(mk); };
   if (a.forDay) {
     const sec = (now - st) / 1000; if (sec > 0) put(a.forDay, sec);
@@ -2344,8 +2561,9 @@ function tick() {
       }
     }
   }
+  if (S.loaded) { try { pomoTick(now); } catch (e) { console.error(e); } }
   if (S.loaded && now.getSeconds() % 15 === 0) { try { checkReminders(now); } catch (e) {} }
-  if (now.getSeconds() === 0 && !S.plan.active && S.loaded && !$('#view-planner').hidden && !(document.activeElement && document.activeElement.id === 'inbox-in')) renderPlanner();
+  if (now.getSeconds() === 0 && !S.plan.active && S.loaded && !$('#view-planner').hidden && !(document.activeElement && (document.activeElement.id === 'inbox-in' || document.activeElement.closest('#pomo-panel')))) renderPlanner();
 }
 
 /* ---------- reminders: a notification when a daily time slot starts (works while Orbit is open, even in the background) ---------- */
@@ -2516,6 +2734,7 @@ function renderPlanner() {
         ${archHTML}
         ${hs.length ? `<div class="panel gx-panel" id="gx-panel">${galaxyPanelHTML(now)}</div>` : ''}
         ${hs.length ? `<div class="panel hist-panel" id="hist-panel">${historyPanelHTML(now)}</div>` : ''}
+        <section class="panel po-panel" id="pomo-panel" aria-label="Pomodoro focus timer">${pomoHTML(now)}</section>
       </section>
       <aside class="aside">
         <div class="panel" id="timer-panel">${timerHTML(now)}</div>
@@ -3389,6 +3608,7 @@ function goSlide(i) {
 /* ---------- about: developer log (shared, editors post) ---------- */
 /* Developer log for the GitHub version: add a new entry at the top of this list, then commit. */
 const DEVLOG = [
+  {"id": "v0-15-focus-orbit", "kind": "Feature", "version": "v0.15", "createdAt": "2026-12-14T16:00:00.000Z", "title": "Focus orbit: a pomodoro timer", "body": "A new Focus orbit panel at the bottom of the planner helps you work in rounds.\n• Press Start focus: 25 minutes of focus, then a 5 minute break, repeated for 4 rounds, with a 15 minute long break at the end. A small moon travels around its orbit as each phase goes by, and a planet lights up for every round you finish.\n• Choose a habit under \"Count focus time toward\" and its timer runs during every focus round, so the minutes count toward that habit just like Start and Stop (goals, celebrations and streaks included). Breaks don't count. Or pick \"Nothing, just focus\".\n• Pause, Skip to break, or Stop at any time. A bell rings when a focus round ends and a chime when a break ends, with a notification if Orbit is in the background and notifications are on.\n• Adjust lengths: pick 25 / 5, 50 / 10 or 15 / 3, or set your own focus, break, rounds and long break. Turn off \"Start the next phase by itself\" if you'd rather press Start each time.\n• The cycle keeps going if you reload or switch tabs. If Orbit was closed when a phase ended, it waits for you instead of starting the next one."},
   {"id": "v0-14-galaxy-shields-mood-report", "kind": "Feature", "version": "v0.14", "createdAt": "2026-12-14T14:00:00.000Z", "title": "Your galaxy, streak shields, mood check-ins and a monthly report card", "body": "Four new ways to see how far you've come.\n• Your galaxy: every week you keep your flame going (a goal reached on at least 3 days, and no missed days) adds a planet to your own galaxy, under your habits. Its size shows how much time you gave that week, its colour comes from the habit you spent the most time on, a gold ring means every goal was met every day, and each moon is a habit that reached its goal on 5 or more days. Past weeks count too, so your galaxy already has planets from your history. Tap a planet to see its week.\n• Streak shields: you get 2 each month. If you miss a day while your streak is going, a shield covers it by itself the next day, so your flame keeps burning. Shields left this month show next to your streak, and shielded days have a blue outline in History. If you later fill in that day with Settle up, the shield comes back.\n• How did today feel?: tap a mood (😊 😐 😫) and your energy (⚡ 🔋 🪫) in the right column, or in the small card that pops up when you stop the timer. Week review now shows your week's moods and the patterns from your last 4 weeks, like which days your energy is highest and which habit goes with your best days.\n• Monthly report card: a picture of your month with your total time, goal days, best streak, habits, a calendar, new planets, shields and moods. Open it from History, or from the banner in the first week of a new month. Save it as an image or share it."},
   {"id": "v0-13-streak-flame", "kind": "Feature", "version": "v0.13", "createdAt": "2026-12-14T10:00:00.000Z", "title": "Streak flame, pause & archive, and History", "body": "Three things to keep you going.\n• Streak flame: a flame at the top of the planner shows how many days in a row you've reached at least one habit's goal. It lights up once today counts, and a small celebration pops up each time your streak grows, with bigger ones at 3, 7, 30 and 100 days. Rest days don't break it.\n• Pause and archive: open a habit and choose Take a break. A paused habit has no goal on paused days, so your streaks stay safe, and it comes back by itself on the date you pick (or when you press Resume). Archive a habit you're done with: it leaves your planner, but its history stays. Find it again under Archived habits.\n• History: a heatmap of your past months under your habits. Brighter squares mean more goals reached, and gold means every goal that day. Open history for a full year, a month view with the time for each day, your best streak, and a view for each habit. Tap a day to open it.\n• Back to the welcome screen: tap your name (or Guest) at the top to open a small menu with Back to welcome screen. From there, Back to my planner brings you straight back."},
   {"id": "v0-12-welcome", "kind": "Feature", "version": "v0.12", "createdAt": "2026-12-14T08:00:00.000Z", "title": "A starry welcome screen", "body": "Orbit now opens with a welcome screen under a night sky full of twinkling stars, with the odd shooting star.\n• Log in or create an account, with email or Google. This is a preview for now: accounts aren't connected to a server yet, your password is never saved or sent, and your habits stay in this browser. Real sign-in and sync across devices are planned for a later version.\n• Continue as guest: no account needed, go straight to your planner.\n• \"Skip this screen next time\" is on by default, so you only see it once. Untick it to see the welcome screen again on your next visit.\n• Your name (or Guest) now shows in the top bar. Tap it, or open Settings → Account, to log in, log out or bring the welcome screen back. Logging out never deletes your habits.\n• If you log in with a nickname, the Feedback board fills it in for you."},
@@ -3507,6 +3727,14 @@ document.addEventListener('click', e => {
       focusKey(el.dataset.fk); break; }
     case 'mood-pop-x': closeMoodPop(); break;
     case 'galaxy': openGalaxy(); break;
+    case 'pomo-start': pomoAct.start(); break;
+    case 'pomo-go': pomoAct.go(); break;
+    case 'pomo-pause': pomoAct.pause(); document.title = 'Paused · Orbit'; break;
+    case 'pomo-resume': pomoAct.resume(); break;
+    case 'pomo-skip': pomoAct.skip(); break;
+    case 'pomo-reset': pomoAct.reset(); break;
+    case 'pomo-adj': POMO_ADJ_OPEN = !el.parentElement.open; break;
+    case 'pomo-preset': { const [f, b] = POMO_PRESETS[+v]; Object.assign(pomo(), {focus: f, brk: b}); Store.savePlan(); renderPomo(); break; }
     case 'gx-pick': if (GV) { GV.sel = +v; const fk = el.dataset.fk; renderGalaxy(); focusKey(fk); } else openGalaxy(+v); break;
     case 'pc-open': closeStreakCele(); openGalaxy(); break;
     case 'report': closeModal(); openReport(v || null); break;
@@ -3669,6 +3897,13 @@ document.addEventListener('change', e => {
   if (t.id === 'set-lead') { S.plan.settings.remind.lead = +t.value; Store.savePlan(); return; }
   if (t.dataset.inbox) { const x = S.plan.inbox.find(y => y.id === t.dataset.inbox); if (x) { x.done = t.checked; Store.savePlan(); renderInbox(); } return; }
   if (t.id === 'pa-len') { $('#pa-date').hidden = t.value !== 'date'; return; }
+  if (t.id === 'po-hid') { pomo().hid = t.value; Store.savePlan(); renderPomo(); focusKey('po-hid'); return; }
+  if (t.id === 'po-auto') { pomo().auto = t.checked; Store.savePlan(); return; }
+  if (/^po-(focus|brk|rounds|long)$/.test(t.id)) {
+    const P = pomo(), k = t.id.slice(3), lim = {focus: [1, 180], brk: [1, 60], rounds: [1, 12], long: [0, 60]}[k], n = Math.round(+t.value);
+    P[k] = Number.isFinite(n) && t.value !== '' ? clamp(n, lim[0], lim[1]) : P[k];
+    Store.savePlan(); const id = t.id; renderPomo(); const el = $('#' + id); if (el) el.focus(); return;
+  }
   if (!ED) return; const h = ED.h;
   if (t.name === 'ongoal') h.onGoal = t.value;
   else if (t.id === 'ed-carry') h.carryExtra = t.checked;
