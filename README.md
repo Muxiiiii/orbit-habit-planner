@@ -8,6 +8,8 @@ Link to the web version: https://muxiiiii.github.io/orbit-habit-planner/
 - Plan time for each habit by day, week, month or year, and time every session.
 - A streak flame for the days in a row you reach a goal, plus pause and archive for habits.
 - A History heatmap and month view of everything you've done.
+- A galaxy that gains a planet for every week you keep your streak going, plus 2 streak shields a month for missed days.
+- A daily mood and energy check-in, with patterns in Week review, and a monthly report card you can save as an image.
 
 ## Install it like an app
 - **iPhone / iPad (Safari):** open the link, tap Share, then **Add to Home Screen**.
