@@ -336,6 +336,95 @@ button.mv-d:hover{outline:2px solid var(--ink);outline-offset:1px}
 .hm-wide{overflow-x:auto;scrollbar-width:thin}
 .hm-wide .heat{min-width:420px}
 #hist-panel .hc{border-radius:4px}
+.shield{width:1em;height:1em;flex:none;display:inline-block;vertical-align:-.15em}
+.shield .sh-b{fill:#5CC8FF;stroke:#1C7FB8;stroke-width:1.2;stroke-linejoin:round}
+.shield .sh-s{fill:#fff}
+/* v0.14 streak shields */
+.flame-badge .fb-sh{display:inline-flex;align-items:center;gap:3px;margin-left:4px;padding:3px 8px 3px 6px;border-radius:999px;background:color-mix(in srgb,#5CC8FF 16%,var(--surface));font-size:13px}
+.flame-badge .fb-sh .shield{font-size:17px}
+.flame-badge .fb-sh.none{filter:grayscale(1);opacity:.55}
+@media (max-width:560px){.flame-badge .fb-sh{margin-left:auto}}
+.wf .wf-sh{font-size:20px;margin-top:2px;height:23px}
+.hc.sh{box-shadow:inset 0 0 0 2px #5CC8FF}
+.mv-d.sh{box-shadow:inset 0 0 0 2px #5CC8FF}
+.mv-d em.mv-sh{text-shadow:none;font-size:14px}
+.hv-sh{display:inline-flex;align-items:center;gap:5px}
+.hv-sh .shield{font-size:20px}
+/* v0.14 mood & energy */
+.mood-row{display:grid;grid-template-columns:56px repeat(3,minmax(0,1fr));gap:6px;align-items:center}
+.mood-row .mr-l{font-size:12px;font-weight:600;color:var(--muted)}
+.mood-b{display:grid;justify-items:center;gap:1px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:6px 2px 5px;cursor:pointer;transition:transform .1s,border-color .15s,background .15s}
+.mood-b span{font-size:22px;line-height:1.15;filter:grayscale(.35);transition:filter .15s,transform .15s}
+.mood-b small{font-size:11px;color:var(--muted);font-weight:600}
+.mood-b:hover{border-color:var(--muted)}
+.mood-b:hover span{filter:none}
+.mood-b[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.mood-b[aria-pressed="true"] span{filter:none;transform:scale(1.12)}
+.mood-b[aria-pressed="true"] small{color:var(--ink)}
+.mood-done{font-size:18px;letter-spacing:2px}
+#mood-pop{position:fixed;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:58;width:min(340px,calc(100% - 32px));animation:mp-in .25s ease-out}
+@keyframes mp-in{from{opacity:0;transform:translateY(12px)}}
+.mp-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px 14px;box-shadow:0 14px 40px rgba(18,24,49,.22);display:grid;gap:8px}
+.mp-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mp-h .icon-btn{width:28px;height:28px}
+@media (max-width:560px){#mood-pop{left:16px;right:16px;width:auto}}
+.rv-mood{display:grid;gap:10px}
+.rv-mdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.rv-mdays .md{display:grid;justify-items:center;gap:2px;padding:8px 2px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.rv-mdays .md.today{border-color:var(--accent)}
+.rv-mdays .md.fut{opacity:.45}
+.rv-mdays .md-d{font-size:11px;font-weight:700;color:var(--muted)}
+.rv-mdays .md-m{font-size:22px;line-height:1.2}
+.rv-mdays .md-m i{font-style:normal;color:var(--muted)}
+.rv-mdays .md-e{font-size:14px;min-height:20px}
+.rv-ins{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+/* v0.14 galaxy */
+.gx-svg{display:block;width:100%;height:auto}
+.gx-svg .gx-orbits ellipse{fill:none;stroke:rgba(160,175,255,.16);stroke-dasharray:2 6}
+.gx-svg .gx-rot{transform-box:view-box;transform-origin:50% 59.5%}
+.gx-stage .gx-rot{animation:gx-spin 360s linear infinite}
+@keyframes gx-spin{to{transform:rotate(360deg)}}
+.gx-svg .pl-ring{fill:none;stroke:#FFD27A}
+.gx-svg .pl-ring.back{opacity:.5}
+.gx-svg .gx-hit{fill:transparent}
+.gx-svg [data-act]{cursor:pointer}
+.gx-svg .gx-p.sel .gx-hit{stroke:#fff;stroke-width:1.5;stroke-dasharray:3 3}
+.gx-svg .gx-forming circle{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-dasharray:3 3}
+.gx-svg .gx-forming text{fill:rgba(255,255,255,.7);font:700 11px var(--f-body)}
+.gx-stage .gx-forming circle{animation:ember 1.8s ease-in-out infinite}
+.gx-mini{display:block;border:0;padding:0;cursor:pointer;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#1D2257,#080B1E 75%)}
+.gx-mini:hover{box-shadow:0 0 0 2px var(--accent)}
+.gx-count{font-size:13px;color:var(--muted)}
+.gx-panel{grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:20px;align-items:center;margin-top:10px}
+.gx-side{display:grid;gap:10px;align-content:center}
+@media (max-width:560px){.gx-panel{grid-template-columns:minmax(0,1fr)}}
+.gx-stage{border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#1D2257,#080B1E 75%);margin-inline:-6px}
+.gx-info{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.gx-info.empty{display:block}
+.gx-info .gx-one{width:88px;height:66px;flex:none;border-radius:12px;background:#0C1030}
+.gx-info .pl-ring{fill:none;stroke:#FFD27A}.gx-info .pl-ring.back{opacity:.5}
+.gx-info b{font-size:16px}
+.gx-week{font-size:14px}
+.gx-list{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.gx-chip{display:grid;justify-items:center;gap:2px;flex:none;width:72px;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:6px 4px;cursor:pointer;font-size:12px;font-weight:700}
+.gx-chip svg{width:52px;height:42px;border-radius:9px;background:#0C1030}
+.gx-chip .pl-ring{fill:none;stroke:#FFD27A}.gx-chip .pl-ring.back{opacity:.5}
+.gx-chip span{display:grid;line-height:1.15;text-align:center}
+.gx-chip small{font-weight:500;color:var(--muted);font-size:11px}
+.gx-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.pc-planet{width:200px;height:166px;overflow:visible;animation:pc-pop .9s cubic-bezier(.2,1.4,.4,1) both}
+.pc-planet .pl-ring{fill:none;stroke:#FFD27A}.pc-planet .pl-ring.back{opacity:.5}
+.pc-glow{background:radial-gradient(circle,rgba(129,145,255,.5),transparent 65%)}
+.pc-card .pc-later{color:#C3C9E8}
+.pc-card .pc-later:hover{background:rgba(255,255,255,.08)}
+@keyframes pc-pop{from{transform:scale(.2) rotate(-40deg);opacity:0}}
+/* v0.14 monthly report */
+.mr-wrap{border-radius:16px;overflow:hidden;background:#0B1030;box-shadow:0 10px 30px rgba(10,14,40,.3)}
+.mr-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1080/1350}
+.report-bar{background:linear-gradient(90deg,color-mix(in srgb,#7B5CFF 18%,var(--surface)),color-mix(in srgb,#FF8A45 14%,var(--surface)))}
+.report-bar .head-actions{display:flex;gap:6px;align-items:center}
+.hist-panel .head-actions{display:flex;gap:6px;flex-wrap:wrap}
+@media (prefers-reduced-motion: reduce){.gx-stage .gx-rot,.gx-stage .gx-forming circle,.pc-planet,#mood-pop{animation:none!important}}
 .mini-box{background:color-mix(in srgb,var(--gold) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:12px;padding:12px 14px;display:grid;gap:8px}
 .mini-box b{font-size:15px}
 .inbox-form{display:flex;gap:8px}
@@ -877,6 +966,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
   <linearGradient id="fl-g-out" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFB13D"/><stop offset=".55" stop-color="#FF6A3D"/><stop offset=".88" stop-color="#F0407A"/><stop offset="1" stop-color="#B14DFF"/></linearGradient>
   <linearGradient id="fl-g-in" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".6" stop-color="#FFE07A"/><stop offset="1" stop-color="#FFB547"/></linearGradient>
 </defs></svg>
+<div id="mood-pop" hidden></div>
 <div class="toast" id="toast" hidden role="status"></div>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wc-title">
   <canvas id="wc-sky" aria-hidden="true"></canvas>
@@ -1124,6 +1214,12 @@ function normalizePlan(p) {
     h.archived = /^\d{4}-\d\d-\d\d$/.test(h.archived || '') ? h.archived : null;
   });
   p.streakSeen = p.streakSeen && typeof p.streakSeen.k === 'string' ? p.streakSeen : null;
+  // v0.14: streak shields {since, days: {'YYYY-MM-DD': ISO time used}}, planets already celebrated, report banner seen
+  p.shields = p.shields && typeof p.shields === 'object' ? p.shields : {};
+  p.shields.days = p.shields.days && typeof p.shields.days === 'object' ? p.shields.days : {};
+  if (!/^\d{4}-\d\d-\d\d$/.test(p.shields.since || '')) p.shields.since = dkey(new Date());  // shields only cover days from the update onward
+  p.galaxySeen = Number.isFinite(p.galaxySeen) ? p.galaxySeen : null;
+  p.reportSeen = typeof p.reportSeen === 'string' ? p.reportSeen : '';
   if (p.active && !p.habits.find(h => h.id === p.active.habitId)) p.active = null;
   return p;
 }
@@ -1190,7 +1286,7 @@ function overallStreak(now = new Date()) {
     for (let i = 1; i <= 730; i++) {
       const k = dkey(addDays(sod(now), -i)); if (f && k < f) break;
       const t = dayTally(k, now); if (!t.goals) continue;
-      if (t.met) n++; else break;
+      if (t.met) n++; else if (shieldedOn(k)) continue; else break;
     }
     OSTREAK = {tk, past: n};
   }
@@ -1200,7 +1296,8 @@ function overallStreak(now = new Date()) {
 function flameBadgeHTML(now) {
   const s = overallStreak(now), state = s.lit ? 'lit' : s.past ? 'wait' : 'out';
   const sub = s.lit ? 'Today’s goal reached' : s.rest ? (s.past ? 'Rest day, your streak is safe' : 'Rest day') : s.past ? 'Reach a goal today to keep it' : 'Reach a goal to light it';
-  return `<button class="flame-badge ${state}" id="flame-badge" data-act="history" data-fk="flame" aria-label="${s.n} day streak. ${sub}. Open history">${flameSVG()}<span class="fb-n mono">${s.n}</span><span class="fb-l"><b>day streak</b><small>${sub}</small></span></button>`;
+  const sl = shieldsLeft(now);
+  return `<button class="flame-badge ${state}" id="flame-badge" data-act="history" data-fk="flame" aria-label="${s.n} day streak. ${sub}. ${sl} streak shield${sl === 1 ? '' : 's'} left this month. Open history">${flameSVG()}<span class="fb-n mono">${s.n}</span><span class="fb-l"><b>day streak</b><small>${sub}</small></span><span class="fb-sh ${sl ? '' : 'none'}" title="Streak shields left this month. A shield covers a missed day by itself.">${shieldSVG()}<b class="mono">${sl}</b></span></button>`;
 }
 function renderFlame() { const b = $('#flame-badge'); if (b) { const f = document.activeElement === b; OSTREAK = null; b.outerHTML = flameBadgeHTML(new Date()); if (f) focusKey('flame'); } }
 /* the 7 days of this week (Mon–Sun) as little flames: lit, rest, missed, today, future */
@@ -1208,9 +1305,9 @@ function weekStripHTML(now) {
   const tk = dkey(now), b = bounds('weekly', now);
   return `<div class="wk-flames">${b.days.map((d, i) => {
     const k = dkey(d); let st = 'future';
-    if (k <= tk) { const t = dayTally(k, now); st = t.met ? 'lit' : !t.goals ? 'rest' : k === tk ? 'today' : 'miss'; }
-    const lbl = {lit: 'goal reached', rest: 'rest day', miss: 'no goal reached', today: 'not yet', future: ''}[st];
-    return `<span class="wf ${st} ${k === tk ? 'now' : ''}" title="${WEEKDAY[d.getDay()]}${lbl ? ': ' + lbl : ''}">${flameSVG(st === 'lit' ? '' : 'off')}<i>${DOW[i][0]}</i></span>`;
+    if (k <= tk) { const t = dayTally(k, now); st = t.met ? 'lit' : !t.goals ? 'rest' : shieldedOn(k) ? 'shield' : k === tk ? 'today' : 'miss'; }
+    const lbl = {lit: 'goal reached', rest: 'rest day', shield: 'covered by a streak shield', miss: 'no goal reached', today: 'not yet', future: ''}[st];
+    return `<span class="wf ${st} ${k === tk ? 'now' : ''}" title="${WEEKDAY[d.getDay()]}${lbl ? ': ' + lbl : ''}">${st === 'shield' ? shieldSVG('wf-sh') : flameSVG(st === 'lit' ? '' : 'off')}<i>${DOW[i][0]}</i></span>`;
   }).join('')}</div>`;
 }
 const STREAK_MSG = {1: 'Your first spark. Come back tomorrow to make it two.', 3: 'Three days in a row. It’s catching on!', 7: 'A whole week of showing up.', 14: 'Two weeks strong.', 21: 'Three weeks. This is becoming a habit.', 30: 'A month of showing up. Amazing.', 50: 'Fifty days. You’re on fire.', 100: 'One hundred days. Triple digits!', 200: 'Two hundred days in orbit.', 365: 'A full trip around the sun.'};
@@ -1223,7 +1320,7 @@ function checkStreakGrow(now = new Date()) {
   if (!s.lit || seen.k === tk) return;
   S.plan.streakSeen = {k: tk, n: s.n}; Store.savePlan();
   renderFlame();
-  const go = () => { if (!$('#celebrate').hidden || $('.modal-back')) { SC_T = setTimeout(go, 500); return; } streakCele(s.n); };
+  const go = () => { if (!$('#celebrate').hidden || !$('#streak-cele').hidden || $('.modal-back')) { SC_T = setTimeout(go, 500); return; } streakCele(s.n); };
   clearTimeout(SC_T); SC_T = setTimeout(go, 350);
 }
 function streakCele(n) {
@@ -1251,13 +1348,13 @@ function dayLevel(k, now, hid) {
   if (!t.active) return {lv: 'none', t};
   if (!t.goals) return t.paused === t.active && t.done < 1 ? {lv: 'paused', t} : {lv: t.done >= 1 ? 2 : 'rest', t};
   if (hid) { const r = t.done / t.goal; return {lv: r >= 1 - 1e-4 ? 4 : r >= .67 ? 3 : r >= .34 ? 2 : t.done >= 1 ? 1 : 0, t}; }
-  return {lv: t.met === t.goals ? 4 : t.met / t.goals >= .5 ? 3 : t.met ? 2 : t.done >= 1 ? 1 : 0, t};
+  return {lv: t.met === t.goals ? 4 : t.met / t.goals >= .5 ? 3 : t.met ? 2 : t.done >= 1 ? 1 : 0, t, sh: !t.met && shieldedOn(k)};
 }
 function levelTitle(k, L, now) {
   const d = fromKey(k), when = WEEKDAY[d.getDay()] + ', ' + MONTH_FULL[d.getMonth()] + ' ' + d.getDate();
   if (L.lv === 'future' || L.lv === 'none') return when;
   if (L.lv === 'paused') return when + ': paused';
-  const t = L.t; return when + ': ' + fmtMin(t.done) + ' done' + (t.goals ? ' · ' + t.met + '/' + t.goals + ' goal' + (t.goals > 1 ? 's' : '') + ' met' : ' · rest day');
+  const t = L.t; return when + ': ' + fmtMin(t.done) + ' done' + (t.goals ? ' · ' + t.met + '/' + t.goals + ' goal' + (t.goals > 1 ? 's' : '') + ' met' : ' · rest day') + (L.sh ? ' · a streak shield kept your flame going' : '');
 }
 function heatHTML(now, hid, weeks, cls = '') {
   const end = addDays(bounds('weekly', now).s, 6), start = addDays(end, -(weeks * 7 - 1));
@@ -1267,7 +1364,7 @@ function heatHTML(now, hid, weeks, cls = '') {
     months += `<span>${m !== lastM && !(w === 0 && ws.getDate() > 21) ? MON[m] : ''}</span>`; lastM = m;
     for (let i = 0; i < 7; i++) {
       const d = addDays(ws, i), k = dkey(d), L = dayLevel(k, now, hid);
-      cells += L.lv === 'future' ? '<span class="hc future"></span>' : `<button class="hc l${L.lv} ${k === dkey(now) ? 'today' : ''}" data-act="hist-day" data-k="${k}" title="${esc(levelTitle(k, L, now))}" aria-label="${esc(levelTitle(k, L, now))}"></button>`;
+      cells += L.lv === 'future' ? '<span class="hc future"></span>' : `<button class="hc l${L.lv} ${k === dkey(now) ? 'today' : ''} ${L.sh ? 'sh' : ''}" data-act="hist-day" data-k="${k}" title="${esc(levelTitle(k, L, now))}" aria-label="${esc(levelTitle(k, L, now))}"></button>`;
     }
   }
   return `<div class="heat ${cls}" style="--weeks:${weeks}"><div class="hm-months" aria-hidden="true">${months}</div><div class="hm-days" aria-hidden="true"><span>M</span><span></span><span>W</span><span></span><span>F</span><span></span><span></span></div><div class="hm-grid">${cells}</div></div>`;
@@ -1277,7 +1374,7 @@ function heatLegendHTML(hid) {
 }
 function historyPanelHTML(now) {
   HC = new Map();
-  return `<div class="sec-head"><h3>History</h3><button class="linkbtn" data-act="history" data-fk="hist-open">Open history</button></div>
+  return `<div class="sec-head"><h3>History</h3><span class="head-actions"><button class="linkbtn" data-act="report" data-fk="mr-open">Monthly report card</button><button class="linkbtn" data-act="history" data-fk="hist-open">Open history</button></span></div>
     <div class="hm-wide">${heatHTML(now, null, 26)}</div>
     ${heatLegendHTML(null)}`;
 }
@@ -1292,6 +1389,7 @@ function streakRuns(now, hid) {
     if (k >= yearAgo) total += t.done;
     if (!t.goals) continue;
     const ok = hid ? t.met === t.goals : t.met > 0;
+    if (!ok && !hid && shieldedOn(k)) continue;
     if (ok) { run++; if (k >= yearAgo) lit++; } else if (k !== tk) run = 0;
     best = Math.max(best, run);
   }
@@ -1311,8 +1409,8 @@ function renderHistory(first) {
     if (out) return '<span class="mv-d out"></span>';
     const L = dayLevel(k, now, hid);
     if (L.t) { mDone += L.t.done; if (L.lv === 4) mLit++; }
-    const inner = `<b>${d.getDate()}</b>${L.t && L.t.done >= 1 ? `<small class="mono">${fmtMin(L.t.done)}</small>` : L.lv === 'paused' ? '<small>paused</small>' : ''}${L.lv === 4 ? '<em aria-hidden="true">✦</em>' : ''}`;
-    return L.lv === 'future' ? `<span class="mv-d future">${inner}</span>` : `<button class="mv-d l${L.lv} ${k === tk ? 'today' : ''}" data-act="hist-day" data-k="${k}" title="${esc(levelTitle(k, L, now))}" aria-label="${esc(levelTitle(k, L, now))}">${inner}</button>`;
+    const inner = `<b>${d.getDate()}</b>${L.t && L.t.done >= 1 ? `<small class="mono">${fmtMin(L.t.done)}</small>` : L.lv === 'paused' ? '<small>paused</small>' : ''}${L.lv === 4 ? '<em aria-hidden="true">✦</em>' : L.sh ? `<em class="mv-sh" aria-hidden="true">${shieldSVG()}</em>` : ''}`;
+    return L.lv === 'future' ? `<span class="mv-d future">${inner}</span>` : `<button class="mv-d l${L.lv} ${k === tk ? 'today' : ''} ${L.sh ? 'sh' : ''}" data-act="hist-day" data-k="${k}" title="${esc(levelTitle(k, L, now))}" aria-label="${esc(levelTitle(k, L, now))}">${inner}</button>`;
   }).join('');
   const chips = [{id: '', name: 'All habits'}].concat(S.plan.habits.filter(h => !h.archived), S.plan.habits.filter(h => h.archived));
   const back = $('.modal-back'), sc = back && !first ? back.scrollTop : 0;
@@ -1325,20 +1423,412 @@ function renderHistory(first) {
         <div class="stat"><b>${R.best}</b><span>Best streak</span></div>
         <div class="stat"><b>${R.lit}</b><span>${hid ? 'Days goal met' : 'Days you met a goal'}, past year</span></div>
         <div class="stat"><b>${fmtMin(R.total)}</b><span>Time logged, past year</span></div>
+        ${hid ? '' : `<div class="stat"><b class="hv-sh">${shieldSVG()}${shieldsLeft(now)}/${SHIELDS_PER_MONTH}</b><span>Streak shields left this month</span></div>`}
       </div>
       ${hid ? '' : `<div class="hv-week"><span class="lbl">This week</span>${weekStripHTML(now)}</div>`}
       <section><h3 class="lbl">Past year</h3><div class="hm-scroll" id="hm-scroll">${heatHTML(now, hid, 53)}</div>${heatLegendHTML(hid)}</section>
       <section class="mv">
         <div class="mv-head"><button class="icon-btn" data-act="hist-month" data-v="-1" aria-label="Previous month">‹</button><h3>${MONTH_FULL[M.getMonth()]} ${M.getFullYear()}</h3><button class="icon-btn" data-act="hist-month" data-v="1" aria-label="Next month" ${canNext ? '' : 'disabled'}>›</button>
-          <span class="muted mv-sum">${fmtMin(mDone)} logged · ${mLit} ${hid ? 'goal' : 'all-goals'} day${mLit === 1 ? '' : 's'}</span></div>
+          <span class="muted mv-sum">${fmtMin(mDone)} logged · ${mLit} ${hid ? 'goal' : 'all-goals'} day${mLit === 1 ? '' : 's'}</span><button class="btn sm" data-act="report" data-v="${M.getFullYear()}-${pad(M.getMonth() + 1)}">Report card</button></div>
         <div class="mv-grid">${DOW.map(d => `<span class="mv-dh">${d}</span>`).join('')}${cells}</div>
       </section>
-      <p class="hint">${hid ? 'A streak counts the days in a row you met this habit’s goal.' : 'Your streak grows each day you reach at least one habit’s goal.'} Rest days and paused habits don’t break it. Tap any day to open it.</p>
+      <p class="hint">${hid ? 'A streak counts the days in a row you met this habit’s goal.' : 'Your streak grows each day you reach at least one habit’s goal.'} Rest days and paused habits don’t break it.${hid ? '' : ` You get ${SHIELDS_PER_MONTH} streak shields each month: if you miss a day, one covers it by itself the next day, so the flame keeps going.`} Tap any day to open it.</p>
     </div>
   </div></div>`;
   document.body.style.overflow = 'hidden';
   const nb = $('.modal-back'); if (nb) nb.scrollTop = sc;
   const hs = $('#hm-scroll'); if (hs) hs.scrollLeft = hs.scrollWidth;
+}
+
+/* ---------- v0.14 streak shields: 2 a month. When a day is missed while a streak is going, a shield covers it
+   by itself the next day, so the flame keeps going. A shielded day counts like a rest day: it doesn't add to the streak.
+   If you later fill that day in (Settle up), the shield is given back. ---------- */
+const SHIELDS_PER_MONTH = 2;
+const shieldedOn = k => !!(S.plan.shields && S.plan.shields.days[k]);
+const dayName = k => { const d = fromKey(k); return DOW[dowIdx(d)] + ' ' + fmtShort(d); };
+function shieldsUsed(mk, now = new Date()) { return Object.keys(S.plan.shields.days).filter(k => k.startsWith(mk) && !dayTally(k, now).met).length; }
+function shieldsLeft(now = new Date()) { return Math.max(0, SHIELDS_PER_MONTH - shieldsUsed(dkey(now).slice(0, 7), now)); }
+function shieldSVG(cls = '') {
+  return `<svg class="shield ${cls}" viewBox="0 0 24 24" aria-hidden="true"><path class="sh-b" d="M12 2.2 4 5.3v6.2c0 5 3.4 8.8 8 10.2 4.6-1.4 8-5.2 8-10.2V5.3z"/><path class="sh-s" d="m12 7.4 1.35 2.9 3.15.35-2.35 2.1.68 3.1L12 14.25l-2.83 1.6.68-3.1-2.35-2.1 3.15-.35z"/></svg>`;
+}
+function applyShields(now = new Date()) {
+  const sh = S.plan.shields, f = firstDay(), miss = []; let found = false;
+  for (let i = 1; i <= 62 && !found; i++) {
+    const k = dkey(addDays(sod(now), -i));
+    if (k < sh.since || (f && k < f)) break;
+    if (sh.days[k]) continue;
+    const t = dayTally(k, now); if (!t.goals) continue;
+    if (t.met) found = true; else miss.push(k);
+    if (miss.length > SHIELDS_PER_MONTH * 2) break;
+  }
+  if (!found || !miss.length) return;
+  const need = {}; miss.forEach(k => { const mk = k.slice(0, 7); need[mk] = (need[mk] || 0) + 1; });
+  if (Object.keys(need).some(mk => shieldsUsed(mk, now) + need[mk] > SHIELDS_PER_MONTH)) return;  // not enough to save the streak: keep them
+  const at = now.toISOString(); miss.forEach(k => { sh.days[k] = at; });
+  Store.savePlan(); OSTREAK = null;
+  const n = overallStreak(now).past, left = shieldsLeft(now);
+  setTimeout(() => toast(`A streak shield covered ${miss.sort().map(dayName).join(' and ')}, so your ${n}-day streak is safe. ${left} shield${left === 1 ? '' : 's'} left this month.`), 700);
+}
+
+/* ---------- v0.14 galaxy: each week you keep the flame going (no missed days, a goal reached on at least 3 days)
+   adds a planet. Size = time that week, colour = the habit you gave the most time, gold ring = every goal met every day,
+   moons = habits that reached their goal on 5 or more days. Worked out from your history, so past weeks count too. ---------- */
+const GX_MIN_LIT = 3;
+function hashStr(s) { let h = 2166136261; for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { let a = seed || 1; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const okHex = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#8191FF';
+function weekInfo(ws, now) {
+  const tk = dkey(now), per = {}; let lit = 0, miss = 0, shielded = 0, goalDays = 0, full = 0, done = 0, pending = false;
+  for (let i = 0; i < 7; i++) {
+    const k = dkey(addDays(ws, i)); if (k > tk) { pending = true; continue; }
+    let goals = 0, met = 0;
+    S.plan.habits.forEach(h => {
+      if (!activeOn(h, k)) return;
+      const g = dayGoal(h, k, now), d = doneSec(h.id, k, now) / 60, p = per[h.id] || (per[h.id] = {h, done: 0, met: 0});
+      p.done += d; done += d; if (g > 0) { goals++; if (d >= g - 0.01) { met++; p.met++; } }
+    });
+    if (!goals) continue; goalDays++;
+    if (met) { lit++; if (met === goals) full++; }
+    else if (shieldedOn(k)) shielded++;
+    else if (k !== tk) miss++; else pending = true;
+  }
+  const complete = dkey(addDays(ws, 6)) < tk, ps = Object.values(per).sort((a, b) => b.done - a.done);
+  const kept = complete && !miss && lit >= GX_MIN_LIT;
+  return {ws, k: dkey(ws), we: addDays(ws, 6), lit, miss, shielded, goalDays, done, complete, kept, forming: !complete && !miss,
+    perfect: kept && !shielded && full === goalDays, color: okHex(ps[0] && ps[0].done >= 1 ? ps[0].h.color : null), top: ps[0] && ps[0].done >= 1 ? ps[0].h : null,
+    band: ps[1] && ps[1].done >= 1 ? okHex(ps[1].h.color) : '',
+    moons: ps.filter(p => p.met >= 5).map(p => p.h)};
+}
+let GX = null;
+function galaxy(now = new Date()) {
+  const tk = dkey(now);
+  if (GX && GX.tk === tk && GX.at > Date.now() - 60000) return GX;
+  const planets = [], f = firstDay(); let cur = null;
+  if (f && S.plan.habits.length) {
+    let ws = bounds('weekly', fromKey(f)).s; const cap = addDays(bounds('weekly', now).s, -156 * 7); if (ws < cap) ws = cap;
+    for (; dkey(ws) <= tk; ws = addDays(ws, 7)) {
+      const w = weekInfo(ws, now);
+      if (w.kept) { w.n = planets.length + 1; planets.push(w); }
+      if (!w.complete) cur = w;
+    }
+  }
+  GX = {tk, at: Date.now(), planets, cur}; return GX;
+}
+function planetLook(p) {
+  const r = rng(hashStr(p.k)), c = mix(okHex(p.color), ['#FFFFFF', '#05081A', '#FF8A45', '#7B5CFF', '#45C8E0'][Math.floor(r() * 5)], .08 + r() * .22).replace(/rgb\((\d+),(\d+),(\d+)\)/, (_, a, b, d) => '#' + [a, b, d].map(x => (+x).toString(16).padStart(2, '0')).join(''));
+  return {r: 6.5 + Math.min(10, Math.sqrt(Math.max(0, p.done) / 60) * 2.4), tilt: -32 + r() * 64, band: r() > .4, spin: r() * 360,
+    c, lite: mix(c, '#ffffff', .55), dark: mix(c, '#05081A', .55), moon: r() * 360};
+}
+/* one planet, drawn around (0,0). s scales it. */
+function planetSVG(p, s = 1, id = '') {
+  const L = planetLook(p), r = L.r * s, gid = 'pg' + (id || p.k).replace(/[^a-z0-9]/gi, '');
+  const ring = (half) => p.perfect ? `<g transform="rotate(${L.tilt.toFixed(1)})"><path class="pl-ring ${half}" d="${half === 'back' ? `M${(-r * 1.9).toFixed(1)} 0A${(r * 1.9).toFixed(1)} ${(r * .5).toFixed(1)} 0 0 1 ${(r * 1.9).toFixed(1)} 0` : `M${(r * 1.9).toFixed(1)} 0A${(r * 1.9).toFixed(1)} ${(r * .5).toFixed(1)} 0 0 1 ${(-r * 1.9).toFixed(1)} 0`}" stroke-width="${(r * .22).toFixed(1)}"/></g>` : '';
+  const moons = p.moons.slice(0, 3).map((h, i) => { const a = (L.moon + i * 120) * Math.PI / 180, d = r * 1.65 + 3 * s; return `<circle class="pl-moon" cx="${(Math.cos(a) * d).toFixed(1)}" cy="${(Math.sin(a) * d * .6).toFixed(1)}" r="${(1.6 * s + r * .12).toFixed(1)}" fill="${okHex(h.color)}"/>`; }).join('');
+  return `<defs><radialGradient id="${gid}" cx="35%" cy="32%" r="75%"><stop offset="0" stop-color="${L.lite}"/><stop offset=".55" stop-color="${L.c}"/><stop offset="1" stop-color="${L.dark}"/></radialGradient></defs>
+    ${ring('back')}<circle r="${r.toFixed(1)}" fill="url(#${gid})"/>${L.band || p.band ? `<ellipse rx="${(r * .9).toFixed(1)}" ry="${(r * .17).toFixed(1)}" cy="${(r * .2).toFixed(1)}" fill="${p.band || '#fff'}" opacity="${p.band ? '.45' : '.16'}" transform="rotate(${(L.tilt / 3).toFixed(1)})"/>` : ''}${ring('front')}${moons}`;
+}
+function galaxySVG(G, o = {}) {
+  const N = G.planets.length, W = 600, C = W / 2, maxR = 262, sc = N > 40 ? .62 : N > 20 ? .8 : 1, ref = Math.max(N + (o.forming ? 1 : 0), 14);
+  const pos = i => { const a = i * 2.39996 + 0.6, rr = 62 + (maxR - 62) * Math.sqrt((i + .5) / ref); return [C + Math.cos(a) * rr, C + Math.sin(a) * rr * .78]; };
+  const rs = rng(77); let stars = '';
+  for (let i = 0; i < (o.small ? 70 : 180); i++) {
+    const arm = i % 2, t = rs(), a = arm * Math.PI + t * 4.2, rr = 30 + t * 270, jx = (rs() - .5) * 40, jy = (rs() - .5) * 40;
+    const x = C + Math.cos(a) * rr + jx, y = C + Math.sin(a) * rr * .78 + jy;
+    stars += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rs() * 1.3 + .35).toFixed(2)}" opacity="${(.25 + rs() * .6).toFixed(2)}"/>`;
+  }
+  const orbits = [110, 180, 250].map(r => `<ellipse cx="${C}" cy="${C}" rx="${r}" ry="${(r * .78).toFixed(1)}"/>`).join('');
+  const pl = G.planets.map((p, i) => { const [x, y] = pos(i); return `<g class="gx-p ${o.sel === i ? 'sel' : ''} ${o.fresh === i ? 'fresh' : ''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" ${o.small ? '' : `data-act="gx-pick" data-v="${i}"`}><title>Planet ${p.n} · week of ${fmtRange(p.ws, p.we)}</title><circle class="gx-hit" r="${(16 * sc + 4).toFixed(1)}"/>${planetSVG(p, sc, (o.small ? 's' : 'b') + p.k)}</g>`; }).join('');
+  const fm = o.forming && G.cur && G.cur.forming ? (() => { const [x, y] = pos(N); return `<g class="gx-forming" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><title>This week’s planet is forming</title><circle r="${(9 * sc).toFixed(1)}"/><text y="4" text-anchor="middle">?</text></g>`; })() : '';
+  return `<svg class="gx-svg ${o.small ? 'small' : ''}" viewBox="0 0 ${W} ${W * .84}" role="img" aria-label="${N ? `Your galaxy with ${N} planet${N === 1 ? '' : 's'}` : 'Your galaxy, waiting for its first planet'}">
+    <defs><radialGradient id="gx-sun${o.small ? 's' : ''}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".35" stop-color="#FFC75A"/><stop offset=".7" stop-color="#F0822E" stop-opacity=".55"/><stop offset="1" stop-color="#F0822E" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gx-neb${o.small ? 's' : ''}" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7B5CFF" stop-opacity=".35"/><stop offset="1" stop-color="#7B5CFF" stop-opacity="0"/></radialGradient></defs>
+    <g transform="translate(0 ${-W * .08})"><ellipse cx="${C}" cy="${C}" rx="300" ry="234" fill="url(#gx-neb${o.small ? 's' : ''})"/>
+    <g class="gx-rot"><g class="gx-stars" fill="#fff">${stars}</g><g class="gx-orbits">${orbits}</g>${pl}${fm}</g>
+    <circle cx="${C}" cy="${C}" r="46" fill="url(#gx-sun${o.small ? 's' : ''})"/><circle cx="${C}" cy="${C}" r="15" fill="#FFF3CF"/></g>
+  </svg>`;
+}
+function gxWeekText(G) {
+  const c = G.cur, nx = G.planets.length + 1; if (!c) return '';
+  if (c.miss) return 'A day was missed this week, so no planet this time. A fresh week starts on Monday.';
+  if (c.lit >= GX_MIN_LIT) return `This week’s planet is forming. Keep going through Sunday without a missed day to add planet #${nx}.`;
+  const need = GX_MIN_LIT - c.lit;
+  return `${c.lit ? c.lit + ' day' + (c.lit > 1 ? 's' : '') + ' lit so far. ' : ''}Reach a goal on ${need} more day${need > 1 ? 's' : ''} this week, with no missed days, to add planet #${nx}.`;
+}
+function galaxyPanelHTML(now) {
+  const G = galaxy(now), N = G.planets.length;
+  return `<button class="gx-mini" data-act="galaxy" data-fk="gx-open" aria-label="Open your galaxy">${galaxySVG(G, {small: true, forming: true})}</button>
+    <div class="gx-side"><div class="sec-head"><h3>Your galaxy</h3><span class="mono gx-count">${N} planet${N === 1 ? '' : 's'}</span></div>
+    <p class="hint">Every week you keep your flame going (no missed days, a goal reached on at least ${GX_MIN_LIT} days) adds a planet.</p>
+    <p class="gx-week"><b>This week:</b> ${gxWeekText(G)}</p>
+    <button class="btn sm" style="justify-self:start" data-act="galaxy">Open galaxy</button></div>`;
+}
+let GV = null;
+function openGalaxy(sel) { const G = galaxy(new Date()); GV = {sel: sel == null ? G.planets.length - 1 : sel}; renderGalaxy(); }
+function renderGalaxy() {
+  const now = new Date(), G = galaxy(now), N = G.planets.length, p = G.planets[GV.sel] || null;
+  const info = p ? `<div class="gx-info" style="--hc:${okHex(p.color)}"><svg viewBox="-40 -30 80 60" class="gx-one" aria-hidden="true">${planetSVG(p, 1.4, 'i' + p.k)}</svg>
+      <div><p class="eyebrow">Planet ${p.n}</p><b>Week of ${fmtRange(p.ws, p.we)}</b>
+      <p class="hint">${p.lit} day${p.lit === 1 ? '' : 's'} with a goal reached · ${fmtMin(p.done)} logged${p.top ? ' · most time on ' + esc(p.top.name) : ''}${p.shielded ? ` · ${p.shielded} shield${p.shielded > 1 ? 's' : ''} used` : ''}</p>
+      ${p.perfect || p.moons.length ? `<p class="hint">${p.perfect ? 'Gold ring: every goal met, every day. ' : ''}${p.moons.length ? `Moon${p.moons.length > 1 ? 's' : ''}: ${p.moons.slice(0, 3).map(h => esc(h.name)).join(', ')}` : ''}</p>` : ''}</div></div>`
+    : `<div class="gx-info empty"><p class="hint">Your galaxy is waiting for its first planet. Keep your flame going for a whole week (a goal reached on at least ${GX_MIN_LIT} days, and no missed days) and a planet will appear here.</p></div>`;
+  $('#modal-root').innerHTML = `<div class="modal-back" data-act="close-back"><div class="modal gx-modal" role="dialog" aria-modal="true" aria-labelledby="gx-title" style="width:min(720px,100%)">
+    <div class="m-head"><div><p class="eyebrow">Your galaxy</p><h2 id="gx-title">${N ? `${N} planet${N === 1 ? '' : 's'} and growing` : 'A galaxy of your own'}</h2></div><button class="icon-btn" data-act="close-modal" aria-label="Close">×</button></div>
+    <div class="m-body">
+      <div class="gx-stage">${galaxySVG(G, {sel: GV.sel, forming: true})}</div>
+      ${info}
+      <p class="gx-week"><b>This week:</b> ${gxWeekText(G) || 'Add a habit to start your galaxy.'}</p>
+      ${N ? `<div class="field"><span class="lbl">All planets</span><div class="gx-list">${G.planets.slice().reverse().map(x => `<button class="gx-chip" data-act="gx-pick" data-v="${x.n - 1}" data-fk="gx-${x.n}" aria-pressed="${x.n - 1 === GV.sel}"><svg viewBox="-24 -20 48 40" aria-hidden="true">${planetSVG(x, .9, 'c' + x.k)}</svg><span>#${x.n}<small>${fmtShort(x.ws)}</small></span></button>`).join('')}</div></div>` : ''}
+      <p class="hint">Size shows how much time you gave that week. Colour comes from the habit you spent the most time on. A gold ring means every goal was met every day, and each moon is a habit that reached its goal on 5 or more days. Streak shields count as kept days.</p>
+    </div>
+  </div></div>`;
+  document.body.style.overflow = 'hidden';
+}
+let PC_T = 0;
+function checkPlanets(now = new Date()) {
+  if (!S.loaded) return;
+  const G = galaxy(now), n = G.planets.length, seen = S.plan.galaxySeen;
+  if (seen == null || n < seen) { S.plan.galaxySeen = n; Store.savePlan(); return; }   // first run after updating: no party for old weeks
+  if (n === seen) return;
+  S.plan.galaxySeen = n; Store.savePlan();
+  const p = G.planets[n - 1];
+  const go = () => { if (!$('#celebrate').hidden || !$('#streak-cele').hidden || $('.modal-back')) { PC_T = setTimeout(go, 700); return; } planetCele(p); };
+  clearTimeout(PC_T); PC_T = setTimeout(go, 1400);
+}
+function planetCele(p) {
+  const el = $('#streak-cele');
+  el.innerHTML = `<div class="sc-card pc-card" role="document">
+    <div class="sc-glow pc-glow" aria-hidden="true"></div>
+    <svg class="pc-planet" viewBox="-48 -40 96 80" aria-hidden="true">${planetSVG(p, 2.1, 'cele' + p.k)}</svg>
+    <h2 id="sc-title">A new planet!</h2>
+    <p>You kept your flame going the week of ${fmtRange(p.ws, p.we)}. Planet #${p.n} has joined your galaxy.</p>
+    <div class="head-actions" style="justify-content:center"><button class="btn primary" data-act="pc-open" data-fk="sc-close">See my galaxy</button><button class="btn ghost pc-later" data-act="sc-close">Later</button></div>
+  </div>`;
+  el.hidden = false; Snd.play('sparkle');
+  setTimeout(() => focusKey('sc-close'), 60);
+}
+
+/* ---------- v0.14 mood & energy: one tap each per day, kept in the month's log next to the times ---------- */
+const MOODS = [{v: 3, e: '😊', t: 'Good'}, {v: 2, e: '😐', t: 'Okay'}, {v: 1, e: '😫', t: 'Rough'}];
+const ENERGY = [{v: 3, e: '⚡', t: 'High'}, {v: 2, e: '🔋', t: 'Okay'}, {v: 1, e: '🪫', t: 'Low'}];
+const moodE = v => (MOODS.find(x => x.v === v) || {}).e || '';
+const energyE = v => (ENERGY.find(x => x.v === v) || {}).e || '';
+function moodOf(k) { const m = S.logs[k.slice(0, 7)], r = m && m.mood && m.mood[k]; return r && (r.m || r.e) ? r : null; }
+function setMood(k, f, v) {
+  const mk = k.slice(0, 7), m = S.logs[mk] || (S.logs[mk] = {days: {}}), md = m.mood && typeof m.mood === 'object' ? m.mood : (m.mood = {});
+  const r = Object.assign({}, md[k]); if (r[f] === v) delete r[f]; else r[f] = v;
+  if (r.m || r.e) md[k] = r; else delete md[k];
+  Store.saveLog(mk);
+}
+function moodRowsHTML(k, pre) {
+  const r = moodOf(k) || {};
+  const row = (f, list, name) => `<div class="mood-row" role="group" aria-label="${name}"><span class="mr-l">${name}</span>${list.map(x => `<button type="button" class="mood-b" data-act="mood" data-k="${k}" data-f="${f}" data-v="${x.v}" data-fk="${pre}-${f}${x.v}" aria-pressed="${r[f] === x.v}" title="${x.t}"><span aria-hidden="true">${x.e}</span><small>${x.t}</small></button>`).join('')}</div>`;
+  return row('m', MOODS, 'Mood') + row('e', ENERGY, 'Energy');
+}
+function moodPanelHTML(now) {
+  const V = viewInfo(now); if (V.when === 'future') return '';
+  const r = moodOf(V.k), both = r && r.m && r.e;
+  return `<div class="sec-head"><h3>${V.when === 'today' ? 'How did today feel?' : 'How did ' + dayName(V.k) + ' feel?'}</h3>${both ? `<span class="mood-done" aria-hidden="true">${moodE(r.m)}${energyE(r.e)}</span>` : ''}</div>
+    ${moodRowsHTML(V.k, 'mp')}
+    <p class="hint">${both ? 'Saved. Your week review shows how mood and energy line up with your habits.' : 'One tap for each. You can change it any time today.'}</p>`;
+}
+function renderMood() { const b = $('#mood-panel'); if (b) b.innerHTML = moodPanelHTML(new Date()); }
+let MOOD_ASKED = '', MP_T = 0;
+function askMood() {
+  const k = dkey(new Date()), r = moodOf(k);
+  if ((r && r.m && r.e) || MOOD_ASKED === k) return;
+  MOOD_ASKED = k;
+  const el = $('#mood-pop');
+  el.innerHTML = `<div class="mp-card" role="dialog" aria-labelledby="mp-t"><div class="mp-h"><b id="mp-t">Nice work. How do you feel?</b><button class="icon-btn" data-act="mood-pop-x" aria-label="Close">×</button></div>${moodRowsHTML(k, 'pop')}</div>`;
+  el.hidden = false; clearTimeout(MP_T); MP_T = setTimeout(closeMoodPop, 45000);
+}
+function closeMoodPop() { const el = $('#mood-pop'); if (el) { el.hidden = true; el.innerHTML = ''; } clearTimeout(MP_T); }
+/* patterns over the 4 weeks up to endK */
+function moodInsights(endK, now) {
+  const tk = dkey(now), end = fromKey(endK > tk ? tk : endK), rows = [];
+  for (let i = 0; i < 28; i++) {
+    const k = dkey(addDays(end, -i)), r = moodOf(k); if (!r) continue;
+    let done = 0, goals = 0, met = 0; const hm = [];
+    S.plan.habits.forEach(h => { if (!activeOn(h, k)) return; const g = dayGoal(h, k, now), d = doneSec(h.id, k, now) / 60; done += d; if (g > 0) { goals++; if (d >= g - 0.01) { met++; hm.push(h); } } });
+    rows.push({k, d: fromKey(k), m: r.m, e: r.e, done, goals, met, hm});
+  }
+  const rated = rows.filter(r => r.m), out = [];
+  if (rated.length < 3) return {few: true, n: rated.length};
+  const avg = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const good = rated.filter(r => r.m === 3), rough = rated.filter(r => r.m === 1);
+  if (good.length && rough.length) {
+    const ag = avg(good.map(r => r.done)), ar = avg(rough.map(r => r.done));
+    if (ag - ar >= 5) out.push(`On 😊 days you logged <b>${fmtMin(ag)}</b> on average, and <b>${fmtMin(ar)}</b> on 😫 days. Getting started seems to lift your mood.`);
+    else if (ar - ag >= 5) out.push(`You logged more on 😫 days (<b>${fmtMin(ar)}</b>) than on 😊 days (<b>${fmtMin(ag)}</b>). Long days may be wearing you out, so leave room to rest.`);
+  }
+  const metDays = rated.filter(r => r.goals && r.met);
+  if (metDays.length >= 2) { const g = metDays.filter(r => r.m === 3).length; out.push(`On days you reached a goal, you felt 😊 on <b>${g} of ${metDays.length}</b>.`); }
+  const byDow = {}; rows.filter(r => r.e).forEach(r => { const i = r.d.getDay(); (byDow[i] || (byDow[i] = [])).push(r.e); });
+  const dows = Object.keys(byDow).filter(i => byDow[i].length >= 2).map(i => ({i: +i, a: avg(byDow[i])})).sort((a, b) => b.a - a.a);
+  if (dows.length >= 2 && dows[0].a > dows[dows.length - 1].a) out.push(`Your energy tends to be highest on <b>${WEEKDAY[dows[0].i]}s</b> ${energyE(Math.round(dows[0].a))} and lowest on <b>${WEEKDAY[dows[dows.length - 1].i]}s</b>. Plan harder habits for your high-energy days.`);
+  const hs = S.plan.habits.map(h => { const ms = rated.filter(r => r.hm.includes(h)).map(r => r.m); return {h, n: ms.length, a: ms.length ? avg(ms) : 0}; }).filter(x => x.n >= 3).sort((a, b) => b.a - a.a);
+  if (hs.length && hs[0].a >= 2.5) out.push(`Days you reached your <b>${esc(hs[0].h.name)}</b> goal felt the best (${hs[0].n} days, mostly ${moodE(Math.round(hs[0].a))}).`);
+  return {few: false, n: rated.length, out};
+}
+function reviewMoodHTML(W, now) {
+  const tk = dkey(now), ins = moodInsights(dkey(W.b.e), now);
+  const cells = W.b.days.map((d, i) => { const k = dkey(d), r = moodOf(k), fut = k > tk;
+    return `<div class="md ${k === tk ? 'today' : ''} ${fut ? 'fut' : ''}" title="${WEEKDAY[d.getDay()]}${r ? ': ' + [r.m ? (MOODS.find(x => x.v === r.m) || {}).t.toLowerCase() + ' mood' : '', r.e ? (ENERGY.find(x => x.v === r.e) || {}).t.toLowerCase() + ' energy' : ''].filter(Boolean).join(', ') : ''}"><span class="md-d">${DOW[i][0]}</span><span class="md-m">${r && r.m ? moodE(r.m) : '<i>·</i>'}</span><span class="md-e">${r && r.e ? energyE(r.e) : ''}</span></div>`; }).join('');
+  const body = ins.few ? `<p class="hint">Rate your mood and energy on the planner (How did today feel?) on a few more days${ins.n ? ` (${ins.n} so far)` : ''} and patterns will show up here.</p>`
+    : ins.out.length ? `<ul class="rv-ins">${ins.out.map(x => `<li>${x}</li>`).join('')}</ul>` : '<p class="hint">No clear pattern yet. Keep rating your days.</p>';
+  return `<section class="rv-mood"><div class="sec-head"><h3 class="lbl">Mood &amp; energy</h3><span class="hint">Patterns from your last 4 weeks</span></div><div class="rv-mdays">${cells}</div>${body}</section>`;
+}
+
+/* ---------- v0.14 monthly report card: a picture of your month you can save or share ---------- */
+function monthStats(y, m, now = new Date()) {
+  const tk = dkey(now), mk = y + '-' + pad(m + 1), per = {}, cells = [], moods = {1: 0, 2: 0, 3: 0};
+  let done = 0, goalDays = 0, lit = 0, full = 0, run = 0, best = 0, shields = 0, upto = 0; HC = new Map();
+  for (let d = 1; d <= dim(y, m); d++) {
+    const k = mk + '-' + pad(d); if (k > tk) { cells.push({k, lv: 'future'}); continue; }
+    upto = d;
+    let goals = 0, met = 0, dn = 0;
+    S.plan.habits.forEach(h => {
+      if (!activeOn(h, k)) return;
+      const g = dayGoal(h, k, now), x = doneSec(h.id, k, now) / 60, p = per[h.id] || (per[h.id] = {h, done: 0, plan: 0, met: 0, days: 0});
+      p.done += x; p.plan += g; dn += x; if (g > 0) { goals++; p.days++; if (x >= g - 0.01) { met++; p.met++; } }
+    });
+    done += dn; cells.push({k, lv: dayLevel(k, now, null).lv});
+    const r = moodOf(k); if (r && r.m) moods[r.m]++;
+    if (!goals) continue; goalDays++;
+    if (met) { lit++; run++; if (met === goals) full++; }
+    else if (shieldedOn(k)) shields++;
+    else if (k !== tk) run = 0;
+    best = Math.max(best, run);
+  }
+  const planets = galaxy(now).planets.filter(p => dkey(p.we).slice(0, 7) === mk);
+  const habits = Object.values(per).filter(p => p.done >= 1 || p.plan >= 1).sort((a, b) => b.done - a.done);
+  const ratio = goalDays ? lit / goalDays : 0;
+  const title = !goalDays && done < 1 ? 'A quiet month' : ratio >= .9 ? 'A stellar month' : ratio >= .7 ? 'A bright orbit' : ratio >= .4 ? 'A steady orbit' : 'Liftoff';
+  return {y, m, mk, done, goalDays, lit, full, best, shields, cells, moods, planets, habits, title, upto, partial: mk === tk.slice(0, 7)};
+}
+function rrect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function fitText(c, s, max) { if (c.measureText(s).width <= max) return s; while (s.length > 1 && c.measureText(s + '…').width > max) s = s.slice(0, -1); return s + '…'; }
+function drawPlanetC(c, x, y, r, col, ring, moons, seed) {
+  const R = rng(seed), tilt = (-30 + R() * 60) * Math.PI / 180, cc = okHex(col);
+  const ringHalf = back => { c.save(); c.translate(x, y); c.rotate(tilt); c.beginPath(); c.ellipse(0, 0, r * 1.9, r * .5, 0, back ? Math.PI : 0, back ? 2 * Math.PI : Math.PI); c.strokeStyle = back ? 'rgba(255,205,110,.55)' : '#FFD27A'; c.lineWidth = r * .2; c.stroke(); c.restore(); };
+  if (ring) ringHalf(true);
+  const g = c.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r * 1.05);
+  g.addColorStop(0, mix(cc, '#ffffff', .55)); g.addColorStop(.55, cc); g.addColorStop(1, mix(cc, '#05081A', .55));
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+  if (ring) ringHalf(false);
+  (moons || []).slice(0, 3).forEach((mc, i) => { const a = R() * 6.28 + i * 2.1; c.fillStyle = okHex(mc); c.beginPath(); c.arc(x + Math.cos(a) * r * 1.7, y + Math.sin(a) * r * 1.1, Math.max(2, r * .16), 0, 7); c.fill(); });
+}
+async function drawReport(cv, M) {
+  const c = cv.getContext('2d'), W = 1080, H = 1350, P = 72;
+  try { await Promise.race([Promise.all(['800 90px "Bricolage Grotesque"', '700 30px "Bricolage Grotesque"', '600 26px Figtree', '400 26px Figtree', '700 50px "JetBrains Mono"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
+  const DISP = '"Bricolage Grotesque","Segoe UI",system-ui,sans-serif', BODY = 'Figtree,system-ui,-apple-system,"Segoe UI",sans-serif', MONO = '"JetBrains Mono",ui-monospace,Menlo,monospace';
+  // sky
+  const bg = c.createLinearGradient(0, 0, W * .4, H); bg.addColorStop(0, '#0B1030'); bg.addColorStop(.55, '#121845'); bg.addColorStop(1, '#251448'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  [[860, 170, 420, 'rgba(123,92,255,.30)'], [120, 1180, 480, 'rgba(47,69,224,.28)'], [980, 1050, 300, 'rgba(240,64,122,.14)']].forEach(([x, y, r, col]) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); });
+  const R = rng(hashStr(M.mk)); c.fillStyle = '#fff';
+  for (let i = 0; i < 240; i++) { c.globalAlpha = .15 + R() * .6; c.beginPath(); c.arc(R() * W, R() * H, R() * 1.6 + .3, 0, 7); c.fill(); } c.globalAlpha = 1;
+  // header
+  c.textBaseline = 'alphabetic'; c.fillStyle = '#A9B3EC'; c.font = `600 24px ${BODY}`; if ('letterSpacing' in c) c.letterSpacing = '4px';
+  c.fillText('ORBIT · MONTHLY REPORT CARD', P, 112); if ('letterSpacing' in c) c.letterSpacing = '0px';
+  c.fillStyle = '#FFFFFF'; c.font = `800 92px ${DISP}`; c.fillText(MONTH_FULL[M.m], P, 214);
+  const mw = c.measureText(MONTH_FULL[M.m]).width; c.fillStyle = '#8191FF'; c.font = `700 92px ${DISP}`; c.fillText(' ' + M.y, P + mw, 214);
+  const tg = c.createLinearGradient(P, 0, P + 520, 0); tg.addColorStop(0, '#FFD36B'); tg.addColorStop(.5, '#FF8A45'); tg.addColorStop(1, '#E05BFF');
+  c.fillStyle = tg; c.font = `700 40px ${DISP}`; c.fillText(M.title + (M.partial ? ' so far' : ''), P, 276);
+  const who = acctProfile(), nm = who && who.mode === 'account' && who.name ? who.name.trim() : '';
+  if (nm) { c.fillStyle = '#C3C9E8'; c.font = `500 26px ${BODY}`; c.fillText(fitText(c, nm + '’s month', 520), P, 320); }
+  const big = M.planets[M.planets.length - 1] || {color: '#8191FF', perfect: true, moons: [], k: M.mk, done: 600};
+  drawPlanetC(c, 900, 190, 64, big.color, true, (big.moons || []).map(h => h.color), hashStr(M.mk + 'hero'));
+  // stat tiles
+  const ty = 350, tw = (W - P * 2 - 2 * 22) / 3, th = 150;
+  [[fmtMin(M.done), 'time logged'], [`${M.lit}/${M.goalDays}`, 'days you reached a goal'], [`${M.best}`, `best streak (day${M.best === 1 ? '' : 's'})`]].forEach(([v, l], i) => {
+    const x = P + i * (tw + 22); rrect(c, x, ty, tw, th, 26); c.fillStyle = 'rgba(255,255,255,.07)'; c.fill(); c.strokeStyle = 'rgba(255,255,255,.14)'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = i === 2 ? '#FFB13D' : '#FFFFFF'; c.font = `700 50px ${MONO}`; c.fillText(fitText(c, v, tw - 48), x + 26, ty + 76);
+    c.fillStyle = '#AEB6DA'; c.font = `500 23px ${BODY}`; c.fillText(fitText(c, l, tw - 48), x + 26, ty + 118);
+  });
+  // habits (top 4)
+  let y = ty + th + 64; c.fillStyle = '#FFFFFF'; c.font = `700 32px ${DISP}`; c.fillText('Habits', P, y); y += 14;
+  const hs = M.habits.slice(0, 4);
+  if (!hs.length) { y += 50; c.fillStyle = '#AEB6DA'; c.font = `400 26px ${BODY}`; c.fillText('No time logged this month yet.', P, y); }
+  hs.forEach(p => {
+    y += 46; const col = okHex(p.h.color);
+    c.fillStyle = col; c.beginPath(); c.arc(P + 10, y - 9, 10, 0, 7); c.fill();
+    c.fillStyle = '#FFFFFF'; c.font = `600 28px ${BODY}`; c.fillText(fitText(c, p.h.name, 560), P + 34, y);
+    const pct = p.plan >= 1 ? Math.round(p.done / p.plan * 100) : null, rt = fmtMin(p.done) + (pct != null ? '  ·  ' + pct + '%' : '');
+    c.font = `700 25px ${MONO}`; c.fillStyle = '#DDE2FF'; c.textAlign = 'right'; c.fillText(rt, W - P, y); c.textAlign = 'left';
+    y += 16; rrect(c, P, y, W - P * 2, 12, 6); c.fillStyle = 'rgba(255,255,255,.10)'; c.fill();
+    const f = p.plan >= 1 ? clamp(p.done / p.plan, 0, 1) : (p.done >= 1 ? 1 : 0);
+    if (f > 0) { rrect(c, P, y, Math.max(12, (W - P * 2) * f), 12, 6); c.fillStyle = col; c.fill(); }
+    y += 4;
+  });
+  // calendar (left) + extras (right)
+  const cy0 = Math.min(910, y + 110);
+  c.fillStyle = '#FFFFFF'; c.font = `700 32px ${DISP}`; c.fillText('Every day', P, cy0);
+  const cs = 36, cg = 7, first = dowIdx(new Date(M.y, M.m, 1)), gy = cy0 + 28;
+  c.font = `600 18px ${BODY}`; c.fillStyle = '#8E97C4'; c.textAlign = 'center';
+  DOW.forEach((d, i) => c.fillText(d[0], P + i * (cs + cg) + cs / 2, gy + 18)); c.textAlign = 'left';
+  M.cells.forEach((cell, n) => {
+    const i = n + first, x = P + (i % 7) * (cs + cg), yy = gy + 30 + Math.floor(i / 7) * (cs + cg); rrect(c, x, yy, cs, cs, 8);
+    const lv = cell.lv;
+    if (lv === 4) { const g = c.createLinearGradient(x, yy, x + cs, yy + cs); g.addColorStop(0, '#FFD36B'); g.addColorStop(1, '#F29A2E'); c.fillStyle = g; }
+    else c.fillStyle = lv === 3 ? '#6F80FF' : lv === 2 ? 'rgba(129,145,255,.62)' : lv === 1 ? 'rgba(129,145,255,.32)' : lv === 'future' || lv === 'none' ? 'rgba(255,255,255,.04)' : 'rgba(255,255,255,.10)';
+    c.fill();
+    if (shieldedOn(cell.k) && lv !== 4 && lv !== 3) { c.fillStyle = '#7FD3FF'; c.font = `700 18px ${BODY}`; c.textAlign = 'center'; c.fillText('✦', x + cs / 2, yy + cs / 2 + 7); c.textAlign = 'left'; }
+  });
+  const rx = P + 7 * (cs + cg) + 60, rw = W - P - rx; let ry = cy0;
+  const side = (label, val, sub) => { c.fillStyle = '#AEB6DA'; c.font = `500 22px ${BODY}`; c.fillText(label, rx, ry); c.fillStyle = '#FFFFFF'; c.font = `700 36px ${DISP}`; c.fillText(fitText(c, val, rw), rx, ry + 44); if (sub) { c.fillStyle = '#8E97C4'; c.font = `400 20px ${BODY}`; c.fillText(fitText(c, sub, rw), rx, ry + 74); } ry += sub ? 116 : 92; };
+  side('Planets earned', M.planets.length ? `${M.planets.length} new planet${M.planets.length > 1 ? 's' : ''}` : 'None this month', M.planets.length ? '' : 'Keep a full week going to earn one');
+  if (M.planets.length) { M.planets.slice(0, 6).forEach((p, i) => drawPlanetC(c, rx + 20 + i * 62, ry - 14, 15, p.color, p.perfect, p.moons.map(h => h.color), hashStr(p.k))); ry += 42; }
+  side('Streak shields used', `${M.shields} of ${SHIELDS_PER_MONTH}`, M.shields ? 'Your flame was protected' : 'Never needed one');
+  const mt = M.moods[1] + M.moods[2] + M.moods[3];
+  c.fillStyle = '#AEB6DA'; c.font = `500 22px ${BODY}`; c.fillText('Mood', rx, ry);
+  if (mt) { c.font = `600 34px ${BODY}`; let x = rx; [3, 2, 1].forEach(v => { c.fillStyle = '#FFFFFF'; const s = moodE(v) + ' ' + M.moods[v]; c.fillText(s, x, ry + 46); x += c.measureText(s).width + 26; }); }
+  else { c.fillStyle = '#FFFFFF'; c.font = `700 30px ${DISP}`; c.fillText('Not rated yet', rx, ry + 44); }
+  // footer
+  c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(P, H - 92, W - P * 2, 2);
+  c.fillStyle = '#8E97C4'; c.font = `500 22px ${BODY}`; c.fillText('Made with Orbit · Give every habit the hours it deserves', P, H - 48);
+  c.textAlign = 'right'; c.fillText(M.partial ? 'Up to ' + MON[M.m] + ' ' + M.upto : '', W - P, H - 48); c.textAlign = 'left';
+}
+let MR = null;
+function reportMonths(now = new Date()) { const f = firstDay(), s = f ? fromKey(f) : now; return {min: new Date(s.getFullYear(), s.getMonth(), 1), max: new Date(now.getFullYear(), now.getMonth(), 1)}; }
+function openReport(mk) {
+  const now = new Date(); let m;
+  if (mk) { const [y, mm] = mk.split('-').map(Number); m = new Date(y, mm - 1, 1); }
+  else m = now.getDate() <= 7 ? new Date(now.getFullYear(), now.getMonth() - 1, 1) : new Date(now.getFullYear(), now.getMonth(), 1);
+  const R = reportMonths(now); if (m < R.min) m = R.min; if (m > R.max) m = R.max;
+  MR = {m}; renderReport();
+}
+function renderReport() {
+  const now = new Date(), M = monthStats(MR.m.getFullYear(), MR.m.getMonth(), now), R = reportMonths(now);
+  const lastMk = dkey(new Date(now.getFullYear(), now.getMonth() - 1, 1)).slice(0, 7);
+  if (M.mk === lastMk && S.plan.reportSeen !== lastMk) { S.plan.reportSeen = lastMk; Store.savePlan(); const rb = $('.report-bar'); if (rb) rb.remove(); }
+  const canShare = !!(navigator.canShare && window.File);
+  $('#modal-root').innerHTML = `<div class="modal-back" data-act="close-back"><div class="modal mr-modal" role="dialog" aria-modal="true" aria-labelledby="mr-title" style="width:min(560px,100%)">
+    <div class="m-head"><div><p class="eyebrow">Monthly report card</p><h2 id="mr-title">${MONTH_FULL[M.m]} ${M.y}${M.partial ? ' <span class="muted" style="font-size:16px">so far</span>' : ''}</h2></div>
+      <div class="nav-row"><button class="icon-btn" data-act="mr-step" data-v="-1" aria-label="Previous month" ${MR.m > R.min ? '' : 'disabled'}>‹</button><button class="icon-btn" data-act="mr-step" data-v="1" aria-label="Next month" ${MR.m < R.max ? '' : 'disabled'}>›</button><button class="icon-btn" data-act="close-modal" aria-label="Close">×</button></div></div>
+    <div class="m-body"><div class="mr-wrap"><canvas id="mr-canvas" width="1080" height="1350" role="img" aria-label="${esc(`${MONTH_FULL[M.m]} ${M.y}: ${fmtMin(M.done)} logged, a goal reached on ${M.lit} of ${M.goalDays} days, best streak ${M.best}, ${M.planets.length} new planets, ${M.shields} shields used.`)}"></canvas></div></div>
+    <div class="m-foot"><span class="hint">Save it as an image to keep, or share it.</span><div class="r">${canShare ? '<button class="btn" data-act="mr-share">Share</button>' : ''}<button class="btn primary" data-act="mr-save" data-fk="mr-save">Save image</button></div></div>
+  </div></div>`;
+  document.body.style.overflow = 'hidden';
+  MR.ready = drawReport($('#mr-canvas'), M);
+}
+function reportBlob() { const cv = $('#mr-canvas'); return (MR && MR.ready || Promise.resolve()).then(() => new Promise(r => cv.toBlob(r, 'image/png'))); }
+const reportName = () => 'orbit-report-' + MR.m.getFullYear() + '-' + pad(MR.m.getMonth() + 1) + '.png';
+async function saveReport() {
+  const b = await reportBlob(); if (!b) { toast('Couldn’t make the image. Try again.'); return; }
+  const url = URL.createObjectURL(b), a = document.createElement('a'); a.href = url; a.download = reportName();
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+  toast('Saved ' + reportName() + '. On a phone, you can also press and hold the picture to save it.');
+}
+async function shareReport() {
+  const b = await reportBlob(); if (!b) return;
+  const file = new File([b], reportName(), {type: 'image/png'});
+  if (navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file], title: 'My Orbit month'}); } catch (e) {} }
+  else saveReport();
+}
+function reportBarHTML(now) {
+  if (now.getDate() > 7 || !S.plan.habits.length) return '';
+  const lm = new Date(now.getFullYear(), now.getMonth() - 1, 1), mk = dkey(lm).slice(0, 7), f = firstDay();
+  if (S.plan.reportSeen === mk || !f || f.slice(0, 7) > mk) return '';
+  return `<div class="viewbar report-bar" role="status"><span>Your ${MONTH_FULL[lm.getMonth()]} report card is ready.</span><span class="head-actions"><button class="btn sm primary" data-act="report" data-v="${mk}" data-fk="rb-open">See it</button><button class="icon-btn" data-act="report-x" data-v="${mk}" aria-label="Dismiss">×</button></span></div>`;
 }
 
 /* ---------- v0.13 pause & archive ---------- */
@@ -1978,6 +2468,7 @@ function renderReview() {
         <div class="stat"><b>${diff == null ? '–' : (diff >= 0 ? '+' : '') + diff + '%'}</b><span>${diff == null ? 'no time the week before' : 'vs. the week before'}</span></div>
       </div>
       ${W.rows.length ? `<div class="rv-rows">${sorted.map(r => `<div class="rv-row" style="--hc:${esc(r.h.color)}"><div class="top"><b><span class="h-dot"></span>${esc(r.h.name)}</b><span class="muted">${fmtExact(r.dn)} of ${fmtMin(r.pl)} · ${r.met}/${r.goals} days${streakOf(r.h, now) >= 2 && thisWeek ? ` · <span class="streak">${flameSVG('xs')} ${streakOf(r.h, now)}</span>` : ''}</span></div><div class="bar thin"><i style="width:${r.pl > 0 ? clamp(r.dn / r.pl * 100, 0, 100) : (r.dn > 0 ? 100 : 0)}%"></i></div></div>`).join('')}</div>` : '<p class="hint">No habits were active this week.</p>'}
+      ${reviewMoodHTML(W, now)}
       ${best.dn >= 1 ? `<p style="font-size:14px">Your strongest day: <b>${WEEKDAY[best.d.getDay()]}</b>, with ${fmtExact(best.dn)}.${sorted.length && sorted[0].pl > 0 ? ` Most on track: <b>${esc(sorted[0].h.name)}</b>.` : ''}</p>` : ''}
       <div class="field"><label class="lbl" for="rv-good">What went well?</label><textarea id="rv-good" data-rv="good" maxlength="1000" style="min-height:64px">${esc(rev.good || '')}</textarea></div>
       <div class="field"><label class="lbl" for="rv-next">One thing to try next week</label><textarea id="rv-next" data-rv="next" maxlength="1000" style="min-height:64px" placeholder="e.g. Do Spanish right after lunch, not at night">${esc(rev.next || '')}</textarea></div>
@@ -1999,11 +2490,12 @@ const ICON = {
 };
 function focusKey(k) { if (!k) return false; const el = document.querySelector('[data-fk="' + k + '"]'); if (el) { el.focus({preventScroll: true}); return true; } return false; }
 function renderPlanner() {
-  const v = $('#view-planner'); STREAKS = new Map(); OSTREAK = null;
+  const v = $('#view-planner'); STREAKS = new Map(); OSTREAK = null; GX = null;
   const fk = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fk : null;
   if (!S.loaded) { v.innerHTML = '<div class="wrap"><div class="loading">Loading your habits…</div></div>'; return; }
   resetCache();
   const now = new Date(); const hs = S.plan.habits; const V = viewInfo(now), vd = V.vd;
+  if (hs.length) applyShields(now);
   const vis = hs.filter(h => activeOn(h, V.k)), live = vis.filter(h => !pausedOn(h, V.k)), pz = vis.filter(h => pausedOn(h, V.k));
   const nArch = hs.filter(h => h.archived).length, noLive = !hs.some(h => !h.archived);
   const pzHTML = pz.length ? `<div class="sub-head"><h2 class="eyebrow">Paused · ${pz.length}</h2><span class="hint">Paused days have no goal, so streaks stay safe.</span></div>` + pz.map(h => pausedRowHTML(h, now)).join('') : '';
@@ -2016,15 +2508,18 @@ function renderPlanner() {
       <div class="dh-right">${hs.length ? flameBadgeHTML(now) : ''}<div class="daystats" id="daystats">${dayStatsHTML(now)}</div></div>
     </div>
     ${banner}
+    ${V.when === 'today' ? reportBarHTML(now) : ''}
     ${nudge().on ? `<div id="nudge-board">${nudgeHTML(now)}</div>` : ''}
     <div class="layout">
       <section class="list" aria-label="Your habits">
         ${hs.length && !(noLive && V.when !== 'past') ? `<div class="head-actions"><button class="btn primary" data-act="new-habit" data-fk="new">${ICON.plus} New habit</button>${V.when !== 'future' && live.length ? `<button class="btn" data-act="settle" data-fk="settle-day">${ICON.check} Settle up ${V.when === 'today' ? 'today' : 'this day'}</button>` : ''}</div>` + (vis.length ? live.map(h => cardHTML(h, now)).join('') + pzHTML : `<div class="empty"><p class="eyebrow">Nothing here yet</p><h2>No habits had started on this day</h2><p>Habits show up from their start date onward. To record time from before then, open a habit and set an earlier start date.</p></div>`) : emptyHTML()}
         ${archHTML}
+        ${hs.length ? `<div class="panel gx-panel" id="gx-panel">${galaxyPanelHTML(now)}</div>` : ''}
         ${hs.length ? `<div class="panel hist-panel" id="hist-panel">${historyPanelHTML(now)}</div>` : ''}
       </section>
       <aside class="aside">
         <div class="panel" id="timer-panel">${timerHTML(now)}</div>
+        ${hs.length && V.when !== 'future' ? `<div class="panel mood-panel" id="mood-panel">${moodPanelHTML(now)}</div>` : ''}
         <div class="panel" id="inbox-panel">${inboxHTML()}</div>
         ${hs.length ? `<div class="panel bank" id="bank-panel">${bankHTML(now)}</div><div class="panel" id="week-panel">${weekChartHTML(now)}</div>` : ''}
       </aside>
@@ -2033,6 +2528,7 @@ function renderPlanner() {
   const hw = $('#hist-panel .hm-wide'); if (hw) hw.scrollLeft = hw.scrollWidth;
   focusKey(fk);
   checkStreakGrow(now);
+  checkPlanets(now);
 }
 function dayStatsHTML(now) {
   const V = viewInfo(now);
@@ -2360,7 +2856,7 @@ function openEditor(hid) {
   ED = {h, isNew: !hid, ref: new Date(), confirmDel: false, targetTouched: !!hid, err: ''};
   renderEditor(); setTimeout(() => { const n = $('#ed-name'); if (n) n.focus(); }, 30);
 }
-function closeModal() { $('#modal-root').innerHTML = ''; HV = null; AR = null; FB = null; RV = null; ED = null; BK = null; SU = null; AJ = null; document.body.style.overflow = ''; }
+function closeModal() { $('#modal-root').innerHTML = ''; GV = null; MR = null; HV = null; AR = null; FB = null; RV = null; ED = null; BK = null; SU = null; AJ = null; document.body.style.overflow = ''; }
 function renderEditor() {
   const h = ED.h, back = $('.modal-back'), sc = back ? back.scrollTop : 0;
   const daily = h.period === 'daily';
@@ -2893,6 +3389,7 @@ function goSlide(i) {
 /* ---------- about: developer log (shared, editors post) ---------- */
 /* Developer log for the GitHub version: add a new entry at the top of this list, then commit. */
 const DEVLOG = [
+  {"id": "v0-14-galaxy-shields-mood-report", "kind": "Feature", "version": "v0.14", "createdAt": "2026-12-14T14:00:00.000Z", "title": "Your galaxy, streak shields, mood check-ins and a monthly report card", "body": "Four new ways to see how far you've come.\n• Your galaxy: every week you keep your flame going (a goal reached on at least 3 days, and no missed days) adds a planet to your own galaxy, under your habits. Its size shows how much time you gave that week, its colour comes from the habit you spent the most time on, a gold ring means every goal was met every day, and each moon is a habit that reached its goal on 5 or more days. Past weeks count too, so your galaxy already has planets from your history. Tap a planet to see its week.\n• Streak shields: you get 2 each month. If you miss a day while your streak is going, a shield covers it by itself the next day, so your flame keeps burning. Shields left this month show next to your streak, and shielded days have a blue outline in History. If you later fill in that day with Settle up, the shield comes back.\n• How did today feel?: tap a mood (😊 😐 😫) and your energy (⚡ 🔋 🪫) in the right column, or in the small card that pops up when you stop the timer. Week review now shows your week's moods and the patterns from your last 4 weeks, like which days your energy is highest and which habit goes with your best days.\n• Monthly report card: a picture of your month with your total time, goal days, best streak, habits, a calendar, new planets, shields and moods. Open it from History, or from the banner in the first week of a new month. Save it as an image or share it."},
   {"id": "v0-13-streak-flame", "kind": "Feature", "version": "v0.13", "createdAt": "2026-12-14T10:00:00.000Z", "title": "Streak flame, pause & archive, and History", "body": "Three things to keep you going.\n• Streak flame: a flame at the top of the planner shows how many days in a row you've reached at least one habit's goal. It lights up once today counts, and a small celebration pops up each time your streak grows, with bigger ones at 3, 7, 30 and 100 days. Rest days don't break it.\n• Pause and archive: open a habit and choose Take a break. A paused habit has no goal on paused days, so your streaks stay safe, and it comes back by itself on the date you pick (or when you press Resume). Archive a habit you're done with: it leaves your planner, but its history stays. Find it again under Archived habits.\n• History: a heatmap of your past months under your habits. Brighter squares mean more goals reached, and gold means every goal that day. Open history for a full year, a month view with the time for each day, your best streak, and a view for each habit. Tap a day to open it.\n• Back to the welcome screen: tap your name (or Guest) at the top to open a small menu with Back to welcome screen. From there, Back to my planner brings you straight back."},
   {"id": "v0-12-welcome", "kind": "Feature", "version": "v0.12", "createdAt": "2026-12-14T08:00:00.000Z", "title": "A starry welcome screen", "body": "Orbit now opens with a welcome screen under a night sky full of twinkling stars, with the odd shooting star.\n• Log in or create an account, with email or Google. This is a preview for now: accounts aren't connected to a server yet, your password is never saved or sent, and your habits stay in this browser. Real sign-in and sync across devices are planned for a later version.\n• Continue as guest: no account needed, go straight to your planner.\n• \"Skip this screen next time\" is on by default, so you only see it once. Untick it to see the welcome screen again on your next visit.\n• Your name (or Guest) now shows in the top bar. Tap it, or open Settings → Account, to log in, log out or bring the welcome screen back. Logging out never deletes your habits.\n• If you log in with a nickname, the Feedback board fills it in for you."},
   {"id": "v0-11-feedback", "kind": "Feature", "version": "v0.11", "createdAt": "2026-12-14T06:00:00.000Z", "title": "Feedback board", "body": "A new Feedback button sits in the top-right corner, next to Settings. It opens a board where everyone who uses Orbit can share ideas and report problems, and read each other's notes.\n• Leave a note: pick Idea, Something's not working or Other, and write as much as you like.\n• Your name or nickname is optional. If you add one, choose who sees it: everyone, only the developer (other users see Anonymous), or nobody.\n• Notes you posted are marked You.\n• Only your note is shared. Your habits and times stay on your device.\n• Half-written notes are kept, so closing the window doesn't lose them."},
@@ -3004,7 +3501,19 @@ document.addEventListener('click', e => {
     case 'memo-toggle': if (MEMO_OPEN.has(id)) MEMO_OPEN.delete(id); else MEMO_OPEN.add(id); renderPlanner(); break;
     case 'link-add': if (ED) { ED.h.links.push({label: '', url: ''}); renderEditor(); const ins = document.querySelectorAll('.link-row .lr-url'); if (ins.length) ins[ins.length - 1].focus(); } break;
     case 'link-del': if (ED) { ED.h.links.splice(+v, 1); renderEditor(); } break;
-    case 'stop': stopTimer(); break;
+    case 'stop': stopTimer(); setTimeout(askMood, 400); break;
+    case 'mood': { const k = el.dataset.k; setMood(k, el.dataset.f, +v); const r = moodOf(k); renderMood(); const pop = el.closest('#mood-pop');
+      if (pop) { pop.querySelectorAll('.mood-row').forEach(x => x.remove()); pop.querySelector('.mp-card').insertAdjacentHTML('beforeend', moodRowsHTML(k, 'pop')); if (r && r.m && r.e) { setTimeout(closeMoodPop, 700); toast('Thanks! Saved to today’s check-in.'); } }
+      focusKey(el.dataset.fk); break; }
+    case 'mood-pop-x': closeMoodPop(); break;
+    case 'galaxy': openGalaxy(); break;
+    case 'gx-pick': if (GV) { GV.sel = +v; const fk = el.dataset.fk; renderGalaxy(); focusKey(fk); } else openGalaxy(+v); break;
+    case 'pc-open': closeStreakCele(); openGalaxy(); break;
+    case 'report': closeModal(); openReport(v || null); break;
+    case 'report-x': S.plan.reportSeen = v; Store.savePlan(); renderPlanner(); break;
+    case 'mr-step': if (MR) { MR.m = new Date(MR.m.getFullYear(), MR.m.getMonth() + +v, 1); renderReport(); } break;
+    case 'mr-save': saveReport(); break;
+    case 'mr-share': shareReport(); break;
     case 'pause': pauseTimer(); break;
     case 'resume': resumeTimer(); break;
     case 'adjust': openAdjust(id, viewInfo().k); break;
@@ -3111,7 +3620,7 @@ document.addEventListener('click', e => {
 $('#celebrate').addEventListener('click', closeCele);
 $('#streak-cele').addEventListener('click', e => { if (e.target.id === 'streak-cele') closeStreakCele(); });
 document.addEventListener('submit', e => { if (e.target.id === 'dl-form') { e.preventDefault(); submitDevlog(); } else if (e.target.id === 'inbox-form') { e.preventDefault(); addInbox(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#acct-menu').hidden) { acctMenu(false); $('#acct-chip').focus(); } else if (!$('#streak-cele').hidden) closeStreakCele(); else if (!$('#celebrate').hidden) closeCele(); else if (!$('#calpop').hidden) { openCal(false); $('#cal-btn').focus(); } else if ($('.modal-back')) closeModal(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#acct-menu').hidden) { acctMenu(false); $('#acct-chip').focus(); } else if (!$('#streak-cele').hidden) closeStreakCele(); else if (!$('#mood-pop').hidden) closeMoodPop(); else if (!$('#celebrate').hidden) closeCele(); else if (!$('#calpop').hidden) { openCal(false); $('#cal-btn').focus(); } else if ($('.modal-back')) closeModal(); } });
 document.addEventListener('input', e => {
   if (e.target.dataset && e.target.dataset.fb && FB) { fbInput(e.target); return; }
   const t = e.target;
