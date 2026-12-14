@@ -62,6 +62,33 @@ button{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:21px;letter-spacing:-.02em;border:0;background:none;cursor:pointer;padding:4px 2px}
 .brand svg{width:30px;height:30px}
 .spacer{flex:1}
+.fb-btn{gap:6px;padding:7px 13px}
+.fb-btn svg{width:16px;height:16px}
+@media (max-width:560px){.fb-btn .fb-t{display:none}.fb-btn{padding:0;width:34px;height:34px;border-radius:50%}}
+.fb-kind{display:flex;flex-wrap:wrap;gap:8px}
+.fb-kind button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--muted)}
+.fb-kind button[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);background:var(--accent-soft)}
+.fb-count{font-size:12px;color:var(--muted);text-align:right}
+.fb-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fb-compose{display:grid;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.fb-compose textarea,.fb-compose input[type=text]{background:var(--surface)}
+.fb-vis{display:grid;gap:8px}
+.fb-vis label{display:flex;gap:9px;align-items:flex-start;font-size:14px;cursor:pointer}
+.fb-vis input{width:17px;height:17px;margin-top:2px;flex:none;accent-color:var(--accent)}
+.fb-vis label.off{opacity:.45;cursor:not-allowed}
+.fb-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.fb-banner{font-size:13px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--gold) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line))}
+.fb-list{display:grid;gap:10px}
+.fb-item{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:grid;gap:8px}
+.fb-item.mine{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.fb-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--muted)}
+.fb-meta b{color:var(--ink)}
+.fb-tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--surface-2);color:var(--ink)}
+.fb-tag.problem{background:color-mix(in srgb,var(--warn) 16%,var(--surface))}
+.fb-tag.idea{background:color-mix(in srgb,var(--gold) 20%,var(--surface))}
+.fb-you{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.fb-msg{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5}
+.fb-empty{text-align:center;padding:22px 10px;color:var(--muted);font-size:14px}
 .sync{font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface-2)}
 .sync::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted)}
 .sync[data-mode="cloud"]::before{background:var(--good)}
@@ -534,6 +561,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
     <button class="nudge-btn" data-act="nudge-toggle" id="btn-nudge" aria-pressed="false" title="A planner view for days when starting is hard: your backlog, gentle nudges and floating reminders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M5 3 2 6M19 3l3 3"/></svg>Nudge mode <span class="nb-state">Off</span></button>
     <span class="spacer"></span>
     <span class="sync" id="sync" data-mode="loading">Connecting…</span>
+    <button class="btn fb-btn" data-act="feedback" id="btn-feedback" aria-label="Send feedback" title="Suggest an improvement or report a problem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg><span class="fb-t">Feedback</span></button>
     <button class="icon-btn" data-act="settings" id="btn-settings" aria-label="Sound and app settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <div class="datenav" id="datenav" role="group" aria-label="Choose a day to view">
       <button class="icon-btn" data-act="view-prev" aria-label="Previous day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
@@ -1712,7 +1740,7 @@ function openEditor(hid) {
   ED = {h, isNew: !hid, ref: new Date(), confirmDel: false, targetTouched: !!hid, err: ''};
   renderEditor(); setTimeout(() => { const n = $('#ed-name'); if (n) n.focus(); }, 30);
 }
-function closeModal() { $('#modal-root').innerHTML = ''; RV = null; ED = null; BK = null; SU = null; AJ = null; document.body.style.overflow = ''; }
+function closeModal() { $('#modal-root').innerHTML = ''; FB = null; RV = null; ED = null; BK = null; SU = null; AJ = null; document.body.style.overflow = ''; }
 function renderEditor() {
   const h = ED.h, back = $('.modal-back'), sc = back ? back.scrollTop : 0;
   const daily = h.period === 'daily';
@@ -1848,6 +1876,120 @@ function deleteHabit() {
   if (S.plan.active && S.plan.active.habitId === id) stopTimer(false);
   S.plan.habits = S.plan.habits.filter(x => x.id !== id);
   closeModal(); Store.savePlan(); renderPlanner(); toast('Deleted ' + name + '.');
+}
+
+/* ---------- feedback board: notes everyone can read ---------- */
+/* Shared storage is a free Firebase Firestore database. Paste your project's values here
+   (Firebase console → Project settings → Your apps → Web app → firebaseConfig).
+   While they are empty, the board works on this device only, so you can try it out. */
+const FEEDBACK_DB = {projectId: '', apiKey: ''};
+const FB_KEY = 'orbit-feedback-v1';
+const FB_KINDS = [{id: 'idea', label: 'Idea', icon: '💡'}, {id: 'problem', label: 'Something’s not working', icon: '🐞'}, {id: 'other', label: 'Other', icon: '💬'}];
+const FB_VIS = [{id: 'public', label: 'Show my name to everyone'}, {id: 'dev', label: 'Hide my name from other users', sub: 'Only the developer sees it'}, {id: 'anon', label: 'Stay fully anonymous', sub: 'Nobody sees a name, not even the developer'}];
+let FB = null;
+const fbCloud = () => !!(FEEDBACK_DB.projectId && FEEDBACK_DB.apiKey);
+function fbStore() { try { return JSON.parse(localStorage.getItem(FB_KEY)) || {}; } catch (e) { return {}; } }
+function fbSave(patch) { try { localStorage.setItem(FB_KEY, JSON.stringify(Object.assign(fbStore(), patch))); } catch (e) {} }
+function appVersion() { return (DEVLOG[0] && DEVLOG[0].version) || ''; }
+function fbUrl(path) { return 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(FEEDBACK_DB.projectId) + '/databases/(default)/documents' + path + (path.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(FEEDBACK_DB.apiKey); }
+async function fbLoad() {
+  if (!fbCloud()) { FB.items = (fbStore().local || []).slice().sort((x, y) => y.at.localeCompare(x.at)); FB.loading = false; renderFeedback(); return; }
+  try {
+    const r = await fetch(fbUrl(':runQuery'), {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({structuredQuery: {from: [{collectionId: 'feedback'}], orderBy: [{field: {fieldPath: 'createdAt'}, direction: 'DESCENDING'}], limit: 200}})});
+    if (!r.ok) throw new Error('status ' + r.status);
+    const rows = await r.json();
+    if (!FB) return;
+    FB.items = rows.filter(x => x.document).map(({document: d}) => { const f = d.fields || {}, v = k => f[k] ? (f[k].stringValue ?? f[k].timestampValue ?? '') : '';
+      return {id: d.name.split('/').pop(), kind: v('kind'), msg: v('msg'), name: v('name'), at: v('createdAt') || d.createTime}; });
+    FB.err = '';
+  } catch (e) { if (!FB) return; FB.err = navigator.onLine === false ? 'You’re offline, so the board can’t load right now.' : 'The board couldn’t load just now. Try again in a moment.'; }
+  FB.loading = false; renderFeedback();
+}
+function openFeedback() {
+  const st = fbStore();
+  FB = {kind: st.draftKind || 'idea', msg: st.draft || '', name: st.name || '', vis: st.vis || 'public', sending: false, err: '', sendErr: '', items: [], loading: true, open: !!st.draft};
+  renderFeedback(); fbLoad();
+}
+function fbWho(x) { return x.name ? esc(x.name) : 'Anonymous'; }
+function fbWhen(iso) {
+  const d = new Date(iso); if (isNaN(d)) return '';
+  const mins = (Date.now() - d) / 60000;
+  if (mins < 1) return 'just now'; if (mins < 60) return Math.floor(mins) + ' min ago'; if (mins < 1440) return Math.floor(mins / 60) + ' h ago';
+  return MON[d.getMonth()] + ' ' + d.getDate() + (d.getFullYear() !== new Date().getFullYear() ? ', ' + d.getFullYear() : '');
+}
+function fbComposeHTML() {
+  if (!FB.open) return `<div class="fb-row"><span class="hint">Ideas and problems from everyone who uses Orbit. Add yours!</span><button class="btn primary" data-act="fb-open">${ICON.plus} Leave a note</button></div>`;
+  const named = FB.name.trim().length > 0;
+  return `<div class="fb-compose">
+    <div class="field"><span class="lbl" id="fb-kind-l">What is it about?</span><div class="fb-kind" role="group" aria-labelledby="fb-kind-l">${FB_KINDS.map(k => `<button type="button" data-act="fb-kind" data-v="${k.id}" aria-pressed="${FB.kind === k.id}"><span aria-hidden="true">${k.icon}</span>${k.label}</button>`).join('')}</div></div>
+    <div class="field"><label class="lbl" for="fb-msg">Your note</label><textarea id="fb-msg" data-fb="msg" maxlength="2000" style="min-height:110px" placeholder="${FB.kind === 'problem' ? 'What happened, and what did you expect to happen?' : 'e.g. I wish I could see a whole month of my habits at once'}">${esc(FB.msg)}</textarea><div class="fb-count mono" id="fb-count">${FB.msg.length} / 2000</div></div>
+    <div class="field"><label class="lbl" for="fb-name">Name or nickname <span class="muted" style="font-weight:400">(optional)</span></label><input type="text" id="fb-name" data-fb="name" maxlength="40" autocomplete="nickname" value="${esc(FB.name)}" placeholder="Leave empty to post anonymously"></div>
+    <div class="fb-vis" role="radiogroup" aria-label="Who sees your name" id="fb-vis">${FB_VIS.map(o => `<label class="${!named && o.id !== 'anon' ? 'off' : ''}"><input type="radio" name="fb-vis" value="${o.id}" data-fb="vis" ${(named ? FB.vis : 'anon') === o.id ? 'checked' : ''} ${!named && o.id !== 'anon' ? 'disabled' : ''}><span>${o.label}${o.sub ? `<br><span class="hint">${o.sub}</span>` : ''}</span></label>`).join('')}</div>
+    <div class="fb-hp" aria-hidden="true"><label>Leave this empty <input type="text" id="fb-hp" tabindex="-1" autocomplete="off"></label></div>
+    <p class="hint">Everyone using Orbit can read this board. Only your note is shared; your habits and times stay on your device.</p>
+    ${FB.sendErr ? `<p class="fb-banner" role="alert">${esc(FB.sendErr)}</p>` : ''}
+    <div class="fb-row"><span class="hint" id="fb-as">${fbAsText()}</span><div class="head-actions" style="margin:0"><button type="button" class="btn ghost" data-act="fb-cancel">Cancel</button><button type="button" class="btn primary" data-act="fb-send" id="fb-send" ${FB.msg.trim().length < 3 || FB.sending ? 'disabled' : ''}>${FB.sending ? 'Posting…' : 'Post note'}</button></div></div>
+  </div>`;
+}
+function fbAsText() {
+  const n = FB.name.trim();
+  if (!n || FB.vis === 'anon') return 'Posting as <b>Anonymous</b>';
+  return FB.vis === 'dev' ? 'Others see <b>Anonymous</b>; the developer sees <b>' + esc(n) + '</b>' : 'Posting as <b>' + esc(n) + '</b>';
+}
+function renderFeedback() {
+  if (!FB) return;
+  const back = $('.modal-back'), sc = back ? back.scrollTop : 0, mine = fbStore().mine || [];
+  const list = FB.loading ? '<div class="fb-empty">Loading notes…</div>'
+    : FB.err ? `<div class="fb-empty">${esc(FB.err)}<br><button class="btn sm" data-act="fb-reload" style="margin-top:10px">Try again</button></div>`
+    : !FB.items.length ? '<div class="fb-empty">No notes yet. Be the first to share an idea!</div>'
+    : FB.items.map(x => { const k = FB_KINDS.find(z => z.id === x.kind) || FB_KINDS[2];
+      return `<article class="fb-item ${mine.includes(x.id) ? 'mine' : ''}"><div class="fb-meta"><span class="fb-tag ${k.id}">${k.icon} ${k.label}</span><b>${fbWho(x)}</b>${mine.includes(x.id) ? '<span class="fb-you">You</span>' : ''}<span>${fbWhen(x.at)}</span></div><div class="fb-msg">${esc(x.msg)}</div></article>`; }).join('');
+  $('#modal-root').innerHTML = `<div class="modal-back" data-act="close-back"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="fb-title" style="width:min(600px,100%)">
+    <div class="m-head"><div><p class="eyebrow">Feedback board</p><h2 id="fb-title">Help make Orbit better</h2></div><button class="icon-btn" data-act="close-modal" aria-label="Close">×</button></div>
+    <div class="m-body" style="display:grid;gap:16px">
+      ${fbCloud() ? '' : '<p class="fb-banner">Preview: the shared board isn’t connected yet, so notes are saved on this device only.</p>'}
+      ${fbComposeHTML()}
+      <div class="fb-list" aria-live="polite">${list}</div>
+    </div>
+    <div class="m-foot"><span class="hint">${FB.items.length ? FB.items.length + (FB.items.length === 1 ? ' note' : ' notes') : ''}</span><div class="r"><button class="btn" data-act="close-modal">Close</button></div></div>
+  </div></div>`;
+  document.body.style.overflow = 'hidden';
+  const nb = $('.modal-back'); if (nb) nb.scrollTop = sc;
+}
+function fbInput(el) {
+  const f = el.dataset.fb;
+  if (f === 'vis') { FB.vis = el.value; fbSave({vis: FB.vis}); }
+  else FB[f] = el.value;
+  if (f === 'msg') { fbSave({draft: FB.msg}); const c = $('#fb-count'); if (c) c.textContent = FB.msg.length + ' / 2000'; }
+  if (f === 'name') {
+    fbSave({name: FB.name}); const named = FB.name.trim().length > 0;
+    $$('#fb-vis input').forEach(i => { const off = !named && i.value !== 'anon'; i.disabled = off; i.closest('label').classList.toggle('off', off); i.checked = (named ? FB.vis : 'anon') === i.value; });
+  }
+  const b = $('#fb-send'); if (b) b.disabled = FB.msg.trim().length < 3 || FB.sending;
+  const as = $('#fb-as'); if (as) as.innerHTML = fbAsText();
+}
+function fbId() { return Date.now().toString(36) + Array.from(crypto.getRandomValues(new Uint8Array(8)), n => (n % 36).toString(36)).join(''); }
+async function sendFeedback() {
+  if (!FB || FB.sending || FB.msg.trim().length < 3) return;
+  const n = FB.name.trim(), vis = n ? FB.vis : 'anon', id = fbId(), at = new Date().toISOString();
+  const note = {id, kind: FB.kind, msg: FB.msg.trim(), name: vis === 'public' ? n : '', at};
+  const finish = () => { const st = fbStore(); fbSave({draft: '', mine: [id, ...(st.mine || [])].slice(0, 200)}); FB.msg = ''; FB.open = false; FB.sending = false; FB.sendErr = ''; FB.items = [note, ...FB.items.filter(x => x.id !== id)]; renderFeedback(); toast('Thanks! Your note is on the board.'); };
+  if ($('#fb-hp') && $('#fb-hp').value) { FB.open = false; renderFeedback(); return; }
+  if (!fbCloud()) { const st = fbStore(); fbSave({local: [{...note, hidden: vis === 'dev' ? n : ''}, ...(st.local || [])].slice(0, 200)}); finish(); return; }
+  FB.sending = true; FB.sendErr = ''; renderFeedback();
+  const sv = x => ({stringValue: x});
+  try {
+    const r = await fetch(fbUrl('/feedback?documentId=' + id), {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({fields: {kind: sv(note.kind), msg: sv(note.msg), name: sv(note.name), version: sv(appVersion()), createdAt: {timestampValue: at}}})});
+    if (!r.ok) throw new Error('status ' + r.status);
+    if (vis === 'dev') fetch(fbUrl('/feedback_names?documentId=' + id), {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({fields: {name: sv(n)}})}).catch(() => {});
+    if (FB) finish();
+  } catch (e) {
+    if (!FB) return; FB.sending = false;
+    FB.sendErr = navigator.onLine === false ? 'You’re offline, so the note wasn’t posted. It’s kept here; try again when you’re back online.' : 'The note couldn’t be posted just now. It’s kept here; please try again.';
+    renderFeedback();
+  }
 }
 
 /* ---------- settings ---------- */
@@ -2084,6 +2226,7 @@ function goSlide(i) {
 /* ---------- about: developer log (shared, editors post) ---------- */
 /* Developer log for the GitHub version: add a new entry at the top of this list, then commit. */
 const DEVLOG = [
+  {"id": "v0-11-feedback", "kind": "Feature", "version": "v0.11", "createdAt": "2026-12-14T06:00:00.000Z", "title": "Feedback board", "body": "A new Feedback button sits in the top-right corner, next to Settings. It opens a board where everyone who uses Orbit can share ideas and report problems, and read each other's notes.\n• Leave a note: pick Idea, Something's not working or Other, and write as much as you like.\n• Your name or nickname is optional. If you add one, choose who sees it: everyone, only the developer (other users see Anonymous), or nobody.\n• Notes you posted are marked You.\n• Only your note is shared. Your habits and times stay on your device.\n• Half-written notes are kept, so closing the window doesn't lose them."},
   {"id": "v0-10-start-easier", "kind": "Feature", "version": "v0.10", "createdAt": "2026-11-09T01:00:00.000Z", "title": "Reminders, Just 5 min, Inbox and Week review", "body": "Four ways to make starting easier.\n• Reminders: Settings → Reminders sends a notification when a daily time slot starts (or 5 or 10 minutes before), while Orbit is open. \"Add slots to my calendar\" puts them in your phone's calendar with alerts, so they work even when Orbit is closed.\n• Just 5 min: a button next to Start. The timer runs with a small goal of five minutes, then asks if you want to keep going.\n• Inbox: a quick notepad in the right column for thoughts and to-dos that don't belong to a habit yet. Tick them off, then clear them.\n• Streaks and Week review: habit cards show how many days in a row you've met the goal. Week review (under This week) sums up your week, compares it with the week before, and gives you space to note what went well and what to try next."},
   {"id": "v0-9-links-notes", "kind": "Feature", "version": "v0.9", "createdAt": "2026-11-06T20:00:00.000Z", "title": "Links and notes on every habit", "body": "Less switching between apps before you get started.\n• Edit a habit → Links & notes: save the websites, files or map addresses you use for it. They show on the habit card, one tap to open.\n• Turn on \"Open these links when I press Start\" and Start opens them for you along with the timer.\n• Write notes for each habit (steps, page numbers, a reminder to yourself). They show on the card, and long notes fold up.\n• Links and notes are saved with your habits and included in Backup."},
   {"id": "v0-8-install-backup", "kind": "Feature", "version": "v0.8", "createdAt": "2026-10-17T16:00:00.000Z", "title": "Install Orbit and back up your data", "body": "• Add Orbit to your home screen and it opens like an app, even without internet.\n• Settings → Backup: download a backup file of your habits and times, and restore it in another browser or device.\n• The empty planner now starts with just New habit."},
@@ -2165,6 +2308,12 @@ document.addEventListener('click', e => {
     case 'go-planner': show('planner'); break;
     case 'jump-log': $('#devlog').scrollIntoView({behavior: 'smooth'}); break;
     case 'settings': openSettings(); break;
+    case 'feedback': openFeedback(); break;
+    case 'fb-open': if (FB) { FB.open = true; renderFeedback(); const m = $('#fb-msg'); if (m) m.focus(); } break;
+    case 'fb-cancel': if (FB) { FB.open = false; FB.sendErr = ''; renderFeedback(); } break;
+    case 'fb-kind': if (FB) { FB.kind = v; fbSave({draftKind: v}); renderFeedback(); } break;
+    case 'fb-send': sendFeedback(); break;
+    case 'fb-reload': if (FB) { FB.loading = true; FB.err = ''; renderFeedback(); fbLoad(); } break;
     case 'new-habit': openEditor(null); break;
     case 'edit': openEditor(id); break;
     case 'start': case 'mini': {
@@ -2266,6 +2415,7 @@ $('#celebrate').addEventListener('click', closeCele);
 document.addEventListener('submit', e => { if (e.target.id === 'dl-form') { e.preventDefault(); submitDevlog(); } else if (e.target.id === 'inbox-form') { e.preventDefault(); addInbox(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#celebrate').hidden) closeCele(); else if (!$('#calpop').hidden) { openCal(false); $('#cal-btn').focus(); } else if ($('.modal-back')) closeModal(); } });
 document.addEventListener('input', e => {
+  if (e.target.dataset && e.target.dataset.fb && FB) { fbInput(e.target); return; }
   const t = e.target;
   if (t.id === 'set-vol') { S.plan.settings.volume = +t.value; $('#set-vol-v').textContent = t.value + '%'; return; }
   if (t.id === 'inbox-in') { INBOX_DRAFT = t.value; return; }
