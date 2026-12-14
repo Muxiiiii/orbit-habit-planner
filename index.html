@@ -900,6 +900,89 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 .po-auto{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:10px}
 .po-done{padding:10px 12px;border-radius:12px;background:var(--good-soft);color:var(--good);font-weight:700;font-size:14px}
 @media (prefers-reduced-motion: reduce){.po-rounds .cur{animation:none}.po-dial .po-arc{transition:none}}
+/* ---------- v0.16: flexible frequency, next step, templates, backup, tour ---------- */
+.fx-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.fxd{display:grid;gap:5px;justify-items:center;font-size:11px;color:var(--muted)}
+.fxd i{width:26px;height:26px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--hc) 45%,var(--line));background:transparent;position:relative}
+.fxd.on i{border:0;background:radial-gradient(circle at 32% 30%,color-mix(in srgb,var(--hc) 45%,#fff),var(--hc) 70%);box-shadow:0 0 0 3px color-mix(in srgb,var(--hc) 18%,transparent)}
+.fxd.on i::after{content:"";position:absolute;inset:-6px -9px;border:1.5px solid color-mix(in srgb,var(--hc) 55%,transparent);border-radius:50%;transform:rotate(-24deg) scaleY(.38)}
+.fxd.off i{border-style:solid;border-color:var(--line);opacity:.5}
+.fxd.today{color:var(--ink);font-weight:700}
+.fxd.today i{outline:2px solid color-mix(in srgb,var(--hc) 45%,transparent);outline-offset:2px}
+.fx-pick{display:flex;gap:6px;flex-wrap:wrap}
+.fx-pick button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font:inherit;font-weight:700;font-size:15px;cursor:pointer;color:var(--ink)}
+.fx-pick button:hover{border-color:var(--accent)}
+.fx-pick button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 0 0 3px var(--accent-soft)}
+.fx-rules{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.fx-rules b{font-weight:700}
+.nx{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:8px 10px 8px 12px;border-radius:12px;background:color-mix(in srgb,var(--hc) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--hc) 28%,var(--line))}
+.nx-l{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:color-mix(in srgb,var(--hc) 75%,var(--ink))}
+.nx-l svg{width:15px;height:15px}
+.nx-t{flex:1;min-width:10ch;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.nx-acts{display:flex;gap:2px;margin-left:auto}
+.nx-add{margin-top:-6px}
+.nx-add .linkbtn{color:var(--muted);font-weight:600}
+.nx-add .linkbtn:hover{color:var(--accent)}
+.nx-form{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--hc) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--hc) 40%,var(--line))}
+.nx-row{display:flex;gap:6px;flex-wrap:wrap}
+.nx-row input{flex:1 1 200px;min-width:0}
+.tp-next{display:grid;gap:3px;font-size:14px;font-weight:600;padding:8px 10px;border-radius:10px;background:var(--bg);border-left:3px solid var(--hc,var(--accent));margin:0}
+.tpl-modal{width:min(760px,100%)}
+.tpl-modal .m-head .hint{margin-top:4px;max-width:56ch}
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+.tpl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface);border-top:3px solid var(--hc)}
+.tpl-ic{font-size:26px;line-height:1;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--hc) 14%,var(--surface))}
+.tpl-t{display:grid;gap:2px;min-width:0}
+.tpl-t b{font-size:15px}
+.tpl-m{font-size:12px;font-weight:700;color:color-mix(in srgb,var(--hc) 80%,var(--ink))}
+.tpl-b{font-size:13px;color:var(--muted)}
+.tpl-a{grid-column:1/-1;display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.tpl-a .pill{margin-right:auto}
+.tpl-chips{display:flex;gap:6px;flex-wrap:wrap}
+.tchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px 6px 8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.tchip:hover{border-color:var(--accent)}
+.tchip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.tchip small{color:var(--muted);font-weight:500;font-size:12px}
+.tpl-quick{display:grid;gap:8px;width:100%;padding-top:6px;border-top:1px dashed var(--line)}
+.tpl-pick{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.backup-bar{background:linear-gradient(90deg,color-mix(in srgb,#1F9470 16%,var(--surface)),color-mix(in srgb,#2F45E0 12%,var(--surface)))}
+.backup-bar .head-actions{display:flex;gap:6px;align-items:center}
+#backup-box{display:grid;gap:10px}
+.bk-preview{display:grid;gap:8px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.bk-preview p,.bk-preview ul{margin:0}
+.bk-preview ul{padding-left:18px;font-size:14px;display:grid;gap:3px}
+.bk-preview .warn{color:var(--warn)}
+.bk-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--gold-soft);font-size:13px}
+.bk-help{font-size:14px}
+.bk-help summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.bk-help ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+#tour{position:fixed;inset:0;z-index:90}
+.tr-scrim{position:fixed;inset:0;background:rgba(5,8,22,.72)}
+.tr-scrim.spot{background:transparent}
+.tr-spot{position:fixed;border-radius:16px;box-shadow:0 0 0 9999px rgba(5,8,22,.72),0 0 0 2px #8191FF,0 0 26px 4px rgba(129,145,255,.55);transition:left .3s,top .3s,width .3s,height .3s;pointer-events:none}
+.tr-card{position:fixed;width:min(350px,calc(100vw - 20px));color:#E6EAF7;border-radius:20px;padding:18px 18px 14px;display:grid;gap:8px;box-shadow:0 18px 50px rgba(0,0,0,.45);border:1px solid rgba(129,145,255,.35);
+  background:radial-gradient(1px 1px at 18% 22%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 72% 14%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 88% 64%,#FFE2A6 50%,transparent 51%),radial-gradient(1px 1px at 36% 82%,#AEB8FF 50%,transparent 51%),radial-gradient(1px 1px at 58% 48%,#fff 50%,transparent 51%),linear-gradient(160deg,#18215A,#0B1033 70%);animation:tr-in .25s ease}
+.tr-card.center{left:50%!important;top:50%!important;transform:translate(-50%,-50%);width:min(380px,calc(100vw - 24px));text-align:center;justify-items:center;padding-top:22px;animation:none}
+.tr-card h2{font-family:var(--f-display);font-size:21px;margin:0;color:#fff}
+.tr-card p{margin:0;font-size:14px;line-height:1.5;color:#C9D0EC}
+.tr-card .tr-step{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8191FF}
+.tr-card .tr-soon{font-size:12px;color:#FFD27A}
+.tr-art{width:110px;height:110px;display:grid;place-items:center}
+.tr-art svg{width:100%;height:100%}
+.tr-art .flame{width:84px;height:98px}
+.tr-dots{display:flex;gap:5px;margin-top:4px}
+.tr-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2)}
+.tr-dots i.past{background:rgba(129,145,255,.6)}
+.tr-dots i.on{background:#FFD27A;box-shadow:0 0 8px #FFD27A}
+.tr-acts{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;margin-top:4px}
+.tr-acts .r{display:flex;gap:6px}
+.tr-acts .btn.ghost{color:#C9D0EC}
+.tr-acts .btn.ghost:hover{background:rgba(255,255,255,.08)}
+.tr-acts .btn.primary{background:#8191FF;color:#0A0E1C}
+.tr-skip{border:0;background:none;color:#8F98B7;font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:4px}
+.tr-skip:hover{color:#fff;text-decoration:underline}
+@keyframes tr-in{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion: reduce){.tr-card{animation:none}.tr-spot{transition:none}}
 </style>
 
 <header class="topbar">
@@ -1007,6 +1090,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
   <linearGradient id="fl-g-in" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".6" stop-color="#FFE07A"/><stop offset="1" stop-color="#FFB547"/></linearGradient>
 </defs></svg>
 <div id="mood-pop" hidden></div>
+<div id="tour" hidden></div>
 <div class="toast" id="toast" hidden role="status"></div>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wc-title">
   <canvas id="wc-sky" aria-hidden="true"></canvas>
@@ -1252,6 +1336,11 @@ function normalizePlan(p) {
     // v0.13: pauses [{from, to}] (to = the day it starts again, null = until resumed) and archive date
     h.pauses = Array.isArray(h.pauses) ? h.pauses.filter(x => x && /^\d{4}-\d\d-\d\d$/.test(x.from)).map(x => ({from: x.from, to: /^\d{4}-\d\d-\d\d$/.test(x.to || '') && x.to > x.from ? x.to : null})) : [];
     h.archived = /^\d{4}-\d\d-\d\d$/.test(h.archived || '') ? h.archived : null;
+    // v0.16: flexible frequency {n: times a week, min: minutes each time}. Saved as a weekly habit too, so older versions still read it.
+    const fq = h.freq; h.freq = fq && +fq.n >= 1 && +fq.min >= 1 ? {n: clamp(Math.round(+fq.n), 1, 7), min: Math.round(+fq.min)} : null;
+    if (h.freq) { h.period = 'weekly'; h.target = h.freq.n * h.freq.min; }
+    // v0.16: next step, "where to start next time"
+    h.next = typeof h.next === 'string' ? h.next.slice(0, 140) : '';
   });
   p.streakSeen = p.streakSeen && typeof p.streakSeen.k === 'string' ? p.streakSeen : null;
   // v0.14: streak shields {since, days: {'YYYY-MM-DD': ISO time used}}, planets already celebrated, report banner seen
@@ -2013,6 +2102,12 @@ function periodPlan(h, ref) {
   const nPre = b.days.filter(pre).length, T = (h.target || 0) * (b.days.length - nPre) / b.days.length;
   const nPaused = b.days.filter(d => pausedOn(h, dkey(d))).length;
   const base = {b, target: T, prorated: nPre > nPaused && nPre < b.days.length, pausedDays: nPaused};
+  if (h.freq && h.period === 'weekly') {
+    // v0.16 flexible: any N days of the week, each a full session. A week that starts late or has paused days asks for fewer times.
+    const F = h.freq, act = b.days.filter(d => !pre(d)).length, n = act ? clamp(Math.round(F.n * act / 7), 1, Math.min(F.n, act)) : 0;
+    const days = b.days.map(d => { const z = pre(d); return {d, k: dkey(d), min: z ? 0 : F.min, fixed: false, pre: z}; });
+    return {...base, target: n * F.min, days, total: n * F.min, flex: {n, min: F.min, full: F.n}};
+  }
   if (h.period === 'daily') { const z = pre(b.s); return {...base, days: [{d: b.s, k: dkey(b.s), min: z ? 0 : T, fixed: false, pre: z}], total: z ? 0 : T}; }
   if (h.period === 'yearly') {
     const y = b.s.getFullYear(), months = a.months || {}; let fixedSum = 0, autoDays = 0;
@@ -2064,6 +2159,14 @@ const bankUsed = h => bankSum(h, 'from');
 function dayGoal(h, k, now = new Date(), ap = bankApplied(h)) {
   const d = fromKey(k), pp = ppc(h, d), i = pp.days.findIndex(x => x.k === k), x = pp.days[i];
   if (!x) return 0;
+  if (pp.flex) {
+    if (x.pre) return 0;
+    const f = flexState(h, k, now, pp);
+    if (f.before >= f.n) return 0;                  // this week's times are done: the rest of the week is free
+    if (f.today) return f.min;                      // a session done on this day counts as a goal met
+    if (k < dkey(now) && f.R > f.need) return 0;    // a skipped day while there was still room in the week: a free day, never a miss
+    return f.min;                                   // today or ahead: an open session (needed once the days left = times left)
+  }
   let g = x.min;
   if (h.period !== 'daily') {
     let D = 0; for (let j = 0; j < i; j++) D += doneSec(h.id, pp.days[j].k, now) / 60;
@@ -2079,8 +2182,33 @@ function dayGoal(h, k, now = new Date(), ap = bankApplied(h)) {
   g -= ap[k] || 0;
   return g < 0.5 ? 0 : g;
 }
+/* v0.16 flexible habits: where this week stands on day k. before = sessions done before k, R = days left from k on,
+   need = sessions still needed before k, week = sessions done so far this week (up to today), today = a session done on k */
+function flexState(h, k, now = new Date(), pp = ppc(h, fromKey(k))) {
+  const F = pp.flex, i = pp.days.findIndex(x => x.k === k), tk = dkey(now); let before = 0, R = 0, week = 0, today = false;
+  pp.days.forEach((y, j) => {
+    if (y.pre) return;
+    const ok = doneSec(h.id, y.k, now) / 60 >= F.min - 0.01;
+    if (j < i && ok) before++; if (j >= i) R++; if (ok && y.k <= tk) week++; if (j === i) today = ok;
+  });
+  return {n: F.n, min: F.min, full: F.full, before, R, need: Math.max(0, F.n - before), week, today};
+}
+/* weeks in a row with all of a flexible habit's times done (this week counts once it's complete) */
+function flexWeeks(h, now = new Date()) {
+  const ws = bounds('weekly', now).s, sk = startKey(h); let n = 0;
+  for (let w = 1; w <= 104; w++) {
+    const d = addDays(ws, -7 * w); if (sk && dkey(addDays(d, 6)) < sk) break;
+    const pp = ppc(h, d); if (!pp.flex || !pp.flex.n) continue;
+    const cnt = pp.days.filter(y => !y.pre && doneSec(h.id, y.k, now) / 60 >= pp.flex.min - 0.01).length;
+    if (cnt >= pp.flex.n) n++; else break;
+  }
+  const cur = ppc(h, now);
+  return n + (cur.flex && cur.flex.n && flexState(h, dkey(now), now, cur).week >= cur.flex.n ? 1 : 0);
+}
+const freqText = h => h.freq ? h.freq.n + '× a week · ' + fmtMin(h.freq.min) + ' each' : PLABEL[h.period] + ' · ' + fmtMin(h.target) + ' per ' + PNOUN[h.period];
 // Extra minutes earned on each recent day that haven't been applied or kept yet, oldest first.
 function bankSources(h, now = new Date()) {
+  if (h.freq) return [];   // flexible habits count whole sessions, so there's no extra time to move around
   const ap = bankApplied(h), used = bankUsed(h), out = [];
   for (let n = BANK_LOOKBACK - 1; n >= 0; n--) {
     const k = dkey(addDays(sod(now), -n)), done = doneSec(h.id, k, now) / 60;
@@ -2125,6 +2253,17 @@ function stats(h, now = new Date(), vd = now) {
 }
 function statusOf(h, st, when = 'today') {
   const running = when === 'today' && S.plan.active && S.plan.active.habitId === h.id;
+  if (st.pp.flex) {
+    const x = st.pp.days[st.i], f = flexState(h, x.k, new Date(), st.pp);
+    if (x.pre) return {cls: '', txt: 'Rest day'};
+    if (f.today) return {cls: 'done', txt: when === 'past' ? 'Done' : 'Done today'};
+    if (f.before >= f.n) return {cls: 'covered', txt: 'Week goal met'};
+    if (when === 'future') return {cls: '', txt: 'Open day'};
+    if (when === 'past') return st.goal === 0 ? {cls: '', txt: 'Day off'} : st.today > 0 ? {cls: 'soft', txt: 'Partly logged'} : {cls: 'soft', txt: 'Not logged'};
+    if (running) return {cls: 'progress', txt: 'In progress'};
+    if (st.today > 0) return {cls: 'progress', txt: 'Started'};
+    return f.R > f.need ? {cls: 'soft', txt: 'Optional today'} : {cls: '', txt: 'To do'};
+  }
   if (st.goal === 0 && st.planned < 0.5) return {cls: '', txt: st.today > 0 ? 'Bonus time' : 'Rest day'};
   if (st.goal === 0) return {cls: 'covered', txt: h.period !== 'daily' && st.D >= st.pp.target - 0.01 ? PLABEL[h.period] + ' goal met' : 'Covered by extra time'};
   if (st.today >= st.goal) return {cls: 'done', txt: when === 'past' ? 'Done' : 'Done today'};
@@ -2526,6 +2665,14 @@ function armGoal() {
   const st = stats(h); S.goalArm = {hid: h.id, k: dkey(new Date()), below: st.goal > 0 && st.today < st.goal, periodBelow: st.periodDone < h.target};
 }
 function onGoalReached(h, st) {
+  if (st.pp.flex) {
+    const f = flexState(h, dkey(new Date()), new Date(), st.pp), all = f.week >= st.pp.flex.n;
+    const sub = h.name + ' · ' + (all ? 'all ' + st.pp.flex.n + ' times done this week' : f.week + ' of ' + st.pp.flex.n + ' times this week') + (h.onGoal === 'stop' ? '' : '. Still counting.');
+    if (h.celebrate.on) celebrate(h.celebrate.effect, h.celebrate.sound, all ? 'Week complete' : 'Session done', sub);
+    if (h.onGoal === 'stop') { stopTimer(); toast('Timer stopped at your goal for ' + h.name + '.'); }
+    else if (!h.celebrate.on) toast('Session done for ' + h.name + '.');
+    return;
+  }
   const periodMet = h.period !== 'daily' && st.periodDone >= st.pp.target - 0.01;
   const sub = h.name + ' · ' + fmtMin(st.goal) + ' today' + (periodMet ? ' · ' + PNOUN[h.period] + 'ly goal complete' : '') + (h.onGoal === 'stop' ? '' : '. Still counting: extra minutes go to your Extra time bank.');
   if (h.celebrate.on) celebrate(h.celebrate.effect, h.celebrate.sound, periodMet ? 'Goal complete' : 'Goal reached', sub);
@@ -2563,7 +2710,7 @@ function tick() {
   }
   if (S.loaded) { try { pomoTick(now); } catch (e) { console.error(e); } }
   if (S.loaded && now.getSeconds() % 15 === 0) { try { checkReminders(now); } catch (e) {} }
-  if (now.getSeconds() === 0 && !S.plan.active && S.loaded && !$('#view-planner').hidden && !(document.activeElement && (document.activeElement.id === 'inbox-in' || document.activeElement.closest('#pomo-panel')))) renderPlanner();
+  if (now.getSeconds() === 0 && !S.plan.active && S.loaded && !$('#view-planner').hidden && !(document.activeElement && (document.activeElement.id === 'inbox-in' || document.activeElement.id === 'nx-in' || document.activeElement.closest('#pomo-panel')))) renderPlanner();
 }
 
 /* ---------- reminders: a notification when a daily time slot starts (works while Orbit is open, even in the background) ---------- */
@@ -2706,6 +2853,7 @@ const ICON = {
   link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 };
+const TPL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 14v6M14 17h6"/></svg>';
 function focusKey(k) { if (!k) return false; const el = document.querySelector('[data-fk="' + k + '"]'); if (el) { el.focus({preventScroll: true}); return true; } return false; }
 function renderPlanner() {
   const v = $('#view-planner'); STREAKS = new Map(); OSTREAK = null; GX = null;
@@ -2726,11 +2874,11 @@ function renderPlanner() {
       <div class="dh-right">${hs.length ? flameBadgeHTML(now) : ''}<div class="daystats" id="daystats">${dayStatsHTML(now)}</div></div>
     </div>
     ${banner}
-    ${V.when === 'today' ? reportBarHTML(now) : ''}
+    ${V.when === 'today' ? reportBarHTML(now) + backupBarHTML(now) : ''}
     ${nudge().on ? `<div id="nudge-board">${nudgeHTML(now)}</div>` : ''}
     <div class="layout">
       <section class="list" aria-label="Your habits">
-        ${hs.length && !(noLive && V.when !== 'past') ? `<div class="head-actions"><button class="btn primary" data-act="new-habit" data-fk="new">${ICON.plus} New habit</button>${V.when !== 'future' && live.length ? `<button class="btn" data-act="settle" data-fk="settle-day">${ICON.check} Settle up ${V.when === 'today' ? 'today' : 'this day'}</button>` : ''}</div>` + (vis.length ? live.map(h => cardHTML(h, now)).join('') + pzHTML : `<div class="empty"><p class="eyebrow">Nothing here yet</p><h2>No habits had started on this day</h2><p>Habits show up from their start date onward. To record time from before then, open a habit and set an earlier start date.</p></div>`) : emptyHTML()}
+        ${hs.length && !(noLive && V.when !== 'past') ? `<div class="head-actions"><button class="btn primary" data-act="new-habit" data-fk="new">${ICON.plus} New habit</button><button class="btn" data-act="templates" data-fk="tpl">${TPL_ICON} Templates</button>${V.when !== 'future' && live.length ? `<button class="btn" data-act="settle" data-fk="settle-day">${ICON.check} Settle up ${V.when === 'today' ? 'today' : 'this day'}</button>` : ''}</div>` + (vis.length ? live.map(h => cardHTML(h, now)).join('') + pzHTML : `<div class="empty"><p class="eyebrow">Nothing here yet</p><h2>No habits had started on this day</h2><p>Habits show up from their start date onward. To record time from before then, open a habit and set an earlier start date.</p></div>`) : emptyHTML()}
         ${archHTML}
         ${hs.length ? `<div class="panel gx-panel" id="gx-panel">${galaxyPanelHTML(now)}</div>` : ''}
         ${hs.length ? `<div class="panel hist-panel" id="hist-panel">${historyPanelHTML(now)}</div>` : ''}
@@ -2748,6 +2896,7 @@ function renderPlanner() {
   focusKey(fk);
   checkStreakGrow(now);
   checkPlanets(now);
+  maybeTour();
 }
 function dayStatsHTML(now) {
   const V = viewInfo(now);
@@ -2762,7 +2911,8 @@ function emptyHTML() {
   return `<div class="empty">
     <p class="eyebrow">Start here</p><h2>Plan your first habit</h2>
     <p>Add something you want to spend time on, like reading, piano or a side project. Choose how often it repeats and how many hours it deserves. Orbit will split the time across your days.</p>
-    <div class="head-actions"><button class="btn primary" data-act="new-habit" data-fk="new">${ICON.plus} New habit</button></div>
+    <div class="head-actions"><button class="btn primary" data-act="new-habit" data-fk="new">${ICON.plus} New habit</button><button class="btn" data-act="templates" data-fk="tpl">${TPL_ICON} See all templates</button></div>
+    <div class="tpl-quick"><p class="eyebrow">Or add one in a tap</p><div class="tpl-chips">${TEMPLATES.slice(0, 6).map(t => `<button type="button" class="tchip" data-act="tpl-add" data-v="${t.id}" title="${esc(tplMeta(t))}"><span aria-hidden="true">${t.icon}</span>${esc(t.name)}<small>${esc(tplMeta(t))}</small></button>`).join('')}</div></div>
   </div>`;
 }
 function cardHTML(h, now) {
@@ -2778,6 +2928,12 @@ function cardHTML(h, now) {
       const a = tmin(s.start), b = tmin(s.end), cls = nm >= a && nm < b ? 'now' : nm >= b ? 'past' : '';
       return `<button class="slot ${cls}" data-act="start" data-id="${h.id}" data-fk="slot-${h.id}-${i}" aria-label="Start ${esc(h.name)} for the ${esc(s.start)} slot">${esc(s.start)}–${esc(s.end)}${cls === 'now' ? '<small>now</small>' : ''}</button>`;
     }).join('')}</div>` : '';
+  } else if (st.pp.flex) {
+    const F = st.pp.flex;
+    periodBlock = `<div class="fx-week" aria-hidden="true">${st.pp.days.map((x, j) => {
+      const ok = !x.pre && doneSec(h.id, x.k, now) / 60 >= F.min - 0.01;
+      return `<div class="fxd ${ok ? 'on' : ''} ${x.pre ? 'off' : ''} ${j === st.i ? 'today' : ''}"><i></i>${DOW[j][0]}</div>`;
+    }).join('')}</div>`;
   } else if (h.period === 'weekly') {
     const ap = bankApplied(h), wk = st.pp.days.map(x => ({x, g: dayGoal(h, x.k, now, ap), dn: doneSec(h.id, x.k, now) / 60}));
     const mx = Math.max(1, ...wk.map(w => Math.max(w.g, w.dn)));
@@ -2788,7 +2944,13 @@ function cardHTML(h, now) {
     periodBlock = `<div class="bar thin"><i style="width:${clamp(st.periodDone / Math.max(1, st.pp.target) * 100, 0, 100)}%"></i></div>`;
   }
   let note = '';
-  if (h.period === 'daily') note = `Goal <b>${fmtMin(h.target)}</b> a day${h.slots.length ? ' · ' + h.slots.length + ' slot' + (h.slots.length > 1 ? 's' : '') : ''}`;
+  if (st.pp.flex) {
+    const F = st.pp.flex, f = flexState(h, st.pp.days[st.i].k, now, st.pp), sameP = dkey(st.pp.b.s) === dkey(ppc(h, now).b.s);
+    const left = st.pp.days.filter((y, j) => j >= st.i && !y.pre && !(j === st.i && f.today)).length, more = Math.max(0, F.n - f.week);
+    note = `${sameP ? 'This week' : 'Week of ' + fmtShort(st.pp.b.s)}: <b>${f.week} of ${F.n} time${F.n > 1 ? 's' : ''}</b>` +
+      (f.week >= F.n ? ' · <span class="ahead">week goal met</span>' : V.when === 'today' ? ` · ${more} more, ${left} day${left === 1 ? '' : 's'} left` : '') +
+      (F.n < F.full ? ` <span class="muted">(${F.n} this week: ${st.pp.pausedDays ? 'paused days left out' : 'started mid-week'})</span>` : '');
+  } else if (h.period === 'daily') note = `Goal <b>${fmtMin(h.target)}</b> a day${h.slots.length ? ' · ' + h.slots.length + ' slot' + (h.slots.length > 1 ? 's' : '') : ''}`;
   else {
     const sameP = dkey(st.pp.b.s) === dkey(ppc(h, now).b.s);
     const label = h.period === 'weekly' ? (sameP ? 'This week' : 'Week of ' + fmtShort(st.pp.b.s)) : h.period === 'monthly' ? MONTH_FULL[vd.getMonth()] : String(vd.getFullYear());
@@ -2804,16 +2966,44 @@ function cardHTML(h, now) {
   if (Math.abs(ms) >= 1 / 60) note += ms > 0 ? ` · includes ${fmtExact(ms)} added by hand` : ` · adjusted −${fmtExact(-ms)}`;
   return `<article class="habit ${running ? 'running' : ''}" style="--hc:${esc(h.color)}" data-card="${h.id}">
     <div class="h-top"><span class="h-dot"></span>
-      <div class="h-title"><h3 class="h-name">${esc(h.name)}</h3><div class="h-meta">${PLABEL[h.period]} · ${fmtMin(h.target)} per ${PNOUN[h.period]}${(() => { const n = isToday ? streakOf(h, now) : 0; return n >= 2 ? ` · <span class="streak" title="Days in a row you met the goal">${flameSVG('xs')} ${n} days in a row</span>` : ''; })()}</div></div>
+      <div class="h-title"><h3 class="h-name">${esc(h.name)}</h3><div class="h-meta">${esc(freqText(h))}${(() => { if (h.freq) { const n = isToday ? flexWeeks(h, now) : 0; return n >= 2 ? ` · <span class="streak" title="Weeks in a row you did it ${h.freq.n} times">${flameSVG('xs')} ${n} weeks in a row</span>` : ''; } const n = isToday ? streakOf(h, now) : 0; return n >= 2 ? ` · <span class="streak" title="Days in a row you met the goal">${flameSVG('xs')} ${n} days in a row</span>` : ''; })()}</div></div>
       <span class="pill ${stt.cls}">${stt.txt}</span>
       <button class="icon-btn" data-act="edit" data-id="${h.id}" data-fk="edit-${h.id}" aria-label="Edit ${esc(h.name)}">${ICON.edit}</button>
     </div>
-    <div class="h-today"><b>${fmtExact(st.today)}</b><span class="muted">of ${fmtMin(st.goal)} ${dayWord}</span>${V.when !== 'future' ? `<button class="linkbtn" data-act="adjust" data-id="${h.id}" data-fk="adj-${h.id}" title="Correct the time logged for this day">Adjust</button>` : ''}${pausedHere ? '<span class="pill">Paused</span>' : ''}${extra >= 1 && st.today > 0 ? `<span class="extra">+${fmtMin(extra)} extra${isToday ? ' today, saved to your bank' : ''}</span>` : ''}</div>
+    <div class="h-today"><b>${fmtExact(st.today)}</b><span class="muted">of ${fmtMin(st.goal)} ${dayWord}</span>${V.when !== 'future' ? `<button class="linkbtn" data-act="adjust" data-id="${h.id}" data-fk="adj-${h.id}" title="Correct the time logged for this day">Adjust</button>` : ''}${pausedHere ? '<span class="pill">Paused</span>' : ''}${extra >= 1 && st.today > 0 ? `<span class="extra">+${fmtMin(extra)} extra${isToday && !h.freq ? ' today, saved to your bank' : ''}</span>` : ''}</div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     ${periodBlock}
+    ${nextHTML(h, V.when)}
     ${linksHTML(h)}
     <div class="h-foot"><p class="h-note">${note}</p><div class="h-acts">${settleBtn}${action}</div></div>
   </article>`;
+}
+/* v0.16 next step: one line on the card saying where to pick up. Asked for right after you stop the timer. */
+let NEXT_EDIT = null, NEXT_DRAFT = '';
+const NX_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M3 12c3-6 15-6 18 0"/><path d="M17.5 8.5 21 12l-4 1"/></svg>';
+function nextHTML(h, when) {
+  if (NEXT_EDIT === h.id && when !== 'past') {
+    return `<form class="nx-form" id="nx-form" data-id="${h.id}"><label class="nx-l" for="nx-in">${NX_ICON}Next time, start with…</label>
+      <div class="nx-row"><input id="nx-in" data-fk="nx-in" type="text" maxlength="140" autocomplete="off" placeholder="e.g. Chapter 4, page 82 · the verbs list · bar 32" value="${esc(NEXT_DRAFT)}">
+      <button type="submit" class="btn sm primary">Save</button><button type="button" class="btn sm ghost" data-act="nx-cancel" data-id="${h.id}">${h.next ? 'Cancel' : 'Skip'}</button></div></form>`;
+  }
+  if (h.next) {
+    return `<div class="nx"><span class="nx-l">${NX_ICON}Next step</span><span class="nx-t">${esc(h.next)}</span>
+      <span class="nx-acts"><button class="linkbtn" data-act="nx-edit" data-id="${h.id}" data-fk="nx-e-${h.id}" aria-label="Change the next step for ${esc(h.name)}">Change</button><button class="linkbtn" data-act="nx-done" data-id="${h.id}" data-fk="nx-d-${h.id}" title="Mark it done and write the one after">Done ✓</button></span></div>`;
+  }
+  return when === 'today' ? `<div class="nx-add"><button class="linkbtn" data-act="nx-edit" data-id="${h.id}" data-fk="nx-e-${h.id}">+ Add a next step</button></div>` : '';
+}
+function openNext(hid, draft) {
+  const h = habit(hid); if (!h) return;
+  NEXT_EDIT = hid; NEXT_DRAFT = draft != null ? draft : h.next || ''; renderPlanner();
+  const i = $('#nx-in'); if (i) { i.focus({preventScroll: false}); i.select(); }
+}
+function saveNext(hid) {
+  const h = habit(hid), i = $('#nx-in'); if (!h || !i) return;
+  const v = i.value.trim().slice(0, 140), had = h.next;
+  h.next = v; NEXT_EDIT = null; NEXT_DRAFT = ''; Store.savePlan(); renderPlanner();
+  focusKey('nx-e-' + hid) || focusKey('start-' + hid);
+  toast(v ? 'Saved. Next time you’ll know where to start.' : had ? 'Next step cleared.' : 'Okay, no next step for now.');
 }
 function linksHTML(h) {
   const L = h.links || [], memo = (h.memo || '').trim(); if (!L.length && !memo) return '';
@@ -2865,8 +3055,9 @@ function timerHTML(now) {
   return `<p class="eyebrow">Now tracking</p>
     <div class="tp-name"><span class="h-dot" style="--hc:${esc(h.color)}"></span>${esc(h.name)}</div>
     <div class="tp-row">${ringHTML(frac, ex, h.color)}<div><div class="timer-digits">${fmtClock(sess)}</div><p class="muted" style="font-size:13px">this session</p></div></div>
+    ${h.next ? `<p class="tp-next"><span class="nx-l">${NX_ICON}Next step</span>${esc(h.next)}</p>` : ''}
     <p style="font-size:14px">Today <b class="mono">${fmtExact(st.today)}</b> of ${fmtMin(st.goal)}${st.goal > 0 && st.today < st.goal ? ` · <span class="muted">${fmtExact(st.goal - st.today)} to go</span>` : ''}</p>
-    ${st.today >= st.goal && st.today - st.goal >= 0.02 ? `<p class="tp-extra">Goal reached. +${fmtClock((st.today - st.goal) * 60)} extra is going into your Extra time bank below.</p>` : ''}
+    ${st.today >= st.goal && st.today - st.goal >= 0.02 && !h.freq ? `<p class="tp-extra">Goal reached. +${fmtClock((st.today - st.goal) * 60)} extra is going into your Extra time bank below.</p>` : ''}
     ${mini}
     <p class="hint">When the goal is reached: ${h.onGoal === 'stop' ? 'the timer stops' : 'keep counting'} · celebration ${h.celebrate.on ? 'on' : 'off'}</p>
     ${btns}`;
@@ -3070,12 +3261,63 @@ function newHabit() {
     alloc: {days: {}, pattern: {}, months: {}}, slots: [{start: '09:00', end: '09:30'}], slotsAuto: true, repeatWeekly: true,
     onGoal: 'continue', catchUp: false, bank: {log: []}, links: [], memo: '', openOnStart: false, celebrate: {on: true, effect: EFFECTS[n % EFFECTS.length].id, sound: 'chime'}, created: new Date().toISOString(), start: dkey(new Date())};
 }
-function openEditor(hid) {
+/* ---------- v0.16 habit templates: ready-made habits with suggested times. Add in one tap, or open them in the editor to adjust. ---------- */
+const TEMPLATES = [
+  {id: 'early', icon: '🌅', name: 'Wake up early', blurb: 'A calm 15 minutes before the day starts.', color: '#9A7410', period: 'daily', target: 15, slots: [['06:30', '06:45']], effect: 'sun', sound: 'bell',
+    next: 'Tonight: put your phone across the room', memo: 'Get up with the first alarm.\nOpen the curtains and drink a glass of water.\nUse the quiet time for something you enjoy.'},
+  {id: 'lang', icon: '🗣️', name: 'Learn a language', blurb: 'Little and often works best for new words.', color: '#1F9470', period: 'daily', target: 20, slots: [['08:00', '08:20']], effect: 'stars', sound: 'sparkle',
+    next: 'Review yesterday’s new words', memo: '5 min: review old words\n10 min: one new lesson\n5 min: say 3 sentences out loud'},
+  {id: 'read', icon: '📖', name: 'Reading', blurb: 'Half an hour with a book, any 5 days a week.', color: '#4F63F0', freq: {n: 5, min: 30}, effect: 'moon', sound: 'chime',
+    next: 'Put the book by your bed', memo: 'Write the page you stop at in Next step.'},
+  {id: 'move', icon: '🏃', name: 'Exercise', blurb: 'Three workouts a week, on whichever days suit you.', color: '#DD6B35', freq: {n: 3, min: 45}, effect: 'rocket', sound: 'launch',
+    next: 'Pack your gym bag', memo: 'Warm up 5 min · main workout · stretch 5 min'},
+  {id: 'medit', icon: '🧘', name: 'Meditation', blurb: 'Ten quiet minutes to end the day.', color: '#1F7FB0', period: 'daily', target: 10, slots: [['21:30', '21:40']], effect: 'moon', sound: 'bell',
+    next: 'Find a quiet corner and set a 10-minute timer', memo: ''},
+  {id: 'music', icon: '🎹', name: 'Practice an instrument', blurb: '30 minutes, 4 times a week.', color: '#C2477F', freq: {n: 4, min: 30}, effect: 'fireworks', sound: 'fanfare',
+    next: 'Warm up with scales, then the tricky bars', memo: ''},
+  {id: 'deep', icon: '💻', name: 'Deep work', blurb: '10 focused hours a week for your biggest project.', color: '#2F45E0', period: 'weekly', target: 600, effect: 'rocket', sound: 'launch',
+    next: 'Write down the one thing to finish first', memo: 'Try the Focus orbit at the bottom of the planner: 50 min focus, 10 min break.'},
+  {id: 'journal', icon: '✍️', name: 'Journaling', blurb: 'Ten minutes to write about your day.', color: '#9A7410', period: 'daily', target: 10, slots: [['22:00', '22:10']], effect: 'stars', sound: 'chime',
+    next: 'Three good things from today', memo: ''}
+];
+const tplMeta = t => t.freq ? t.freq.n + '× a week · ' + fmtMin(t.freq.min) + ' each' : t.period === 'daily' ? 'Daily · ' + fmtMin(t.target) + (t.slots ? ' at ' + t.slots[0][0] : '') : PLABEL[t.period] + ' · ' + fmtMin(t.target);
+function tplApply(h, t) {
+  Object.assign(h, {name: t.name, color: t.color, memo: t.memo || '', next: t.next || '', freq: t.freq ? {...t.freq} : null, period: t.freq ? 'weekly' : t.period,
+    target: t.freq ? t.freq.n * t.freq.min : t.target, alloc: {days: {}, pattern: {}, months: {}}, tpl: t.id});
+  h.celebrate = Object.assign({}, h.celebrate, {on: true, effect: t.effect, sound: t.sound});
+  if (t.slots) { h.slots = t.slots.map(([s, e]) => ({start: s, end: e})); h.slotsAuto = false; } else if (h.period === 'daily') autoSlots(h);
+  return h;
+}
+let TP = null;
+function openTemplates() { TP = {}; renderTemplates(); }
+function renderTemplates() {
+  const have = new Set(S.plan.habits.filter(h => !h.archived).map(h => h.tpl || ''));
+  $('#modal-root').innerHTML = `<div class="modal-back" data-act="close-back"><div class="modal tpl-modal" role="dialog" aria-modal="true" aria-labelledby="tp-title">
+    <div class="m-head"><div><p class="eyebrow">Templates</p><h2 id="tp-title">Start from a ready-made habit</h2><p class="hint">Each one comes with a suggested time, a first next step and a celebration. Add it as it is, or adjust it first.</p></div><button class="icon-btn" data-act="close-modal" aria-label="Close">×</button></div>
+    <div class="m-body"><div class="tpl-grid">${TEMPLATES.map(t => `<div class="tpl" style="--hc:${t.color}">
+      <span class="tpl-ic" aria-hidden="true">${t.icon}</span>
+      <div class="tpl-t"><b>${esc(t.name)}</b><span class="tpl-m">${esc(tplMeta(t))}</span><span class="tpl-b">${esc(t.blurb)}</span></div>
+      <div class="tpl-a">${have.has(t.id) ? '<span class="pill done">Added</span>' : ''}<button type="button" class="btn sm" data-act="tpl-edit" data-v="${t.id}" data-fk="tpe-${t.id}">Adjust</button><button type="button" class="btn sm primary" data-act="tpl-add" data-v="${t.id}" data-fk="tpa-${t.id}" aria-label="Add ${esc(t.name)}">${ICON.plus} Add</button></div>
+    </div>`).join('')}</div></div>
+    <div class="m-foot"><button type="button" class="btn ghost" data-act="new-habit">Start from scratch instead</button><div class="r"><button class="btn primary" data-act="close-modal">Done</button></div></div>
+  </div></div>`;
+  document.body.style.overflow = 'hidden';
+}
+function addTemplate(id) {
+  const t = TEMPLATES.find(x => x.id === id); if (!t) return;
+  const h = tplApply(newHabit(), t); S.plan.habits.push(h);
+  Store.savePlan(); renderPlanner();
+  if (TP) { renderTemplates(); focusKey('tpa-' + id); }
+  else { const c = document.querySelector('[data-card="' + h.id + '"]'); if (c) { c.scrollIntoView({block: 'center', behavior: 'smooth'}); focusKey('start-' + h.id); } }
+  toast('Added ' + h.name + ' · ' + tplMeta(t) + '. Press Start when you’re ready.');
+}
+function openEditor(hid, tplId) {
   const h = hid ? clone(habit(hid)) : newHabit();
-  ED = {h, isNew: !hid, ref: new Date(), confirmDel: false, targetTouched: !!hid, err: ''};
+  if (tplId) { const t = TEMPLATES.find(x => x.id === tplId); if (t) tplApply(h, t); }
+  ED = {h, isNew: !hid, ref: new Date(), confirmDel: false, targetTouched: !!hid || !!tplId, err: ''};
   renderEditor(); setTimeout(() => { const n = $('#ed-name'); if (n) n.focus(); }, 30);
 }
-function closeModal() { $('#modal-root').innerHTML = ''; GV = null; MR = null; HV = null; AR = null; FB = null; RV = null; ED = null; BK = null; SU = null; AJ = null; document.body.style.overflow = ''; }
+function closeModal() { $('#modal-root').innerHTML = ''; TP = null; BU = null; GV = null; MR = null; HV = null; AR = null; FB = null; RV = null; ED = null; BK = null; SU = null; AJ = null; document.body.style.overflow = ''; }
 function renderEditor() {
   const h = ED.h, back = $('.modal-back'), sc = back ? back.scrollTop : 0;
   const daily = h.period === 'daily';
@@ -3086,6 +3328,7 @@ function renderEditor() {
   $('#modal-root').innerHTML = `<div class="modal-back" data-act="close-back"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="ed-title">
     <div class="m-head"><div><p class="eyebrow">${ED.isNew ? 'New habit' : 'Edit habit'}</p><h2 id="ed-title">${esc(h.name) || 'Untitled habit'}</h2></div><button class="icon-btn" data-act="close-modal" aria-label="Close">×</button></div>
     <div class="m-body">
+      ${ED.isNew ? `<div class="field tpl-pick"><span class="lbl">Start from a template <span class="hint">(optional)</span></span><div class="tpl-chips">${TEMPLATES.map(t => `<button type="button" class="tchip" data-act="ed-tpl" data-v="${t.id}" aria-pressed="${h.tpl === t.id}"><span aria-hidden="true">${t.icon}</span>${esc(t.name)}</button>`).join('')}</div></div>` : ''}
       <div class="row2">
         <div class="field"><label class="lbl" for="ed-name">Name</label><input id="ed-name" type="text" maxlength="60" placeholder="e.g. Reading, Piano, Spanish" value="${esc(h.name)}" autocomplete="off"></div>
         <div class="field"><span class="lbl">Color</span><div class="swatches">${COLORS.map((c, i) => `<button type="button" class="sw" style="--c:${c}" data-act="color" data-v="${c}" aria-pressed="${c === h.color}" aria-label="Color ${i + 1}"></button>`).join('')}</div></div>
@@ -3094,23 +3337,25 @@ function renderEditor() {
         <div class="plan-head"><div><h3>Links &amp; notes</h3><p class="hint">Save the websites, files or addresses you need for this habit, so they’re one tap away on the planner.</p></div><button type="button" class="btn sm" data-act="link-add">${ICON.plus} Add link</button></div>
         ${h.links.length ? `<div class="link-rows">${h.links.map((l, i) => `<div class="link-row"><input type="text" data-link="${i}" data-lf="label" maxlength="40" placeholder="Name (optional)" value="${esc(l.label)}" aria-label="Link ${i + 1} name"><input type="text" class="lr-url" data-link="${i}" data-lf="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. duolingo.com or a Google Maps link" value="${esc(l.url)}" aria-label="Link ${i + 1} address"><button type="button" class="icon-btn" data-act="link-del" data-v="${i}" aria-label="Remove link ${i + 1}">×</button></div>`).join('')}</div>
         <label class="check"><input type="checkbox" id="ed-openstart" ${h.openOnStart ? 'checked' : ''}> Open these links when I press Start</label>` : ''}
+        <div class="field"><label class="lbl" for="ed-next">Next step</label><input id="ed-next" type="text" maxlength="140" autocomplete="off" placeholder="Where to start next time, e.g. Chapter 4, page 82" value="${esc(h.next || '')}"><p class="hint">Shows on the habit card, so you know exactly where to pick up.</p></div>
         <div class="field"><label class="lbl" for="ed-memo">Notes</label><textarea id="ed-memo" maxlength="4000" placeholder="Anything you want to see before you start: steps, page numbers, a checklist, a reminder to yourself…">${esc(h.memo)}</textarea></div>
       </section>
-      <div class="field"><span class="lbl">Repeats</span><div class="seg" role="group" aria-label="Repeats">${['daily','weekly','monthly','yearly'].map(p => `<button type="button" data-act="period" data-v="${p}" aria-pressed="${h.period === p}">${PLABEL[p]}</button>`).join('')}</div></div>
+      <div class="field"><span class="lbl">Repeats</span><div class="seg" role="group" aria-label="Repeats">${['daily','weekly','flex','monthly','yearly'].map(p => `<button type="button" data-act="period" data-v="${p}" aria-pressed="${p === 'flex' ? !!h.freq : !h.freq && h.period === p}">${p === 'flex' ? 'Times a week' : PLABEL[p]}</button>`).join('')}</div>
+        <p class="hint">${h.freq ? 'Do it on any days you like, a few times a week.' : h.period === 'weekly' ? 'A total amount of time each week, split across the days.' : 'Tip: “Times a week” is for habits like exercise, where any 3 days will do.'}</p></div>
       <div class="field"><label class="lbl" for="ed-start">Starts on</label><input type="date" id="ed-start" value="${esc(h.start || dkey(new Date()))}" style="max-width:200px"><p class="hint">Days before this date don’t show this habit. Pick an earlier date if you want to settle up time you already spent.</p></div>
-      <div class="field"><span class="lbl" id="ed-tlabel">Total time per ${PNOUN[h.period]}</span>
+      ${h.freq ? flexEdHTML(h) : `<div class="field"><span class="lbl" id="ed-tlabel">Total time per ${PNOUN[h.period]}</span>
         <div class="dur"><input id="ed-th" type="number" min="0" max="${MAX_H[h.period]}" step="1" inputmode="numeric" value="${Math.floor(h.target / 60)}" aria-label="Hours"><span>hours</span><input id="ed-tm" type="number" min="0" max="59" step="5" inputmode="numeric" value="${Math.round(h.target % 60)}" aria-label="Minutes"><span>minutes</span></div></div>
       <section class="plan-box">
         <div class="plan-head"><div><h3>${planTitle}</h3><p class="hint">${planHint}</p></div><button type="button" class="btn sm" data-act="reset-alloc">${daily ? 'Reset slots' : 'Split evenly'}</button></div>
         <div id="alloc">${allocHTML()}</div>
         <p class="alloc-sum" id="alloc-sum">${allocSummary()}</p>
-      </section>
+      </section>`}
       <section class="field"><h3 class="lbl" style="font-family:var(--f-body);font-size:15px">When I reach today’s goal</h3>
         <div class="choices">
           <label class="choice"><input type="radio" name="ongoal" value="stop" ${h.onGoal === 'stop' ? 'checked' : ''}><b>Stop the timer</b><span>The session ends the moment you hit today’s goal.</span></label>
           <label class="choice"><input type="radio" name="ongoal" value="continue" ${h.onGoal !== 'stop' ? 'checked' : ''}><b>Keep counting</b><span>Extra minutes go to your Extra time bank. You choose which days they lighten.</span></label>
         </div></section>
-      ${daily ? '' : `<section class="toggles"><h3 class="lbl" style="font-family:var(--f-body);font-size:15px">Balancing across the ${PNOUN[h.period]}</h3>
+      ${daily || h.freq ? '' : `<section class="toggles"><h3 class="lbl" style="font-family:var(--f-body);font-size:15px">Balancing across the ${PNOUN[h.period]}</h3>
         <p class="hint">Extra time is never applied on its own. It waits in the Extra time bank on the planner until you confirm where it goes.</p>
         <label class="check"><input type="checkbox" id="ed-catch" ${h.catchUp ? 'checked' : ''}> Missed time is added to the days ahead</label></section>`}
       <section class="cele-opts ${h.celebrate.on ? '' : 'off'}" id="cele-opts">
@@ -3129,6 +3374,23 @@ function renderEditor() {
   </div></div>`;
   document.body.style.overflow = 'hidden';
   const nb = $('.modal-back'); if (nb) nb.scrollTop = sc;
+}
+/* v0.16 editor part for "Times a week": how many times, how long each time, and how skipping works */
+function flexEdHTML(h) {
+  const F = h.freq;
+  return `<div class="field"><span class="lbl" id="fx-l">How many times a week</span><div class="fx-pick" role="group" aria-labelledby="fx-l">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button type="button" data-act="fx-n" data-v="${n}" aria-pressed="${F.n === n}" aria-label="${n} time${n > 1 ? 's' : ''} a week">${n}</button>`).join('')}</div></div>
+      <div class="field"><span class="lbl">Time each time</span>
+        <div class="dur"><input id="ed-fh" type="number" min="0" max="23" step="1" inputmode="numeric" value="${Math.floor(F.min / 60)}" aria-label="Hours each time"><span>hours</span><input id="ed-fm" type="number" min="0" max="59" step="5" inputmode="numeric" value="${F.min % 60}" aria-label="Minutes each time"><span>minutes</span></div></div>
+      <section class="plan-box fx-how">
+        <div class="plan-head"><div><h3>How it works</h3></div></div>
+        <ul class="fx-rules">
+          <li><b>Pick any days.</b> Each day you do at least ${fmtMin(F.min)} counts as one time.</li>
+          <li><b>Skipping is fine.</b> A day off doesn’t break your streak flame, as long as there are enough days left in the week for the rest.</li>
+          <li><b>Last call.</b> When the days left match the times left, those days become must-do days.</li>
+          <li><b>Galaxy &amp; History</b> count the days you do it, so ${F.n} good day${F.n > 1 ? 's' : ''} a week ${F.n >= 3 ? 'can earn a planet' : 'still light up your heatmap'}.</li>
+        </ul>
+        <p class="alloc-sum" id="fx-sum"><span>Each week: <b class="mono">${F.n} × ${fmtMin(F.min)} = ${fmtMin(F.n * F.min)}</b></span></p>
+      </section>`;
 }
 function breakBoxHTML(h) {
   const tk = dkey(new Date()), p = pauseAt(h, tk), tmr = dkey(addDays(sod(new Date()), 1));
@@ -3201,6 +3463,8 @@ function autoSlots(h) { const st = h.slots[0] ? tmin(h.slots[0].start) : 540; h.
 function saveHabit(msg) {
   const h = ED.h; h.name = (h.name || '').trim();
   if (!h.name) { ED.err = 'Give the habit a name.'; renderEditor(); $('#ed-name').focus(); return; }
+  if (h.freq && !(h.freq.min >= 1)) { ED.err = 'Set how long each time takes.'; renderEditor(); $('#ed-fm').focus(); return; }
+  if (h.freq) h.target = h.freq.n * h.freq.min;
   if (!(h.target > 0)) { ED.err = 'Set a total time above zero.'; renderEditor(); $('#ed-th').focus(); return; }
   if (h.period === 'daily' && h.slots.some(s => tmin(s.end) <= tmin(s.start))) { ED.err = 'Each time slot needs to end after it starts.'; renderEditor(); return; }
   h.links = h.links.filter(l => (l.url || '').trim() || (l.label || '').trim());
@@ -3208,6 +3472,7 @@ function saveHabit(msg) {
   if (bad >= 0) { ED.err = `Link ${bad + 1} doesn’t look like a web address. Try something like example.com.`; renderEditor(); return; }
   h.links = h.links.map(l => ({label: (l.label || '').trim(), url: safeUrl(l.url)}));
   h.memo = (h.memo || '').replace(/\s+$/, '');
+  h.next = (h.next || '').trim().slice(0, 140);
   if (!h.links.length) h.openOnStart = false;
   const i = S.plan.habits.findIndex(x => x.id === h.id);
   if (i >= 0) { h.bank = S.plan.habits[i].bank || h.bank; S.plan.habits[i] = h; } else S.plan.habits.push(h);
@@ -3354,6 +3619,8 @@ function acctMenu(open) {
   m.innerHTML = `<div class="am-who">${acctChipInner(p)}<small>${acc ? esc(p.email || '') : 'Saved in this browser'}</small></div>
     <button type="button" role="menuitem" data-act="acct-welcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg>Back to welcome screen</button>
     ${acc ? '' : '<button type="button" role="menuitem" data-act="acct-login">Log in or create an account</button>'}
+    <button type="button" role="menuitem" data-act="backup-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V17"/></svg>Backup &amp; restore</button>
+    <button type="button" role="menuitem" data-act="tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Take the tour</button>
     <button type="button" role="menuitem" data-act="account">Account settings</button>
     ${acc ? '<button type="button" role="menuitem" data-act="acct-out" class="am-out">Log out</button>' : ''}`;
   m.hidden = false; c.setAttribute('aria-expanded', 'true');
@@ -3372,7 +3639,7 @@ function acctBoxHTML() {
     <div class="head-actions">${acc ? '' : '<button type="button" class="btn sm" data-act="acct-login">Log in</button>'}<button type="button" class="btn sm" data-act="acct-welcome">Back to welcome screen</button>${acc ? '<button type="button" class="btn sm ghost" data-act="acct-out">Log out</button>' : ''}</div></div>
     <p class="hint">${acc ? `Logged in as ${esc(p.email || p.name)} (preview). Accounts aren’t connected to a server yet, so your habits are still saved in this browser only.` : 'You’re using Orbit as a guest. Your habits are saved in this browser, on this device.'} Logging out doesn’t delete any habits.</p>`;
 }
-if (WC) WC.onEnter((p, msg) => { renderAcct(); if (msg) toast(msg); });
+if (WC) WC.onEnter((p, msg) => { renderAcct(); if (msg) toast(msg); maybeTour(); });
 
 function openSettings() {
   const st = S.plan.settings;
@@ -3386,44 +3653,209 @@ function openSettings() {
         <p class="hint">Each habit picks its own effect and sound in its edit screen.</p></div>
       <div class="field"><span class="lbl">Reminders</span><div class="field" id="remind-box">${remindBoxHTML()}</div></div>
       <div class="field"><span class="lbl">Where your habits are saved</span><p class="hint">${S.mode === 'cloud' ? 'In your claude.ai account. Only you can see your habits and times, and they follow you to any device where you open this page.' : 'In this browser only, on this device. Nobody else can see them. Clearing this site’s data removes them.'}</p></div>
-      <div class="field"><span class="lbl">Backup</span><p class="hint">Download a backup file to keep your habits safe, or to move them to another browser or device.</p>
-        <div class="head-actions"><button type="button" class="btn sm" data-act="backup-export">Download backup</button><button type="button" class="btn sm" data-act="backup-pick">Restore from backup</button></div>
-        <input type="file" id="backup-file" accept=".json,application/json" hidden>
-        <div id="backup-confirm" hidden></div></div>
+      <div class="field"><span class="lbl">Backup</span><div id="backup-box">${backupBoxHTML()}</div></div>
     </div>
     <div class="m-foot"><span></span><div class="r"><button class="btn primary" data-act="close-modal">Done</button></div></div>
   </div></div>`;
   document.body.style.overflow = 'hidden';
 }
 
-/* ---------- backup: export / import everything as one JSON file ---------- */
-let RESTORE = null;
-function exportBackup() {
-  const data = {app: 'orbit', version: 1, exportedAt: new Date().toISOString(), plan: S.plan, logs: S.logs};
+/* ---------- backup: export / import everything as one JSON file ----------
+   v0.16: its own window (account menu → Backup & restore), a gentle reminder when it's been a while,
+   stricter checks on the file, and an Undo that keeps what was here before a restore. */
+const BK_KEY = 'orbit-backup-v1', UNDO_KEY = 'orbit-restore-undo-v1', BACKUP_EVERY = 30;
+let RESTORE = null, BU = null;
+function bkInfo() { try { return JSON.parse(localStorage.getItem(BK_KEY)) || {}; } catch (e) { return {}; } }
+function bkSet(patch) { try { localStorage.setItem(BK_KEY, JSON.stringify(Object.assign(bkInfo(), patch))); } catch (e) {} }
+function undoInfo() { try { const o = JSON.parse(localStorage.getItem(UNDO_KEY)); return o && o.plan ? o : null; } catch (e) { return null; } }
+const daysAgo = iso => Math.floor((sod(new Date()) - sod(new Date(iso))) / 864e5);
+const agoText = iso => { const n = daysAgo(iso), d = new Date(iso); return fmtShort(d) + (d.getFullYear() !== new Date().getFullYear() ? ', ' + d.getFullYear() : '') + (n <= 0 ? ' (today)' : n === 1 ? ' (yesterday)' : ` (${n} days ago)`); };
+function downloadJSON(data, name) {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'}));
-  const a = document.createElement('a'); a.href = url; a.download = 'orbit-backup-' + dkey(new Date()) + '.json';
+  const a = document.createElement('a'); a.href = url; a.download = name;
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-  toast('Backup downloaded.');
+}
+function exportBackup() {
+  downloadJSON({app: 'orbit', version: 1, appVersion: appVersion(), exportedAt: new Date().toISOString(), plan: S.plan, logs: S.logs}, 'orbit-backup-' + dkey(new Date()) + '.json');
+  bkSet({at: new Date().toISOString(), snooze: null});
+  toast('Backup downloaded. Keep the file somewhere safe, like your cloud drive.');
+  if (BU) renderBackup(); else { const b = $('#backup-box'); if (b) b.innerHTML = backupBoxHTML(); }
+  const bar = $('#backup-bar'); if (bar) bar.remove();
+}
+/* what's in a set of data, for the preview */
+function dataSummary(plan, logs) {
+  const hs = (plan.habits || []).filter(h => h && typeof h === 'object'); let sec = 0;
+  const months = Object.keys(logs || {}).filter(mk => /^\d{4}-\d\d$/.test(mk)).sort();
+  months.forEach(mk => { const m = logs[mk] || {};
+    for (const k in m.days || {}) for (const id in m.days[k] || {}) sec += +m.days[k][id] || 0;
+    for (const k in m.manual || {}) for (const id in m.manual[k] || {}) (m.manual[k][id] || []).forEach(e => { sec += +(e && e.sec) || 0; }); });
+  return {n: hs.length, names: hs.map(h => String(h.name || 'Untitled')), months, min: Math.max(0, sec / 60)};
+}
+/* returns an error message, or '' when the file looks like a healthy Orbit backup */
+function checkBackup(o) {
+  if (!o || typeof o !== 'object' || o.app !== 'orbit') return 'That file isn’t an Orbit backup. Pick a file named like orbit-backup-2026-12-14.json.';
+  if (!o.plan || typeof o.plan !== 'object' || Array.isArray(o.plan)) return 'This backup is missing its habits, so it can’t be restored.';
+  if (o.plan.habits != null && !Array.isArray(o.plan.habits)) return 'This backup looks damaged: its habit list can’t be read.';
+  if ((o.plan.habits || []).some(h => !h || typeof h !== 'object' || typeof h.id !== 'string' || !h.id)) return 'This backup looks damaged: one of its habits can’t be read.';
+  if (o.logs != null && (typeof o.logs !== 'object' || Array.isArray(o.logs))) return 'This backup looks damaged: its history can’t be read.';
+  for (const mk in o.logs || {}) if (!/^\d{4}-\d\d$/.test(mk) || !o.logs[mk] || typeof o.logs[mk] !== 'object') return 'This backup looks damaged: part of its history can’t be read.';
+  try { normalizePlan(clone(o.plan)); } catch (e) { return 'This backup looks damaged and can’t be restored.'; }
+  return '';
 }
 function readBackup(file) {
+  const box = () => $('#backup-confirm');
+  if (file.size > 20 * 1024 * 1024) { toast('That file is too big to be an Orbit backup.'); return; }
   const r = new FileReader();
+  r.onerror = () => toast('Couldn’t read that file. Try again.');
   r.onload = () => {
     let o = null; try { o = JSON.parse(r.result); } catch (e) {}
-    if (!o || o.app !== 'orbit' || !o.plan || typeof o.plan !== 'object') { toast('That file isn’t an Orbit backup.'); return; }
+    const err = checkBackup(o), b = box(); if (!b) return;
+    b.hidden = false;
+    if (err) { RESTORE = null; b.innerHTML = `<p class="err" role="alert">${esc(err)}</p>`; return; }
     RESTORE = o;
-    const n = (o.plan.habits || []).length, when = o.exportedAt ? new Date(o.exportedAt) : null;
-    const box = $('#backup-confirm'); box.hidden = false;
-    box.innerHTML = `<p class="hint"><b>${n} habit${n === 1 ? '' : 's'}</b>${when ? ' from ' + esc(MON[when.getMonth()] + ' ' + when.getDate() + ', ' + when.getFullYear()) : ''}. Restoring replaces everything in this browser.</p>
-      <div class="head-actions"><button type="button" class="btn sm danger solid" data-act="backup-restore">Replace my data</button><button type="button" class="btn sm ghost" data-act="backup-cancel">Cancel</button></div>`;
+    const D = dataSummary(o.plan, o.logs || {}), C = dataSummary(S.plan, S.logs), when = o.exportedAt ? new Date(o.exportedAt) : null;
+    const names = D.names.slice(0, 4).map(esc).join(', ') + (D.n > 4 ? ` and ${D.n - 4} more` : '');
+    b.innerHTML = `<div class="bk-preview" role="status">
+      <p><b>This backup${when && !isNaN(when) ? ' from ' + esc(agoText(when.toISOString())) : ''}</b></p>
+      <ul><li>${D.n} habit${D.n === 1 ? '' : 's'}${D.n ? ': ' + names : ''}</li><li>${fmtMin(D.min)} of time logged${D.months.length ? ', ' + esc(fmtMonth(D.months[0])) + (D.months.length > 1 ? ' to ' + esc(fmtMonth(D.months[D.months.length - 1])) : '') : ''}</li>${+o.version > 1 ? '<li class="warn">Made by a newer version of Orbit. Some newer details may be left out.</li>' : ''}</ul>
+      <p class="hint">Restoring replaces what’s in this browser now (${C.n} habit${C.n === 1 ? '' : 's'}, ${fmtMin(C.min)} logged). Orbit keeps a copy of it first, so you can undo.</p>
+      <div class="head-actions"><button type="button" class="btn sm danger solid" data-act="backup-restore">Replace with this backup</button><button type="button" class="btn sm ghost" data-act="backup-cancel">Cancel</button></div></div>`;
+    const btn = b.querySelector('[data-act="backup-restore"]'); if (btn) btn.focus();
   };
   r.readAsText(file);
 }
+const fmtMonth = mk => MON[+mk.slice(5, 7) - 1] + ' ' + mk.slice(0, 4);
+function saveAll() { if (S.mode === 'cloud') { Store.savePlan(); Object.keys(S.logs).forEach(mk => Store.saveLog(mk)); } else Store.saveLocal(); }
+function applyData(plan, logs) {
+  if (S.plan.active || S.plan.paused) stopTimer(false);
+  S.plan = normalizePlan(clone(plan)); S.logs = clone(logs || {});
+  S.plan.active = null; S.plan.paused = null;   // a timer that was running when the backup was made would count all the time since
+  S.goalArm = null; NEXT_EDIT = null; resetCache(); saveAll();
+}
 function restoreBackup() {
   if (!RESTORE) return;
-  S.plan = normalizePlan(clone(RESTORE.plan)); S.logs = clone(RESTORE.logs || {}); RESTORE = null;
-  Store.saveLocal(); S.goalArm = null; if (S.plan.active) armGoal();
-  closeModal(); renderPlanner(); toast('Backup restored.');
+  const snap = {at: new Date().toISOString(), plan: clone(S.plan), logs: clone(S.logs)};
+  let kept = true; try { localStorage.setItem(UNDO_KEY, JSON.stringify(snap)); } catch (e) { kept = false; }
+  if (!kept) downloadJSON({app: 'orbit', version: 1, exportedAt: snap.at, plan: snap.plan, logs: snap.logs}, 'orbit-before-restore-' + dkey(new Date()) + '.json');
+  applyData(RESTORE.plan, RESTORE.logs); RESTORE = null;
+  closeModal(); renderPlanner();
+  toast(kept ? 'Backup restored. Changed your mind? Account menu → Backup & restore → Undo.' : 'Backup restored. Your previous data was downloaded as a file, just in case.');
 }
+function undoRestore() {
+  const u = undoInfo(); if (!u) return;
+  applyData(u.plan, u.logs); try { localStorage.removeItem(UNDO_KEY); } catch (e) {}
+  closeModal(); renderPlanner(); toast('Undone. Your habits are back the way they were before the restore.');
+}
+function backupBoxHTML() {
+  const I = bkInfo(), U = undoInfo(), C = dataSummary(S.plan, S.logs);
+  return `<p class="hint">${I.at ? `Last backup downloaded here: <b>${esc(agoText(I.at))}</b>.` : 'You haven’t downloaded a backup in this browser yet.'} ${S.mode === 'cloud' ? 'A backup file is an extra copy you keep yourself.' : 'Your data lives only in this browser, so a backup file is your safety net if you clear it or switch devices.'}</p>
+    <div class="head-actions"><button type="button" class="btn sm primary" data-act="backup-export" data-fk="bk-dl">Download backup</button><button type="button" class="btn sm" data-act="backup-pick" data-fk="bk-pick">Restore from a file…</button></div>
+    <p class="hint">Included: ${C.n} habit${C.n === 1 ? '' : 's'}, ${fmtMin(C.min)} of logged time, notes, next steps, moods and settings.</p>
+    <input type="file" id="backup-file" accept=".json,application/json" hidden>
+    <div id="backup-confirm" hidden></div>
+    ${U ? `<div class="bk-undo"><span>Restored a backup on ${esc(agoText(U.at))}. The data from before is kept.</span><button type="button" class="btn sm" data-act="backup-undo">Undo restore</button></div>` : ''}`;
+}
+function openBackup() { BU = {}; renderBackup(); }
+function renderBackup() {
+  $('#modal-root').innerHTML = `<div class="modal-back" data-act="close-back"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="bu-title" style="width:min(520px,100%)">
+    <div class="m-head"><div><p class="eyebrow">Your data</p><h2 id="bu-title">Backup &amp; restore</h2></div><button class="icon-btn" data-act="close-modal" aria-label="Close">×</button></div>
+    <div class="m-body"><div class="field" id="backup-box">${backupBoxHTML()}</div>
+      <details class="bk-help"><summary>How to move Orbit to another device</summary><ol><li>Here: <b>Download backup</b>, then save or send the file to the other device.</li><li>There: open Orbit, then account menu → <b>Backup &amp; restore</b> → <b>Restore from a file</b>.</li></ol></details></div>
+    <div class="m-foot"><span></span><div class="r"><button class="btn primary" data-act="close-modal">Done</button></div></div>
+  </div></div>`;
+  document.body.style.overflow = 'hidden';
+}
+/* a quiet bar on the planner when the last backup is a month old (or there's never been one, after two weeks of use) */
+function backupBarHTML(now) {
+  if (!S.plan.habits.length) return '';
+  const I = bkInfo(), f = firstDay(); if (I.snooze && I.snooze > now.toISOString()) return '';
+  if (I.at ? daysAgo(I.at) < BACKUP_EVERY : !f || (sod(now) - fromKey(f)) / 864e5 < 14) return '';
+  return `<div class="viewbar backup-bar" id="backup-bar" role="status"><span>${I.at ? `Your last backup was ${daysAgo(I.at)} days ago.` : 'You haven’t backed up your habits yet.'} A backup file keeps them safe if this browser is cleared.</span><span class="head-actions"><button class="btn sm primary" data-act="backup-export" data-fk="bb-dl">Download backup</button><button class="icon-btn" data-act="backup-snooze" aria-label="Remind me later">×</button></span></div>`;
+}
+
+/* ---------- v0.16 first-time tour: a few stops that point at the main parts of the planner.
+   Shown once per browser (orbit-tour-v1); replay from the account menu, or add ?tour to the address. ---------- */
+const TOUR_KEY = 'orbit-tour-v1';
+const TOUR_ART = {
+  orbit: '<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="60" rx="52" ry="22" fill="none" stroke="#8191FF" stroke-opacity=".55" stroke-width="2.5" transform="rotate(-24 60 60)"/><circle cx="60" cy="60" r="21" fill="url(#tr-g1)"/><circle cx="101" cy="41" r="7" fill="#F1B451"/><defs><radialGradient id="tr-g1" cx=".35" cy=".3"><stop offset="0" stop-color="#AEB8FF"/><stop offset="1" stop-color="#2F45E0"/></radialGradient></defs></svg>',
+  planet: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="26" fill="url(#tr-g2)"/><ellipse cx="60" cy="62" rx="46" ry="11" fill="none" stroke="#FFD27A" stroke-width="3" transform="rotate(-14 60 62)"/><circle cx="98" cy="30" r="4" fill="#E6EAF7"/><defs><radialGradient id="tr-g2" cx=".35" cy=".3"><stop offset="0" stop-color="#7EE0CB"/><stop offset="1" stop-color="#1F7FB0"/></radialGradient></defs></svg>',
+  rocket: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14c14 10 20 28 18 50H42c-2-22 4-40 18-50z" fill="#E6EAF7"/><circle cx="60" cy="44" r="8" fill="#2F45E0" stroke="#8191FF" stroke-width="3"/><path d="M42 64l-12 16 14-2zM78 64l12 16-14-2z" fill="#DD6B35"/><path d="M50 66h20l-4 14h-12z" fill="#8F98B7"/><path d="M52 82c2 12 6 20 8 24 2-4 6-12 8-24z" fill="#F1B451"/></svg>'
+};
+const TOUR = [
+  {art: 'orbit', title: 'Welcome to Orbit', body: 'A quick look around your planner: a few stops, about 30 seconds. You can replay this tour any time from the menu under your name.'},
+  {sel: '[data-act="templates"]', title: 'Add your habits', body: 'Templates has ready-made habits like Reading or Learn a language, each with a suggested time. Add one in a tap, or press New habit to make your own.'},
+  {sel: '.habit .startbtn', title: 'Time every session', body: 'Press Start and the timer runs, even when you switch tabs. When you stop, Orbit asks where to start next time and puts it on the card.'},
+  {sel: '#flame-badge', art: 'flame', title: 'Your streak flame', body: 'The flame lights up each day you reach at least one habit’s goal. Rest days and paused days never break it, and 2 shields a month cover a missed day.'},
+  {sel: '#gx-panel', art: 'planet', title: 'Your galaxy', body: 'Every week you keep the flame going (goals reached on 3 days or more, and no misses) adds a new planet to your own galaxy.'},
+  {sel: '#hist-panel', title: 'History', body: 'Each square is a day. The brighter it is, the more of your goals you reached. Gold means all of them.'},
+  {sel: '#pomo-panel', title: 'Focus orbit', body: 'A pomodoro timer: focus while a small moon circles the dial, then take a break. Pick a habit and the focus time counts toward it.'},
+  {sel: '#acct-chip', title: 'Your menu', body: 'Back up your habits, restore them on another device, or take this tour again.'},
+  {art: 'rocket', title: 'Ready for liftoff', body: 'Start small: one habit, a few minutes a day. Orbit keeps count, and celebrates with you.'}
+];
+let TR = null, TOUR_WAIT = 0;
+const tourSeen = () => { try { return !!localStorage.getItem(TOUR_KEY); } catch (e) { return true; } };
+const tourEl = sel => { if (!sel) return null; const el = document.querySelector(sel); return el && el.getClientRects().length ? el : null; };
+function startTour() {
+  clearTimeout(TOUR_WAIT); closeModal(); acctMenu(false); closeMoodPop(); $('#toast').hidden = true;
+  if ($('#view-planner').hidden) show('planner');
+  if (VIEW) setView(null);
+  TR = {i: 0, steps: TOUR.filter(s => !s.sel || s.art || tourEl(s.sel))};
+  document.addEventListener('keydown', tourKey, true); addEventListener('resize', placeTour); addEventListener('scroll', placeTour, {passive: true});
+  renderTour();
+}
+function endTour(finished) {
+  if (!TR) return; TR = null;
+  try { localStorage.setItem(TOUR_KEY, new Date().toISOString()); } catch (e) {}
+  document.removeEventListener('keydown', tourKey, true); removeEventListener('resize', placeTour); removeEventListener('scroll', placeTour);
+  const t = $('#tour'); t.hidden = true; t.innerHTML = '';
+  if (!finished) toast('Tour closed. Replay it any time from the menu under your name.');
+  focusKey('tpl') || focusKey('new');
+}
+function tourKey(e) {
+  if (!TR) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endTour(false); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); tourGo(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); tourGo(-1); }
+}
+function tourGo(d) { if (!TR) return; const n = TR.i + d; if (n >= TR.steps.length) return endTour(true); if (n < 0) return; TR.i = n; renderTour(); }
+function renderTour() {
+  const s = TR.steps[TR.i], el = tourEl(s.sel), N = TR.steps.length, last = TR.i === N - 1, t = $('#tour');
+  if (el) { const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 40) el.scrollIntoView({block: 'center'}); }
+  const art = !el && s.art ? `<div class="tr-art">${s.art === 'flame' ? flameSVG('tr-flame') : TOUR_ART[s.art]}</div>` : '';
+  t.innerHTML = `<div class="tr-scrim ${el ? 'spot' : ''}"></div>${el ? '<div class="tr-spot" aria-hidden="true"></div>' : ''}
+    <div class="tr-card ${el ? '' : 'center'}" role="dialog" aria-modal="true" aria-labelledby="tr-t" aria-describedby="tr-b">
+      ${art}<p class="tr-step">${TR.i + 1} of ${N}</p><h2 id="tr-t">${esc(s.title)}</h2><p id="tr-b">${esc(s.body)}</p>
+      ${!el && s.sel && s.art ? '<p class="tr-soon">It appears on your planner once you add a habit.</p>' : ''}
+      <div class="tr-dots" aria-hidden="true">${TR.steps.map((_, j) => `<i class="${j === TR.i ? 'on' : j < TR.i ? 'past' : ''}"></i>`).join('')}</div>
+      <div class="tr-acts">${last ? '<span></span>' : '<button type="button" class="tr-skip" data-tour="skip">Skip tour</button>'}<span class="r">${TR.i ? '<button type="button" class="btn sm ghost" data-tour="back">Back</button>' : ''}<button type="button" class="btn sm primary" data-tour="next">${last ? 'Let’s go' : TR.i ? 'Next' : 'Show me around'}</button></span></div>
+    </div>`;
+  t.hidden = false; placeTour();
+  const nb = t.querySelector('[data-tour="next"]'); if (nb) nb.focus({preventScroll: true});
+}
+function placeTour() {
+  if (!TR) return;
+  const t = $('#tour'), s = TR.steps[TR.i], el = tourEl(s.sel), card = t.querySelector('.tr-card'), spot = t.querySelector('.tr-spot');
+  if (!el || !card || !spot) return;
+  const r = el.getBoundingClientRect(), p = 8, W = innerWidth, H = innerHeight;
+  const sx = Math.max(4, r.left - p), sy = Math.max(4, r.top - p), sw = Math.min(W - 8, r.width + 2 * p), sh = Math.min(H - 8, r.height + 2 * p);
+  Object.assign(spot.style, {left: sx + 'px', top: sy + 'px', width: sw + 'px', height: sh + 'px'});
+  const cw = card.offsetWidth, ch = card.offsetHeight, gap = 14;
+  let top = sy + sh + gap; if (top + ch > H - 10) top = sy - ch - gap; if (top < 10) top = Math.max(10, H - ch - 10);
+  const left = clamp(sx + sw / 2 - cw / 2, 10, W - cw - 10);
+  Object.assign(card.style, {left: left + 'px', top: top + 'px'});
+}
+function maybeTour() {
+  if (TR) { placeTour(); return; }
+  const force = /[?&]tour\b/.test(location.search);
+  if (TR || TOUR_WAIT || (!force && tourSeen()) || !S.loaded || !document.documentElement.classList.contains('wc-done')) return;
+  TOUR_WAIT = setTimeout(() => {
+    TOUR_WAIT = 0;
+    if (TR || $('.modal-back') || !$('#streak-cele').hidden || $('#view-planner').hidden || !document.documentElement.classList.contains('wc-done')) return;
+    if (force && /[?&]tour\b/.test(location.search)) history.replaceState(null, '', location.pathname + location.search.replace(/([?&])tour\b(=[^&]*)?&?/, '$1').replace(/[?&]$/, '') + location.hash);
+    startTour();
+  }, 900);
+}
+$('#tour').addEventListener('click', e => { const b = e.target.closest('[data-tour]'); if (!b) return; const a = b.dataset.tour; if (a === 'next') tourGo(1); else if (a === 'back') tourGo(-1); else if (a === 'skip') endTour(false); });
 
 /* ---------- celebration graphics ---------- */
 function effectThumb(id) {
@@ -3608,6 +4040,7 @@ function goSlide(i) {
 /* ---------- about: developer log (shared, editors post) ---------- */
 /* Developer log for the GitHub version: add a new entry at the top of this list, then commit. */
 const DEVLOG = [
+  {"id": "v0-16-flex-next-templates", "kind": "Feature", "version": "v0.16", "createdAt": "2026-12-14T18:00:00.000Z", "title": "Times a week, next steps, templates, a tour and easier backups", "body": "Five things to make Orbit easier to start and to keep going.\n• Times a week: a new Repeats option for habits like exercise, where any 3 days will do. Pick how many times and how long each time. Skipping a day doesn't break your flame as long as there are enough days left in the week; when the days left match the times left, they become must-do days. Each card shows the week as little planets.\n• Next step: write where to start next time (\"Chapter 4, page 82\"). It shows on the habit card and in the timer, and Orbit asks for it when you stop the timer. Tap Done ✓ to write the one after.\n• Templates: ready-made habits such as Wake up early, Learn a language, Reading and Exercise, with suggested times. Add one in a tap, or adjust it first.\n• A short tour the first time you open the planner points out the streak flame, your galaxy, History and the Focus orbit. Replay it from the menu under your name.\n• Backup & restore now has its own place in the menu under your name. Orbit checks a backup file before restoring, shows what's inside, and keeps your current data so you can undo. A gentle reminder appears when your last backup is a month old."},
   {"id": "v0-15-focus-orbit", "kind": "Feature", "version": "v0.15", "createdAt": "2026-12-14T16:00:00.000Z", "title": "Focus orbit: a pomodoro timer", "body": "A new Focus orbit panel at the bottom of the planner helps you work in rounds.\n• Press Start focus: 25 minutes of focus, then a 5 minute break, repeated for 4 rounds, with a 15 minute long break at the end. A small moon travels around its orbit as each phase goes by, and a planet lights up for every round you finish.\n• Choose a habit under \"Count focus time toward\" and its timer runs during every focus round, so the minutes count toward that habit just like Start and Stop (goals, celebrations and streaks included). Breaks don't count. Or pick \"Nothing, just focus\".\n• Pause, Skip to break, or Stop at any time. A bell rings when a focus round ends and a chime when a break ends, with a notification if Orbit is in the background and notifications are on.\n• Adjust lengths: pick 25 / 5, 50 / 10 or 15 / 3, or set your own focus, break, rounds and long break. Turn off \"Start the next phase by itself\" if you'd rather press Start each time.\n• The cycle keeps going if you reload or switch tabs. If Orbit was closed when a phase ended, it waits for you instead of starting the next one."},
   {"id": "v0-14-galaxy-shields-mood-report", "kind": "Feature", "version": "v0.14", "createdAt": "2026-12-14T14:00:00.000Z", "title": "Your galaxy, streak shields, mood check-ins and a monthly report card", "body": "Four new ways to see how far you've come.\n• Your galaxy: every week you keep your flame going (a goal reached on at least 3 days, and no missed days) adds a planet to your own galaxy, under your habits. Its size shows how much time you gave that week, its colour comes from the habit you spent the most time on, a gold ring means every goal was met every day, and each moon is a habit that reached its goal on 5 or more days. Past weeks count too, so your galaxy already has planets from your history. Tap a planet to see its week.\n• Streak shields: you get 2 each month. If you miss a day while your streak is going, a shield covers it by itself the next day, so your flame keeps burning. Shields left this month show next to your streak, and shielded days have a blue outline in History. If you later fill in that day with Settle up, the shield comes back.\n• How did today feel?: tap a mood (😊 😐 😫) and your energy (⚡ 🔋 🪫) in the right column, or in the small card that pops up when you stop the timer. Week review now shows your week's moods and the patterns from your last 4 weeks, like which days your energy is highest and which habit goes with your best days.\n• Monthly report card: a picture of your month with your total time, goal days, best streak, habits, a calendar, new planets, shields and moods. Open it from History, or from the banner in the first week of a new month. Save it as an image or share it."},
   {"id": "v0-13-streak-flame", "kind": "Feature", "version": "v0.13", "createdAt": "2026-12-14T10:00:00.000Z", "title": "Streak flame, pause & archive, and History", "body": "Three things to keep you going.\n• Streak flame: a flame at the top of the planner shows how many days in a row you've reached at least one habit's goal. It lights up once today counts, and a small celebration pops up each time your streak grows, with bigger ones at 3, 7, 30 and 100 days. Rest days don't break it.\n• Pause and archive: open a habit and choose Take a break. A paused habit has no goal on paused days, so your streaks stay safe, and it comes back by itself on the date you pick (or when you press Resume). Archive a habit you're done with: it leaves your planner, but its history stays. Find it again under Archived habits.\n• History: a heatmap of your past months under your habits. Brighter squares mean more goals reached, and gold means every goal that day. Open history for a full year, a month view with the time for each day, your best streak, and a view for each habit. Tap a day to open it.\n• Back to the welcome screen: tap your name (or Guest) at the top to open a small menu with Back to welcome screen. From there, Back to my planner brings you straight back."},
@@ -3706,7 +4139,11 @@ document.addEventListener('click', e => {
     case 'fb-kind': if (FB) { FB.kind = v; fbSave({draftKind: v}); renderFeedback(); } break;
     case 'fb-send': sendFeedback(); break;
     case 'fb-reload': if (FB) { FB.loading = true; FB.err = ''; renderFeedback(); fbLoad(); } break;
-    case 'new-habit': openEditor(null); break;
+    case 'new-habit': closeModal(); openEditor(null); break;
+    case 'templates': openTemplates(); break;
+    case 'tpl-add': addTemplate(v); break;
+    case 'tpl-edit': closeModal(); openEditor(null, v); break;
+    case 'ed-tpl': if (ED && ED.isNew) { const t = TEMPLATES.find(x => x.id === v); if (t) { tplApply(ED.h, t); ED.targetTouched = true; ED.err = ''; renderEditor(); const b = document.querySelector('[data-act="ed-tpl"][data-v="' + v + '"]'); if (b) b.focus(); } } break;
     case 'edit': openEditor(id); break;
     case 'start': case 'mini': {
       startTimer(id);
@@ -3721,7 +4158,15 @@ document.addEventListener('click', e => {
     case 'memo-toggle': if (MEMO_OPEN.has(id)) MEMO_OPEN.delete(id); else MEMO_OPEN.add(id); renderPlanner(); break;
     case 'link-add': if (ED) { ED.h.links.push({label: '', url: ''}); renderEditor(); const ins = document.querySelectorAll('.link-row .lr-url'); if (ins.length) ins[ins.length - 1].focus(); } break;
     case 'link-del': if (ED) { ED.h.links.splice(+v, 1); renderEditor(); } break;
-    case 'stop': stopTimer(); setTimeout(askMood, 400); break;
+    case 'stop': { const sh = S.plan.active ? habit(S.plan.active.habitId) : S.plan.paused ? habit(S.plan.paused.habitId) : null;
+      const ask = sh && !(S.plan.active && S.plan.active.forDay) && viewInfo().when === 'today';
+      if (ask) { NEXT_EDIT = sh.id; NEXT_DRAFT = sh.next || ''; }
+      stopTimer(); setTimeout(askMood, 400);
+      if (ask) { const i = $('#nx-in'); if (i) { i.focus(); i.select(); i.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } }
+      break; }
+    case 'nx-edit': openNext(id); break;
+    case 'nx-done': openNext(id, ''); toast('Nice! What’s the step after that?'); break;
+    case 'nx-cancel': NEXT_EDIT = null; NEXT_DRAFT = ''; renderPlanner(); focusKey('nx-e-' + id) || focusKey('start-' + id); break;
     case 'mood': { const k = el.dataset.k; setMood(k, el.dataset.f, +v); const r = moodOf(k); renderMood(); const pop = el.closest('#mood-pop');
       if (pop) { pop.querySelectorAll('.mood-row').forEach(x => x.remove()); pop.querySelector('.mp-card').insertAdjacentHTML('beforeend', moodRowsHTML(k, 'pop')); if (r && r.m && r.e) { setTimeout(closeMoodPop, 700); toast('Thanks! Saved to today’s check-in.'); } }
       focusKey(el.dataset.fk); break; }
@@ -3751,9 +4196,19 @@ document.addEventListener('click', e => {
     case 'backup-export': exportBackup(); break;
     case 'backup-pick': $('#backup-file').click(); break;
     case 'backup-restore': restoreBackup(); break;
-    case 'backup-cancel': RESTORE = null; $('#backup-confirm').hidden = true; break;
+    case 'backup-cancel': RESTORE = null; $('#backup-confirm').hidden = true; focusKey('bk-pick'); break;
+    case 'backup-undo': undoRestore(); break;
+    case 'tour': acctMenu(false); startTour(); break;
+    case 'backup-open': acctMenu(false); closeModal(); openBackup(); break;
+    case 'backup-snooze': bkSet({snooze: addDays(sod(new Date()), 14).toISOString()}); { const b = $('#backup-bar'); if (b) b.remove(); } toast('Okay, I’ll remind you in two weeks.'); break;
     case 'color': ED.h.color = v; renderEditor(); break;
-    case 'period': if (ED.h.period !== v) { ED.h.period = v; ED.h.alloc = {days: {}, pattern: {}, months: {}}; ED.ref = new Date(); if (!ED.targetTouched) ED.h.target = DEF_TARGET[v]; if (v === 'daily' && (ED.h.slotsAuto || !ED.h.slots.length)) { ED.h.slots = [{start: '09:00', end: '09:30'}]; autoSlots(ED.h); } renderEditor(); } break;
+    case 'fx-n': if (ED && ED.h.freq) { ED.h.freq.n = clamp(+v, 1, 7); ED.h.target = ED.h.freq.n * ED.h.freq.min; renderEditor(); focusKey(''); const b = document.querySelector('[data-act="fx-n"][data-v="' + v + '"]'); if (b) b.focus(); } break;
+    case 'period': if (v === 'flex') {
+        if (!ED.h.freq) { const m = ED.h.period === 'daily' && ED.targetTouched ? clamp(ED.h.target, 5, 600) : 30; ED.h.freq = {n: 3, min: m}; ED.h.period = 'weekly'; ED.h.alloc = {days: {}, pattern: {}, months: {}}; ED.h.target = 3 * m; ED.ref = new Date(); renderEditor(); }
+        break;
+      }
+      if (ED.h.freq) { ED.h.freq = null; if (v === 'weekly') { ED.h.alloc = {days: {}, pattern: {}, months: {}}; ED.ref = new Date(); renderEditor(); break; } }
+      if (ED.h.period !== v) { ED.h.period = v; ED.h.alloc = {days: {}, pattern: {}, months: {}}; ED.ref = new Date(); if (!ED.targetTouched) ED.h.target = DEF_TARGET[v]; if (v === 'daily' && (ED.h.slotsAuto || !ED.h.slots.length)) { ED.h.slots = [{start: '09:00', end: '09:30'}]; autoSlots(ED.h); } renderEditor(); } break;
     case 'effect': ED.h.celebrate.effect = v; renderEditor(); break;
     case 'preview-cele': Snd.unlock(); celebrate(ED.h.celebrate.effect, ED.h.celebrate.sound, 'Preview', (ED.h.name || 'Your habit') + ' · ' + EFFECTS.find(x => x.id === ED.h.celebrate.effect).name); break;
     case 'try-effect': Snd.unlock(); celebrate(v, el.dataset.snd || 'chime', EFFECTS.find(x => x.id === v).name, 'This is what reaching a goal looks like.'); break;
@@ -3847,13 +4302,15 @@ document.addEventListener('click', e => {
 });
 $('#celebrate').addEventListener('click', closeCele);
 $('#streak-cele').addEventListener('click', e => { if (e.target.id === 'streak-cele') closeStreakCele(); });
-document.addEventListener('submit', e => { if (e.target.id === 'dl-form') { e.preventDefault(); submitDevlog(); } else if (e.target.id === 'inbox-form') { e.preventDefault(); addInbox(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#acct-menu').hidden) { acctMenu(false); $('#acct-chip').focus(); } else if (!$('#streak-cele').hidden) closeStreakCele(); else if (!$('#mood-pop').hidden) closeMoodPop(); else if (!$('#celebrate').hidden) closeCele(); else if (!$('#calpop').hidden) { openCal(false); $('#cal-btn').focus(); } else if ($('.modal-back')) closeModal(); } });
+document.addEventListener('submit', e => { if (e.target.id === 'dl-form') { e.preventDefault(); submitDevlog(); } else if (e.target.id === 'inbox-form') { e.preventDefault(); addInbox(); } else if (e.target.id === 'nx-form') { e.preventDefault(); saveNext(e.target.dataset.id); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && e.target && e.target.id === 'nx-in') { const id = NEXT_EDIT; NEXT_EDIT = null; NEXT_DRAFT = ''; renderPlanner(); focusKey('nx-e-' + id) || focusKey('start-' + id); return; }
+  if (e.key === 'Escape') { if (!$('#acct-menu').hidden) { acctMenu(false); $('#acct-chip').focus(); } else if (!$('#streak-cele').hidden) closeStreakCele(); else if (!$('#mood-pop').hidden) closeMoodPop(); else if (!$('#celebrate').hidden) closeCele(); else if (!$('#calpop').hidden) { openCal(false); $('#cal-btn').focus(); } else if ($('.modal-back')) closeModal(); } });
 document.addEventListener('input', e => {
   if (e.target.dataset && e.target.dataset.fb && FB) { fbInput(e.target); return; }
   const t = e.target;
   if (t.id === 'set-vol') { S.plan.settings.volume = +t.value; $('#set-vol-v').textContent = t.value + '%'; return; }
   if (t.id === 'inbox-in') { INBOX_DRAFT = t.value; return; }
+  if (t.id === 'nx-in') { NEXT_DRAFT = t.value; return; }
   if (t.dataset.rv && RV) { const wk = dkey(bounds('weekly', RV.ws).s); const r = S.plan.reviews[wk] || (S.plan.reviews[wk] = {}); r[t.dataset.rv] = t.value; clearTimeout(RV.t); RV.t = setTimeout(() => Store.savePlan(), 600); return; }
   if (t.dataset.bk) { bkRefresh(); return; }
   if (AJ && /^aj-[hms]$/.test(t.id)) { ajRead(); return; }
@@ -3861,7 +4318,14 @@ document.addEventListener('input', e => {
   if (!ED) return; const h = ED.h;
   if (t.id === 'ed-name') { h.name = t.value; $('#ed-title').textContent = t.value.trim() || 'Untitled habit'; return; }
   if (t.id === 'ed-memo') { h.memo = t.value; return; }
+  if (t.id === 'ed-next') { h.next = t.value; return; }
   if (t.dataset.link != null) { const l = h.links[+t.dataset.link]; if (l) l[t.dataset.lf] = t.value; return; }
+  if ((t.id === 'ed-fh' || t.id === 'ed-fm') && h.freq) {
+    const H = clamp(parseInt($('#ed-fh').value, 10) || 0, 0, 23), M = clamp(parseInt($('#ed-fm').value, 10) || 0, 0, 59);
+    h.freq.min = H * 60 + M; h.target = h.freq.n * h.freq.min; ED.targetTouched = true;
+    const s = $('#fx-sum'); if (s) s.innerHTML = `<span>Each week: <b class="mono">${h.freq.n} × ${fmtMin(h.freq.min)} = ${fmtMin(h.target)}</b></span>`;
+    return;
+  }
   if (t.id === 'ed-th' || t.id === 'ed-tm') {
     const H = Math.max(0, parseInt($('#ed-th').value, 10) || 0), M = clamp(parseInt($('#ed-tm').value, 10) || 0, 0, 59);
     h.target = H * 60 + M; ED.targetTouched = true;

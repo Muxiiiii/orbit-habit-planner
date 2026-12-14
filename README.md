@@ -5,7 +5,8 @@ Orbit is a habit planner built around time. Tell it what you want to do and how 
 Link to the web version: https://muxiiiii.github.io/orbit-habit-planner/
 
 ## What's inside
-- Plan time for each habit by day, week, month or year, and time every session.
+- Plan time for each habit by day, week, month or year, or a number of times a week (like 3 workouts), and time every session.
+- Templates for common habits, a Next step on every habit card, and a short tour the first time you open Orbit.
 - A streak flame for the days in a row you reach a goal, plus pause and archive for habits.
 - A History heatmap and month view of everything you've done.
 - A galaxy that gains a planet for every week you keep your streak going, plus 2 streak shields a month for missed days.
@@ -16,10 +17,10 @@ Link to the web version: https://muxiiiii.github.io/orbit-habit-planner/
 - **Android (Chrome):** open the link, tap ⋮, then **Install app** or **Add to Home screen**.
 - **Computer (Chrome / Edge):** click the install icon at the right end of the address bar.
 
-On iPhone, the Home Screen app keeps its own storage, separate from Safari. To bring your habits over, use **Settings → Backup** in Safari, then **Restore from backup** in the Home Screen app.
+On iPhone, the Home Screen app keeps its own storage, separate from Safari. To bring your habits over, use **Backup & restore** (menu under your name) in Safari, then **Restore from a file** in the Home Screen app.
 
 ## Your data
-Your habits are saved only in your own browser. Use **Settings → Backup** to download a backup file, and **Restore from backup** to move your habits to another browser or device.
+Your habits are saved only in your own browser. Open the menu under your name → **Backup & restore** to download a backup file, and **Restore from a file** to move your habits to another browser or device. Orbit keeps your previous data when you restore, so you can undo.
 
 ## Made by
 Muxi ([@Muxiiiii](https://github.com/Muxiiiii)), with help from Claude, my coding mentor.
