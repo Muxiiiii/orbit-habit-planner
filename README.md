@@ -4,10 +4,17 @@ Orbit is a habit planner built around time. Tell it what you want to do and how 
 
 Link to the web version: https://muxiiiii.github.io/orbit-habit-planner/
 
+## What's inside
+- Plan time for each habit by day, week, month or year, and time every session.
+- A streak flame for the days in a row you reach a goal, plus pause and archive for habits.
+- A History heatmap and month view of everything you've done.
+
 ## Install it like an app
 - **iPhone / iPad (Safari):** open the link, tap Share, then **Add to Home Screen**.
 - **Android (Chrome):** open the link, tap ⋮, then **Install app** or **Add to Home screen**.
 - **Computer (Chrome / Edge):** click the install icon at the right end of the address bar.
+
+On iPhone, the Home Screen app keeps its own storage, separate from Safari. To bring your habits over, use **Settings → Backup** in Safari, then **Restore from backup** in the Home Screen app.
 
 ## Your data
 Your habits are saved only in your own browser. Use **Settings → Backup** to download a backup file, and **Restore from backup** to move your habits to another browser or device.

@@ -183,6 +183,159 @@ button{font:inherit;color:inherit}
 .wk-chart .c.today{color:var(--ink);font-weight:700}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap}
 .streak{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--gold);white-space:nowrap}
+
+/* v0.13 flame (our own design: a star-cored flame with a little orbit around it) */
+.flame{width:1em;height:1.17em;overflow:visible;flex:none;display:inline-block;vertical-align:-.2em}
+.flame .fl-ring{fill:none;stroke:#8191FF;stroke-width:2;stroke-linecap:round;opacity:.75}
+.flame .fl-ring.back{opacity:.35}
+.flame .fl-moon{fill:#8191FF}
+.flame .fl-star{fill:#fff}
+.flame .fl-body{transform-box:fill-box;transform-origin:50% 100%}
+.flame.off{filter:grayscale(1);opacity:.38}
+.flame.xs{font-size:13px}
+.flame.xs .fl-ring,.flame.xs .fl-moon{display:none}
+.streak .flame{margin-right:1px}
+@keyframes flicker{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.97,1.04) skewX(-2deg)}50%{transform:scale(1.02,.98) skewX(1.5deg)}75%{transform:scale(.98,1.03) skewX(-1deg)}}
+@keyframes ember{0%,100%{opacity:.9}50%{opacity:1}}
+.flame-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:8px 16px 8px 12px;cursor:pointer;text-align:left;transition:border-color .15s,transform .1s,box-shadow .2s}
+.flame-badge:hover{border-color:var(--muted)}
+.flame-badge:active{transform:translateY(1px)}
+.flame-badge .flame{font-size:40px}
+.flame-badge .fb-n{font-size:34px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.flame-badge .fb-l{display:grid;line-height:1.2}
+.flame-badge .fb-l b{font-size:14px}
+.flame-badge .fb-l small{font-size:12px;color:var(--muted)}
+.flame-badge.lit{border-color:color-mix(in srgb,#FF6A3D 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#FFB13D 14%,var(--surface)),color-mix(in srgb,#B14DFF 9%,var(--surface)));box-shadow:0 6px 22px -10px rgba(255,106,61,.55)}
+.flame-badge.lit .fb-n{color:#E2531F}
+.flame-badge.lit .fl-body{animation:flicker 2.6s ease-in-out infinite}
+.flame-badge.wait .flame{filter:grayscale(.75);opacity:.7}
+.flame-badge.wait .fb-l small{color:var(--warn)}
+.flame-badge.out .flame{filter:grayscale(1);opacity:.4}
+.flame-badge.out .fb-n{color:var(--muted)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .flame-badge.lit .fb-n{color:#FFB13D}}
+:root[data-theme="dark"] .flame-badge.lit .fb-n{color:#FFB13D}
+.dh-right{display:flex;align-items:center;gap:18px 26px;flex-wrap:wrap}
+@media (max-width:560px){.dh-right{width:100%;justify-content:space-between}.flame-badge{width:100%}}
+
+/* week of little flames */
+.wk-flames{display:flex;gap:8px;justify-content:center}
+.wf{display:grid;justify-items:center;gap:3px;font-size:11px;color:var(--muted);font-weight:600}
+.wf .flame{font-size:22px}
+.wf.now i{color:var(--ink)}
+.wf.rest .flame{opacity:.22}
+.wf.future .flame{opacity:.12}
+.wf.today .flame{opacity:.32;animation:ember 1.6s ease-in-out infinite}
+
+/* streak celebration */
+#streak-cele{position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 38%,rgba(120,64,255,.35),transparent 60%),radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 80% 12%,#fff,transparent),radial-gradient(1.5px 1.5px at 66% 80%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#cfd6ff,transparent),radial-gradient(1px 1px at 90% 55%,#fff,transparent),radial-gradient(1.5px 1.5px at 20% 88%,#ffe9b8,transparent),radial-gradient(1px 1px at 45% 8%,#fff,transparent),rgba(5,8,24,.9);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:sc-in .3s ease-out}
+@keyframes sc-in{from{opacity:0}}
+.sc-card{position:relative;width:min(380px,100%);display:grid;justify-items:center;gap:10px;text-align:center;color:#EEF1FF;padding:8px 8px 4px}
+.sc-card h2{font-size:28px;font-weight:800}
+.sc-card.big h2{font-size:32px;background:linear-gradient(90deg,#FFD36B,#FF7A45,#E05BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc-card p{color:#C3C9E8;font-size:15px;max-width:30ch}
+.sc-card .wk-flames{margin:10px 0 14px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.sc-card .wf{color:#9AA3C7}.sc-card .wf.now i{color:#fff}
+.sc-card .btn.primary{background:linear-gradient(90deg,#FF8A3D,#F0407A);color:#fff;padding:11px 26px;font-size:15px}
+.sc-glow{position:absolute;top:10px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,150,60,.45),transparent 65%);filter:blur(6px);animation:sc-glow 2.4s ease-in-out infinite}
+@keyframes sc-glow{50%{transform:scale(1.12);opacity:.8}}
+.sc-flame{position:relative;font-size:118px;height:150px;display:grid;place-items:center;animation:sc-pop .9s cubic-bezier(.2,1.6,.4,1) both}
+.sc-flame .fl-body{animation:flicker 2.2s ease-in-out infinite .9s}
+@keyframes sc-pop{0%{transform:scale(.2) translateY(30px);opacity:0}60%{opacity:1}100%{transform:none}}
+.sc-sparks{position:absolute;left:50%;top:55%;width:0;height:0}
+.sc-sparks i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:#FFD36B;box-shadow:0 0 8px #FFB13D;opacity:0;transform:rotate(var(--a)) translateY(0);animation:spark 1.1s ease-out forwards;animation-delay:calc(.45s + var(--d))}
+.sc-sparks i:nth-child(3n){background:#E9B6FF;box-shadow:0 0 8px #B14DFF}
+@keyframes spark{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(1)}100%{opacity:0;transform:rotate(var(--a)) translateY(-95px) scale(.4)}}
+.sc-num{position:relative;height:64px;overflow:hidden;padding:0 30px;font-size:58px;font-weight:700;line-height:64px;color:#FFD36B;text-shadow:0 0 24px rgba(255,140,60,.6)}
+.sc-num span{display:block}
+.sc-num .old{animation:num-out .5s .8s ease-in forwards}
+.sc-num .new{animation:num-in .5s .8s ease-out both}
+@keyframes num-out{to{transform:translateY(-100%);opacity:0}}
+@keyframes num-in{from{transform:translateY(0);opacity:0}to{transform:translateY(-100%);opacity:1}}
+@media (prefers-reduced-motion: reduce){.flame .fl-body,.sc-flame,.sc-glow,.sc-sparks i,.wf.today .flame{animation:none!important}.sc-num .old{display:none}.sc-num .new{animation:none;transform:none}}
+
+/* paused habits + archive */
+.sub-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.habit.paused-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:repeating-linear-gradient(135deg,var(--surface) 0 10px,color-mix(in srgb,var(--surface-2) 55%,var(--surface)) 10px 20px);border-style:dashed}
+.paused-row .h-title{flex:1;min-width:0}
+.paused-row .h-name{font-size:16px;color:var(--muted)}
+.pz-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--hc) 16%,var(--surface));color:var(--hc)}
+.pz-ic svg{width:14px;height:14px}
+.arch-foot{display:flex;justify-content:center;padding-top:4px}
+.break-box .pa-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.break-box .pa-row .lbl{margin:0}
+.break-box select,.break-box input[type=date]{width:auto}
+.break-box .pill svg{width:12px;height:12px;vertical-align:-1px}
+.ar-list{display:grid;gap:10px}
+.ar-row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:var(--r-md);padding:12px 14px;flex-wrap:wrap}
+.ar-t{flex:1;min-width:180px;display:grid}
+.ar-t span{font-size:13px}
+
+/* history heatmap: dim blue = some time, bright = most goals, gold star = every goal met */
+.hc{--c:var(--surface-2);display:block;width:100%;aspect-ratio:1;border-radius:3px;border:0;padding:0;background:var(--c);cursor:pointer}
+button.hc:hover{outline:2px solid var(--ink);outline-offset:1px}
+.hc.l1{--c:color-mix(in srgb,var(--accent) 24%,var(--surface-2))}
+.hc.l2{--c:color-mix(in srgb,var(--accent) 48%,var(--surface-2))}
+.hc.l3{--c:color-mix(in srgb,var(--accent) 80%,var(--surface-2))}
+.hc.l4{--c:linear-gradient(135deg,#FFD36B,#F29A2E);box-shadow:0 0 6px rgba(242,154,46,.55)}
+.hc.lrest{--c:var(--surface-2);opacity:.55}
+.hc.lpaused{background:repeating-linear-gradient(135deg,var(--surface-2) 0 2px,color-mix(in srgb,var(--muted) 35%,var(--surface-2)) 2px 4px)}
+.hc.lnone,.hc.future{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 60%,transparent);cursor:default}
+.hc.today{outline:2px solid var(--accent);outline-offset:1px}
+.heat{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;gap:4px 6px}
+.hm-months{grid-column:2;display:grid;grid-template-columns:repeat(var(--weeks),1fr);gap:3px;font-size:10px;color:var(--muted);white-space:nowrap;height:13px}
+.hm-days{display:grid;grid-template-rows:repeat(7,1fr);gap:3px;font-size:9px;color:var(--muted);line-height:1}
+.hm-days span{display:flex;align-items:center}
+.hm-grid{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+.hm-scroll{overflow-x:auto;padding:6px 2px 8px;scrollbar-width:thin}
+.hm-scroll .heat{min-width:680px}
+.hm-legend{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.hm-legend .hc{width:11px;height:11px;cursor:default}
+.hm-legend span{margin:0 4px 0 2px}
+.hm-legend span:first-child{margin-left:0}
+.modal.hist .m-body{display:grid;gap:18px}
+.modal.hist section{display:grid;gap:8px}
+.hv-chips{display:flex;gap:6px;flex-wrap:wrap}
+.hv-chip{--hc:var(--accent);display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
+.hv-chip .h-dot{width:9px;height:9px}
+.hv-chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.hv-chip[aria-pressed="true"] .muted{color:inherit;opacity:.7}
+.hv-stats{display:flex;gap:16px 30px;flex-wrap:wrap;align-items:center}
+.hv-streak{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,#FFB13D 16%,var(--surface)),color-mix(in srgb,#B14DFF 10%,var(--surface)))}
+.hv-streak .flame{font-size:38px}
+.hv-streak.lit .fl-body{animation:flicker 2.6s ease-in-out infinite}
+.hv-streak.out{background:var(--surface-2)}.hv-streak.out .flame{filter:grayscale(1);opacity:.4}
+.hv-streak div{display:grid;line-height:1.1}
+.hv-streak b{font-size:28px}
+.hv-streak span{font-size:12px;color:var(--muted)}
+@media (max-width:560px){.hv-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hv-streak{grid-column:1/-1}}
+.hv-week{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hv-week .lbl{margin:0}
+.mv-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mv-head h3{font-size:16px;min-width:140px;text-align:center}
+.mv-sum{font-size:13px;margin-left:auto}
+.mv-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.mv-dh{font-size:11px;color:var(--muted);text-align:center;font-weight:600}
+.mv-d{--c:var(--surface-2);position:relative;min-height:58px;border-radius:10px;border:0;background:var(--c);padding:6px 7px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+button.mv-d:hover{outline:2px solid var(--ink);outline-offset:1px}
+.mv-d b{font-size:13px}
+.mv-d small{font-size:11px;opacity:.85}
+.mv-d em{position:absolute;top:5px;right:7px;font-style:normal;font-size:12px;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.8)}
+.mv-d.out{background:transparent}
+.mv-d.future{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);cursor:default}
+.mv-d.lnone{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+.mv-d.lrest{opacity:.7}
+.mv-d.l1{--c:color-mix(in srgb,var(--accent) 18%,var(--surface-2))}
+.mv-d.l2{--c:color-mix(in srgb,var(--accent) 36%,var(--surface-2))}
+.mv-d.l3{--c:color-mix(in srgb,var(--accent) 70%,var(--surface-2));color:#fff}
+.mv-d.l4{--c:linear-gradient(135deg,#FFD36B,#F29A2E);color:#3A2200}
+.mv-d.lpaused{background:repeating-linear-gradient(135deg,var(--surface-2) 0 5px,color-mix(in srgb,var(--muted) 22%,var(--surface-2)) 5px 10px);color:var(--muted)}
+.mv-d.today{outline:2px solid var(--accent);outline-offset:1px}
+@media (max-width:560px){.mv-d{min-height:46px;padding:4px 5px}.mv-d small{font-size:9.5px}.mv-grid{gap:3px}}
+#hist-panel .heat{margin-top:2px}
+.hist-panel{margin-top:10px}
+.hm-wide{overflow-x:auto;scrollbar-width:thin}
+.hm-wide .heat{min-width:420px}
+#hist-panel .hc{border-radius:4px}
 .mini-box{background:color-mix(in srgb,var(--gold) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:12px;padding:12px 14px;display:grid;gap:8px}
 .mini-box b{font-size:15px}
 .inbox-form{display:flex;gap:8px}
@@ -551,6 +704,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 .wc-done #welcome{display:none}
 #welcome{position:fixed;inset:0;z-index:120;overflow-y:auto;color:#E6EAF7;font-family:var(--f-body);color-scheme:dark;
   background:radial-gradient(ellipse 70% 55% at 18% 8%,rgba(129,145,255,.30),transparent 60%),radial-gradient(ellipse 60% 50% at 88% 92%,rgba(241,180,81,.16),transparent 60%),radial-gradient(ellipse 55% 45% at 82% 18%,rgba(176,96,214,.20),transparent 62%),linear-gradient(180deg,#05070F 0%,#0A0E1C 55%,#0D1226 100%)}
+.wc-home{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 16px);left:16px;display:inline-flex;align-items:center;gap:6px;padding:8px 15px 8px 11px;border-radius:999px;border:1px solid rgba(129,145,255,.35);background:rgba(14,20,42,.6);color:#E6EAF7;font:inherit;font-size:14px;font-weight:600;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.wc-home:hover{border-color:#8191FF;background:rgba(40,52,110,.7)}
+.wc-home svg{width:16px;height:16px}
 #welcome.out{animation:wc-out .5s ease forwards}
 @keyframes wc-out{to{opacity:0;transform:scale(1.04)}}
 #wc-sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
@@ -591,6 +747,18 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
 .wc-foot{margin:18px 0 0;font-size:12.5px;color:#6F7898;text-align:center}
 .acct-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 11px 4px 4px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;max-width:170px}
 .acct-chip:hover{border-color:var(--accent)}
+.acct-wrap{position:relative;display:inline-flex}
+.acct-chip::after{content:"";width:6px;height:6px;margin:0 1px 3px 2px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg)}
+.acct-box .acct-chip::after{display:none}
+.acct-menu{position:absolute;top:calc(100% + 8px);right:0;z-index:45;width:250px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px;display:grid;gap:2px}
+.acct-menu .am-who{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:9px;padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px;font-weight:700;font-size:14px}
+.acct-menu .am-who small{grid-column:2;font-weight:400;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.acct-menu .am-who .av{width:30px;height:30px;border-radius:50%;grid-row:span 2;display:grid;place-items:center;font-size:13px;color:#fff;background:radial-gradient(circle at 30% 30%,#8191FF,#2F45E0 70%)}
+.acct-menu .am-who .av.guest{background:radial-gradient(circle at 30% 30%,#F1B451,#B8740F 75%)}
+.acct-menu [role=menuitem]{display:flex;align-items:center;gap:8px;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+.acct-menu [role=menuitem]:hover,.acct-menu [role=menuitem]:focus-visible{background:var(--surface-2)}
+.acct-menu [role=menuitem] svg{width:16px;height:16px;color:var(--accent)}
+.acct-menu .am-out{color:var(--warn)}
 .acct-chip .av{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:radial-gradient(circle at 30% 30%,#8191FF,#2F45E0 70%)}
 .acct-chip .av.guest{background:radial-gradient(circle at 30% 30%,#F1B451,#B8740F 75%)}
 .acct-chip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -614,7 +782,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
     <button class="nudge-btn" data-act="nudge-toggle" id="btn-nudge" aria-pressed="false" title="A planner view for days when starting is hard: your backlog, gentle nudges and floating reminders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M5 3 2 6M19 3l3 3"/></svg>Nudge mode <span class="nb-state">Off</span></button>
     <span class="spacer"></span>
     <span class="sync" id="sync" data-mode="loading">Connecting…</span>
-    <button class="acct-chip" data-act="account" id="acct-chip" hidden></button>
+    <div class="acct-wrap"><button class="acct-chip" data-act="acct-menu" id="acct-chip" hidden aria-haspopup="menu" aria-expanded="false"></button><div class="acct-menu" id="acct-menu" role="menu" hidden></div></div>
     <button class="btn fb-btn" data-act="feedback" id="btn-feedback" aria-label="Send feedback" title="Suggest an improvement or report a problem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 14h4.5"/></svg><span class="fb-t">Feedback</span></button>
     <button class="icon-btn" data-act="settings" id="btn-settings" aria-label="Sound and app settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <div class="datenav" id="datenav" role="group" aria-label="Choose a day to view">
@@ -704,9 +872,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;
   <canvas id="cele-canvas"></canvas>
   <div class="cele-card"><h2 id="cele-title">Goal reached</h2><p id="cele-sub"></p><small>Tap anywhere to close</small></div>
 </div>
+<div id="streak-cele" hidden role="dialog" aria-modal="true" aria-labelledby="sc-title"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="fl-g-out" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFB13D"/><stop offset=".55" stop-color="#FF6A3D"/><stop offset=".88" stop-color="#F0407A"/><stop offset="1" stop-color="#B14DFF"/></linearGradient>
+  <linearGradient id="fl-g-in" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFF6D8"/><stop offset=".6" stop-color="#FFE07A"/><stop offset="1" stop-color="#FFB547"/></linearGradient>
+</defs></svg>
 <div class="toast" id="toast" hidden role="status"></div>
 <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="wc-title">
   <canvas id="wc-sky" aria-hidden="true"></canvas>
+  <button type="button" class="wc-home" data-wc="close" id="wc-close" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg> Back to my planner</button>
   <div class="wc-wrap">
     <div class="wc-col">
       <div class="wc-card">
@@ -804,9 +978,15 @@ window.OrbitWelcome = (() => {
     el.classList.add('out'); cancelAnimationFrame(raf);
     setTimeout(() => { root.classList.add('wc-done'); el.classList.remove('out'); document.body.style.overflow = ''; onDone.forEach(f => f(p, msg)); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450);
   };
+  const close = () => {
+    cancelAnimationFrame(raf); el.classList.add('out');
+    setTimeout(() => { root.classList.add('wc-done'); el.classList.remove('out'); document.body.style.overflow = ''; const c = document.getElementById('acct-chip'); if (c) c.focus(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400);
+  };
+  el.addEventListener('keydown', e => { if (e.key === 'Escape' && !q('#wc-close').hidden) { e.stopPropagation(); close(); } });
   const open = (which) => {
     root.classList.remove('wc-done'); document.body.style.overflow = 'hidden';
     const p = read(); q('#wc-eyebrow').textContent = p ? 'Welcome back to' : 'Welcome to';
+    q('#wc-close').hidden = !p;   // opened from inside the app: offer the way back
     if (which === 'login') { setTab('in'); pane('login'); } else pane('choose', !!which);
     sky();
   };
@@ -816,6 +996,7 @@ window.OrbitWelcome = (() => {
     const a = b.dataset.wc;
     if (a === 'login') { setTab('in'); pane('login'); }
     else if (a === 'back') pane('choose');
+    else if (a === 'close') close();
     else if (a === 'tab') setTab(b.dataset.tab);
     else if (a === 'guest') enter({mode: 'guest', at: new Date().toISOString()}, q('#wc-remember').checked, 'Welcome aboard! You’re using Orbit as a guest.');
     else if (a === 'google') err('Google sign-in is coming in a later version. For now, use email or continue as a guest.');
@@ -834,7 +1015,7 @@ window.OrbitWelcome = (() => {
   if (!root.classList.contains('wc-done')) open();
   return {
     get: read,
-    open,
+    open, close,
     signOut() { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {} open('choose'); },
     onEnter(f) { onDone.push(f); }
   };
@@ -938,7 +1119,11 @@ function normalizePlan(p) {
     h.links = Array.isArray(h.links) ? h.links.filter(l => l && safeUrl(l.url)).map(l => ({label: String(l.label || ''), url: safeUrl(l.url)})) : [];
     h.memo = typeof h.memo === 'string' ? h.memo : '';
     h.openOnStart = !!h.openOnStart;
+    // v0.13: pauses [{from, to}] (to = the day it starts again, null = until resumed) and archive date
+    h.pauses = Array.isArray(h.pauses) ? h.pauses.filter(x => x && /^\d{4}-\d\d-\d\d$/.test(x.from)).map(x => ({from: x.from, to: /^\d{4}-\d\d-\d\d$/.test(x.to || '') && x.to > x.from ? x.to : null})) : [];
+    h.archived = /^\d{4}-\d\d-\d\d$/.test(h.archived || '') ? h.archived : null;
   });
+  p.streakSeen = p.streakSeen && typeof p.streakSeen.k === 'string' ? p.streakSeen : null;
   if (p.active && !p.habits.find(h => h.id === p.active.habitId)) p.active = null;
   return p;
 }
@@ -972,6 +1157,240 @@ function streakOf(h, now = new Date()) {
   }
   const g = dayGoal(h, tk, now), today = g > 0 && doneSec(h.id, tk, now) / 60 >= g - 0.01;
   return c.past + (today ? 1 : 0);
+}
+
+/* ---------- v0.13 flame: your overall streak. A day counts when you reach at least one habit's goal that day.
+   Days with no goal at all (rest days, paused habits, days covered by extra time) are skipped, so they never break it. ---------- */
+function flameSVG(cls = '') {
+  return `<svg class="flame ${cls}" viewBox="0 0 48 56" aria-hidden="true">
+    <path class="fl-ring back" d="M5.5 46.5a18.5 5 -8 0 1 37 -5.2"/>
+    <g class="fl-body"><path class="fl-out" fill="url(#fl-g-out)" d="M24 2.5c2.6 8.4 13.6 14.2 13.6 30.6C37.6 45 31.4 52.6 24 52.6S10.4 45 10.4 33.4c0-7.6 3.4-12.6 6.6-16.4.5 4.6 2.2 7.6 4.6 8.8C20 17.6 21.4 9.4 24 2.5z"/>
+    <path class="fl-in" fill="url(#fl-g-in)" d="M24.2 21.5c2.4 6 8 9.2 8 16.8 0 6.6-3.6 10.8-8.2 10.8s-8.2-4-8.2-10c0-4.8 2.8-8 5-10.6.4 2.6 1.4 4.2 3 4.8-.9-4.2-.6-8 .4-11.8z"/>
+    <path class="fl-star" d="M24 35.2l1.3 3.6 3.6 1.3-3.6 1.3-1.3 3.6-1.3-3.6-3.6-1.3 3.6-1.3z"/></g>
+    <path class="fl-ring front" d="M42.5 41.3a18.5 5 -8 0 1 -37 5.2"/>
+    <circle class="fl-moon" cx="42.6" cy="41.2" r="2.3"/>
+  </svg>`;
+}
+function dayTally(k, now = new Date(), hid = null) {
+  const t = {goals: 0, met: 0, done: 0, goal: 0, active: 0, paused: 0};
+  S.plan.habits.forEach(h => {
+    if ((hid && h.id !== hid) || !activeOn(h, k)) return;
+    t.active++; if (pausedOn(h, k)) t.paused++;
+    const g = dayGoal(h, k, now), d = doneSec(h.id, k, now) / 60;
+    t.done += d; if (g > 0) { t.goals++; t.goal += g; if (d >= g - 0.01) t.met++; }
+  });
+  return t;
+}
+function firstDay() { let f = null; for (const h of S.plan.habits) { const s = startKey(h) || (h.created ? dkey(new Date(h.created)) : null); if (!s) return null; if (!f || s < f) f = s; } return f; }
+let OSTREAK = null;
+function overallStreak(now = new Date()) {
+  const tk = dkey(now);
+  if (!OSTREAK || OSTREAK.tk !== tk) {
+    let n = 0; const f = firstDay();
+    for (let i = 1; i <= 730; i++) {
+      const k = dkey(addDays(sod(now), -i)); if (f && k < f) break;
+      const t = dayTally(k, now); if (!t.goals) continue;
+      if (t.met) n++; else break;
+    }
+    OSTREAK = {tk, past: n};
+  }
+  const t = dayTally(tk, now), lit = t.met > 0;
+  return {n: OSTREAK.past + (lit ? 1 : 0), past: OSTREAK.past, lit, rest: !t.goals};
+}
+function flameBadgeHTML(now) {
+  const s = overallStreak(now), state = s.lit ? 'lit' : s.past ? 'wait' : 'out';
+  const sub = s.lit ? 'Today’s goal reached' : s.rest ? (s.past ? 'Rest day, your streak is safe' : 'Rest day') : s.past ? 'Reach a goal today to keep it' : 'Reach a goal to light it';
+  return `<button class="flame-badge ${state}" id="flame-badge" data-act="history" data-fk="flame" aria-label="${s.n} day streak. ${sub}. Open history">${flameSVG()}<span class="fb-n mono">${s.n}</span><span class="fb-l"><b>day streak</b><small>${sub}</small></span></button>`;
+}
+function renderFlame() { const b = $('#flame-badge'); if (b) { const f = document.activeElement === b; OSTREAK = null; b.outerHTML = flameBadgeHTML(new Date()); if (f) focusKey('flame'); } }
+/* the 7 days of this week (Mon–Sun) as little flames: lit, rest, missed, today, future */
+function weekStripHTML(now) {
+  const tk = dkey(now), b = bounds('weekly', now);
+  return `<div class="wk-flames">${b.days.map((d, i) => {
+    const k = dkey(d); let st = 'future';
+    if (k <= tk) { const t = dayTally(k, now); st = t.met ? 'lit' : !t.goals ? 'rest' : k === tk ? 'today' : 'miss'; }
+    const lbl = {lit: 'goal reached', rest: 'rest day', miss: 'no goal reached', today: 'not yet', future: ''}[st];
+    return `<span class="wf ${st} ${k === tk ? 'now' : ''}" title="${WEEKDAY[d.getDay()]}${lbl ? ': ' + lbl : ''}">${flameSVG(st === 'lit' ? '' : 'off')}<i>${DOW[i][0]}</i></span>`;
+  }).join('')}</div>`;
+}
+const STREAK_MSG = {1: 'Your first spark. Come back tomorrow to make it two.', 3: 'Three days in a row. It’s catching on!', 7: 'A whole week of showing up.', 14: 'Two weeks strong.', 21: 'Three weeks. This is becoming a habit.', 30: 'A month of showing up. Amazing.', 50: 'Fifty days. You’re on fire.', 100: 'One hundred days. Triple digits!', 200: 'Two hundred days in orbit.', 365: 'A full trip around the sun.'};
+let SC_T = 0;
+function checkStreakGrow(now = new Date()) {
+  if (!S.loaded) return;
+  const tk = dkey(now), s = overallStreak(now), seen = S.plan.streakSeen;
+  // first run after updating: remember where things stand without celebrating old progress
+  if (!seen) { S.plan.streakSeen = {k: s.lit ? tk : '', n: s.lit ? s.n : 0}; Store.savePlan(); return; }
+  if (!s.lit || seen.k === tk) return;
+  S.plan.streakSeen = {k: tk, n: s.n}; Store.savePlan();
+  renderFlame();
+  const go = () => { if (!$('#celebrate').hidden || $('.modal-back')) { SC_T = setTimeout(go, 500); return; } streakCele(s.n); };
+  clearTimeout(SC_T); SC_T = setTimeout(go, 350);
+}
+function streakCele(n) {
+  const el = $('#streak-cele'), now = new Date(), big = !!STREAK_MSG[n] && n > 1;
+  el.innerHTML = `<div class="sc-card ${big ? 'big' : ''}" role="document">
+    <div class="sc-glow" aria-hidden="true"></div>
+    <div class="sc-flame">${flameSVG('xl')}<span class="sc-sparks" aria-hidden="true">${[...Array(10)].map((_, i) => `<i style="--a:${i * 36}deg;--d:${(i % 3) * .08}s"></i>`).join('')}</span></div>
+    <div class="sc-num mono" aria-hidden="true"><span class="old">${n - 1}</span><span class="new">${n}</span></div>
+    <h2 id="sc-title">${n} day streak${big ? '!' : ''}</h2>
+    <p>${STREAK_MSG[n] || n + ' days in a row. Keep the flame going tomorrow.'}</p>
+    ${weekStripHTML(now)}
+    <button class="btn primary" data-act="sc-close" data-fk="sc-close">Keep it burning</button>
+  </div>`;
+  el.hidden = false; Snd.play(big ? 'fanfare' : 'sparkle');
+  setTimeout(() => focusKey('sc-close'), 60);
+}
+function closeStreakCele() { const el = $('#streak-cele'); if (el.hidden) return; el.hidden = true; el.innerHTML = ''; focusKey('flame'); }
+
+/* ---------- v0.13 history: GitHub-style heatmap + month view. Brightness = how much of the day's goals you reached; gold = all of them. ---------- */
+let HC = new Map();
+function tally(k, now, hid) { const key = (hid || '*') + '|' + k; let t = HC.get(key); if (!t) { t = dayTally(k, now, hid); HC.set(key, t); } return t; }
+function dayLevel(k, now, hid) {
+  if (k > dkey(now)) return {lv: 'future'};
+  const t = tally(k, now, hid);
+  if (!t.active) return {lv: 'none', t};
+  if (!t.goals) return t.paused === t.active && t.done < 1 ? {lv: 'paused', t} : {lv: t.done >= 1 ? 2 : 'rest', t};
+  if (hid) { const r = t.done / t.goal; return {lv: r >= 1 - 1e-4 ? 4 : r >= .67 ? 3 : r >= .34 ? 2 : t.done >= 1 ? 1 : 0, t}; }
+  return {lv: t.met === t.goals ? 4 : t.met / t.goals >= .5 ? 3 : t.met ? 2 : t.done >= 1 ? 1 : 0, t};
+}
+function levelTitle(k, L, now) {
+  const d = fromKey(k), when = WEEKDAY[d.getDay()] + ', ' + MONTH_FULL[d.getMonth()] + ' ' + d.getDate();
+  if (L.lv === 'future' || L.lv === 'none') return when;
+  if (L.lv === 'paused') return when + ': paused';
+  const t = L.t; return when + ': ' + fmtMin(t.done) + ' done' + (t.goals ? ' · ' + t.met + '/' + t.goals + ' goal' + (t.goals > 1 ? 's' : '') + ' met' : ' · rest day');
+}
+function heatHTML(now, hid, weeks, cls = '') {
+  const end = addDays(bounds('weekly', now).s, 6), start = addDays(end, -(weeks * 7 - 1));
+  let months = '', cells = '', lastM = -1;
+  for (let w = 0; w < weeks; w++) {
+    const ws = addDays(start, w * 7), m = ws.getMonth();
+    months += `<span>${m !== lastM && !(w === 0 && ws.getDate() > 21) ? MON[m] : ''}</span>`; lastM = m;
+    for (let i = 0; i < 7; i++) {
+      const d = addDays(ws, i), k = dkey(d), L = dayLevel(k, now, hid);
+      cells += L.lv === 'future' ? '<span class="hc future"></span>' : `<button class="hc l${L.lv} ${k === dkey(now) ? 'today' : ''}" data-act="hist-day" data-k="${k}" title="${esc(levelTitle(k, L, now))}" aria-label="${esc(levelTitle(k, L, now))}"></button>`;
+    }
+  }
+  return `<div class="heat ${cls}" style="--weeks:${weeks}"><div class="hm-months" aria-hidden="true">${months}</div><div class="hm-days" aria-hidden="true"><span>M</span><span></span><span>W</span><span></span><span>F</span><span></span><span></span></div><div class="hm-grid">${cells}</div></div>`;
+}
+function heatLegendHTML(hid) {
+  return `<div class="hm-legend"><span>Less</span>${[0, 1, 2, 3].map(l => `<i class="hc l${l}"></i>`).join('')}<span>More</span><i class="hc l4"></i><span>${hid ? 'Goal met' : 'All goals met'}</span><i class="hc lpaused"></i><span>Paused</span></div>`;
+}
+function historyPanelHTML(now) {
+  HC = new Map();
+  return `<div class="sec-head"><h3>History</h3><button class="linkbtn" data-act="history" data-fk="hist-open">Open history</button></div>
+    <div class="hm-wide">${heatHTML(now, null, 26)}</div>
+    ${heatLegendHTML(null)}`;
+}
+/* streak runs for one habit or for all, from the first day up to today (today only counts once it's lit) */
+function streakRuns(now, hid) {
+  const tk = dkey(now), f = hid ? startKey(habit(hid)) : firstDay();
+  let from = addDays(sod(now), -730); if (f && fromKey(f) > from) from = fromKey(f);
+  let run = 0, best = 0, cur = 0, lit = 0, total = 0;
+  const yearAgo = dkey(addDays(sod(now), -364));
+  for (let d = from; dkey(d) <= tk; d = addDays(d, 1)) {
+    const k = dkey(d), t = tally(k, now, hid);
+    if (k >= yearAgo) total += t.done;
+    if (!t.goals) continue;
+    const ok = hid ? t.met === t.goals : t.met > 0;
+    if (ok) { run++; if (k >= yearAgo) lit++; } else if (k !== tk) run = 0;
+    best = Math.max(best, run);
+  }
+  cur = hid ? streakOf(habit(hid), now) : overallStreak(now).n;
+  return {best: Math.max(best, cur), cur, lit, total};
+}
+let HV = null;
+function openHistory(hid) { const now = new Date(); HV = {hid: hid || null, m: new Date(now.getFullYear(), now.getMonth(), 1)}; renderHistory(true); }
+function renderHistory(first) {
+  const now = new Date(), tk = dkey(now), hid = HV.hid && habit(HV.hid) ? HV.hid : null; HC = new Map(); resetCache();
+  const R = streakRuns(now, hid), M = HV.m, h0 = hid && habit(hid);
+  const fm = new Date(M.getFullYear(), M.getMonth(), 1), gs = addDays(fm, -dowIdx(fm));
+  const canNext = new Date(M.getFullYear(), M.getMonth() + 1, 1) <= sod(now);
+  let mDone = 0, mLit = 0;
+  const cells = [...Array(42)].map((_, n) => {
+    const d = addDays(gs, n), k = dkey(d), out = d.getMonth() !== M.getMonth();
+    if (out) return '<span class="mv-d out"></span>';
+    const L = dayLevel(k, now, hid);
+    if (L.t) { mDone += L.t.done; if (L.lv === 4) mLit++; }
+    const inner = `<b>${d.getDate()}</b>${L.t && L.t.done >= 1 ? `<small class="mono">${fmtMin(L.t.done)}</small>` : L.lv === 'paused' ? '<small>paused</small>' : ''}${L.lv === 4 ? '<em aria-hidden="true">✦</em>' : ''}`;
+    return L.lv === 'future' ? `<span class="mv-d future">${inner}</span>` : `<button class="mv-d l${L.lv} ${k === tk ? 'today' : ''}" data-act="hist-day" data-k="${k}" title="${esc(levelTitle(k, L, now))}" aria-label="${esc(levelTitle(k, L, now))}">${inner}</button>`;
+  }).join('');
+  const chips = [{id: '', name: 'All habits'}].concat(S.plan.habits.filter(h => !h.archived), S.plan.habits.filter(h => h.archived));
+  const back = $('.modal-back'), sc = back && !first ? back.scrollTop : 0;
+  $('#modal-root').innerHTML = `<div class="modal-back" data-act="close-back"><div class="modal hist" role="dialog" aria-modal="true" aria-labelledby="hv-title" style="width:min(760px,100%)">
+    <div class="m-head"><div><p class="eyebrow">History</p><h2 id="hv-title">${h0 ? esc(h0.name) : 'Your streak and history'}</h2></div><button class="icon-btn" data-act="close-modal" aria-label="Close">×</button></div>
+    <div class="m-body">
+      <div class="hv-chips" role="group" aria-label="Show">${chips.map(c => `<button type="button" class="hv-chip" data-act="hist-habit" data-id="${c.id}" aria-pressed="${(c.id || null) === hid}" ${c.color ? `style="--hc:${esc(c.color)}"` : ''}>${c.color ? '<span class="h-dot"></span>' : ''}${esc(c.name)}${c.archived ? ' <span class="muted">(archived)</span>' : ''}</button>`).join('')}</div>
+      <div class="hv-stats">
+        <div class="hv-streak ${R.cur ? 'lit' : 'out'}">${flameSVG()}<div><b class="mono">${R.cur}</b><span>${hid ? 'days in a row' : 'day streak'}</span></div></div>
+        <div class="stat"><b>${R.best}</b><span>Best streak</span></div>
+        <div class="stat"><b>${R.lit}</b><span>${hid ? 'Days goal met' : 'Days you met a goal'}, past year</span></div>
+        <div class="stat"><b>${fmtMin(R.total)}</b><span>Time logged, past year</span></div>
+      </div>
+      ${hid ? '' : `<div class="hv-week"><span class="lbl">This week</span>${weekStripHTML(now)}</div>`}
+      <section><h3 class="lbl">Past year</h3><div class="hm-scroll" id="hm-scroll">${heatHTML(now, hid, 53)}</div>${heatLegendHTML(hid)}</section>
+      <section class="mv">
+        <div class="mv-head"><button class="icon-btn" data-act="hist-month" data-v="-1" aria-label="Previous month">‹</button><h3>${MONTH_FULL[M.getMonth()]} ${M.getFullYear()}</h3><button class="icon-btn" data-act="hist-month" data-v="1" aria-label="Next month" ${canNext ? '' : 'disabled'}>›</button>
+          <span class="muted mv-sum">${fmtMin(mDone)} logged · ${mLit} ${hid ? 'goal' : 'all-goals'} day${mLit === 1 ? '' : 's'}</span></div>
+        <div class="mv-grid">${DOW.map(d => `<span class="mv-dh">${d}</span>`).join('')}${cells}</div>
+      </section>
+      <p class="hint">${hid ? 'A streak counts the days in a row you met this habit’s goal.' : 'Your streak grows each day you reach at least one habit’s goal.'} Rest days and paused habits don’t break it. Tap any day to open it.</p>
+    </div>
+  </div></div>`;
+  document.body.style.overflow = 'hidden';
+  const nb = $('.modal-back'); if (nb) nb.scrollTop = sc;
+  const hs = $('#hm-scroll'); if (hs) hs.scrollLeft = hs.scrollWidth;
+}
+
+/* ---------- v0.13 pause & archive ---------- */
+function totalSec(hid) {
+  let s = 0;
+  for (const mk in S.logs) { const m = S.logs[mk] || {}; for (const k in (m.days || {})) s += +(m.days[k][hid] || 0); for (const k in (m.manual || {})) (m.manual[k][hid] || []).forEach(e => s += +e.sec || 0); }
+  return Math.max(0, s);
+}
+function pauseHabit(h, until) {
+  const tk = dkey(new Date());
+  h.pauses = (h.pauses || []).filter(p => !(p.from >= tk));      // a fresh pause replaces any that start today or later
+  h.pauses.forEach(p => { if (!p.to || p.to > tk) p.to = tk; });
+  h.pauses.push({from: tk, to: until && until > tk ? until : null});
+}
+function resumeHabit(h) {
+  const tk = dkey(new Date());
+  h.pauses = (h.pauses || []).filter(p => p.from < tk).map(p => (!p.to || p.to > tk) ? {from: p.from, to: tk} : p);
+}
+function stopIfRunning(id) {
+  if (S.plan.active && S.plan.active.habitId === id) stopTimer(false);
+  if (S.plan.paused && S.plan.paused.habitId === id) S.plan.paused = null;
+}
+function pauseText(h, k, now = new Date()) {
+  const p = pauseAt(h, k); if (!p) return '';
+  const since = p.from === dkey(now) ? 'today' : fmtShort(fromKey(p.from));
+  return 'Paused since ' + since + (p.to ? ' · back on ' + (p.to === dkey(addDays(sod(now), 1)) ? 'tomorrow' : fmtShort(fromKey(p.to))) : ' · until you resume it');
+}
+function pausedRowHTML(h, now) {
+  const V = viewInfo(now), n = streakOf(h, now);
+  return `<article class="habit paused-row" style="--hc:${esc(h.color)}" data-card="${h.id}">
+    <span class="pz-ic" aria-hidden="true">${ICON.pause}</span>
+    <div class="h-title"><h3 class="h-name">${esc(h.name)}</h3><div class="h-meta">${esc(pauseText(h, V.k, now))}${n >= 1 && V.when === 'today' ? ` · <span class="streak" title="Pausing doesn’t break your streak">${flameSVG('xs')} ${n} kept safe</span>` : ''}</div></div>
+    ${V.when === 'today' ? `<button class="btn sm" data-act="unpause" data-id="${h.id}" data-fk="unpause-${h.id}">${ICON.play} Resume</button>` : ''}
+    <button class="icon-btn" data-act="edit" data-id="${h.id}" data-fk="edit-${h.id}" aria-label="Edit ${esc(h.name)}">${ICON.edit}</button>
+  </article>`;
+}
+let AR = null;
+function openArchived() { AR = {confirm: null}; renderArchived(); }
+function renderArchived() {
+  const list = S.plan.habits.filter(h => h.archived);
+  if (!list.length) { closeModal(); return; }
+  $('#modal-root').innerHTML = `<div class="modal-back" data-act="close-back"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="ar-title" style="width:min(560px,100%)">
+    <div class="m-head"><div><p class="eyebrow">Archive</p><h2 id="ar-title">Archived habits</h2></div><button class="icon-btn" data-act="close-modal" aria-label="Close">×</button></div>
+    <div class="m-body">
+      <p class="hint">Archived habits are hidden from your planner. Their history stays in your heatmap and past days. Restore one to bring it back.</p>
+      <div class="ar-list">${list.map(h => `<div class="ar-row" style="--hc:${esc(h.color)}"><span class="h-dot"></span><div class="ar-t"><b>${esc(h.name)}</b><span class="muted">${PLABEL[h.period]} · archived ${fmtShort(fromKey(h.archived))}${fromKey(h.archived).getFullYear() !== new Date().getFullYear() ? ' ' + fromKey(h.archived).getFullYear() : ''} · ${fmtMin(totalSec(h.id) / 60)} logged in total</span></div>
+        <div class="h-acts">${AR.confirm === h.id ? `<button class="btn sm danger solid" data-act="ar-del-yes" data-id="${h.id}" data-fk="ar-yes-${h.id}">Delete forever</button><button class="btn sm ghost" data-act="ar-del-no" data-fk="ar-no-${h.id}">Keep</button>`
+          : `<button class="btn sm" data-act="hist-open-habit" data-id="${h.id}" data-fk="ar-h-${h.id}">History</button><button class="btn sm" data-act="ar-restore" data-id="${h.id}" data-fk="ar-r-${h.id}">Restore</button><button class="icon-btn" data-act="ar-del" data-id="${h.id}" data-fk="ar-d-${h.id}" aria-label="Delete ${esc(h.name)} forever" title="Delete forever">×</button>`}</div></div>`).join('')}</div>
+    </div>
+    <div class="m-foot"><span></span><div class="r"><button class="btn primary" data-act="close-modal">Done</button></div></div>
+  </div></div>`;
+  document.body.style.overflow = 'hidden';
 }
 
 /* ---------- storage: claude db (private per person) with browser fallback ---------- */
@@ -1051,12 +1470,17 @@ function setSync() {
 /* ---------- planning math ---------- */
 /* A habit only exists from its start date. In the period it starts in, the goal is prorated to the days left. */
 const startKey = h => h.start || null;
-const activeOn = (h, k) => !startKey(h) || k >= startKey(h);
+const activeOn = (h, k) => (!startKey(h) || k >= startKey(h)) && !(h.archived && k >= h.archived);
+/* v0.13: a paused day has no goal, like a rest day, so it never breaks a streak */
+const pauseAt = (h, k) => (h.pauses || []).find(p => k >= p.from && (!p.to || k < p.to)) || null;
+const pausedOn = (h, k) => !!pauseAt(h, k);
+const liveHabits = () => S.plan.habits.filter(h => !h.archived);
 function periodPlan(h, ref) {
   const b = bounds(h.period, ref), a = h.alloc || {}, sk = startKey(h);
-  const pre = d => !!sk && dkey(d) < sk;
+  const pre = d => (!!sk && dkey(d) < sk) || pausedOn(h, dkey(d));
   const nPre = b.days.filter(pre).length, T = (h.target || 0) * (b.days.length - nPre) / b.days.length;
-  const base = {b, target: T, prorated: nPre > 0 && nPre < b.days.length};
+  const nPaused = b.days.filter(d => pausedOn(h, dkey(d))).length;
+  const base = {b, target: T, prorated: nPre > nPaused && nPre < b.days.length, pausedDays: nPaused};
   if (h.period === 'daily') { const z = pre(b.s); return {...base, days: [{d: b.s, k: dkey(b.s), min: z ? 0 : T, fixed: false, pre: z}], total: z ? 0 : T}; }
   if (h.period === 'yearly') {
     const y = b.s.getFullYear(), months = a.months || {}; let fixedSum = 0, autoDays = 0;
@@ -1233,7 +1657,7 @@ function missedMin(h, k, now = new Date()) {
 }
 function backlog(now = new Date()) {
   const groups = [];
-  S.plan.habits.forEach(h => {
+  liveHabits().forEach(h => {
     const items = [];
     for (let n = BACKLOG_DAYS; n >= 1; n--) {
       const k = dkey(addDays(sod(now), -n)); if (!activeOn(h, k)) continue;
@@ -1417,7 +1841,7 @@ function tick() {
         }
       } else {
         const st = stats(h, now);
-        if (S.goalArm && S.goalArm.below && st.goal > 0 && st.today >= st.goal) { S.goalArm.below = false; onGoalReached(h, st); }
+        if (S.goalArm && S.goalArm.below && st.goal > 0 && st.today >= st.goal) { S.goalArm.below = false; onGoalReached(h, st); checkStreakGrow(now); }
       }
       const A = S.plan.active;
       if (A && A.mini && !A.miniDone && (A.sessionSec || 0) + (now - new Date(A.startedAt)) / 1000 >= MINI_SEC) {
@@ -1449,7 +1873,7 @@ function checkReminders(now) {
   const R = S.plan.settings.remind; if (!R || !R.on) return;
   const tk = dkey(now), nm = now.getHours() * 60 + now.getMinutes(), lead = +R.lead || 0;
   S.plan.habits.forEach(h => {
-    if (h.period !== 'daily' || !activeOn(h, tk)) return;
+    if (h.period !== 'daily' || !activeOn(h, tk) || pausedOn(h, tk)) return;
     h.slots.forEach((sl, i) => {
       const at = tmin(sl.start) - lead, key = tk + '|' + h.id + '|' + i + '|' + sl.start;
       if (nm < at || nm >= at + 2 || REMIND_SENT.has(key)) return;
@@ -1474,7 +1898,7 @@ async function setReminders(on) {
 }
 function remindBoxHTML() {
   const R = S.plan.settings.remind, perm = canNotify() ? Notification.permission : 'unsupported';
-  const n = S.plan.habits.filter(h => h.period === 'daily').reduce((s, h) => s + h.slots.length, 0);
+  const n = liveHabits().filter(h => h.period === 'daily').reduce((s, h) => s + h.slots.length, 0);
   return `<label class="switch"><input type="checkbox" id="set-remind" ${R.on && perm === 'granted' ? 'checked' : ''}><span class="tr"></span><span>Remind me when a time slot starts</span></label>
     <div class="snd-row"><label class="lbl" for="set-lead">When</label><select id="set-lead" style="max-width:200px">${[[0, 'At the start'], [5, '5 minutes before'], [10, '10 minutes before']].map(([v, t]) => `<option value="${v}" ${+R.lead === v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
     <p class="hint">${n ? `You have ${n} time slot${n === 1 ? '' : 's'} on daily habits.` : 'Reminders use the time slots of daily habits. You don’t have any yet.'} Reminders arrive while Orbit is open, even in a background tab. On iPhone, add Orbit to your Home Screen first.${perm === 'denied' ? ' <b>Notifications are blocked for this site.</b> Allow them in your browser settings.' : ''}</p>
@@ -1487,7 +1911,7 @@ function exportICS() {
   const lead = +S.plan.settings.remind.lead || 0, today = dkey(new Date()), stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Orbit Habit Planner//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Orbit'];
   let n = 0;
-  S.plan.habits.filter(h => h.period === 'daily').forEach(h => h.slots.forEach((sl, i) => {
+  liveHabits().filter(h => h.period === 'daily').forEach(h => h.slots.forEach((sl, i) => {
     const day = (h.start && h.start > today ? h.start : today).replace(/-/g, '');
     const desc = [h.memo && h.memo.trim(), ...(h.links || []).map(l => linkLabel(l) + ': ' + l.url), 'Open Orbit: ' + location.href.split('#')[0]].filter(Boolean).join('\n');
     L.push('BEGIN:VEVENT', 'UID:orbit-' + h.id + '-' + i + '@orbit-habit-planner', 'DTSTAMP:' + stamp,
@@ -1553,7 +1977,7 @@ function renderReview() {
         <div class="stat"><b>${W.met}/${W.goals}</b><span>daily goals met</span></div>
         <div class="stat"><b>${diff == null ? '–' : (diff >= 0 ? '+' : '') + diff + '%'}</b><span>${diff == null ? 'no time the week before' : 'vs. the week before'}</span></div>
       </div>
-      ${W.rows.length ? `<div class="rv-rows">${sorted.map(r => `<div class="rv-row" style="--hc:${esc(r.h.color)}"><div class="top"><b><span class="h-dot"></span>${esc(r.h.name)}</b><span class="muted">${fmtExact(r.dn)} of ${fmtMin(r.pl)} · ${r.met}/${r.goals} days${streakOf(r.h, now) >= 2 && thisWeek ? ` · <span class="streak">🔥 ${streakOf(r.h, now)}</span>` : ''}</span></div><div class="bar thin"><i style="width:${r.pl > 0 ? clamp(r.dn / r.pl * 100, 0, 100) : (r.dn > 0 ? 100 : 0)}%"></i></div></div>`).join('')}</div>` : '<p class="hint">No habits were active this week.</p>'}
+      ${W.rows.length ? `<div class="rv-rows">${sorted.map(r => `<div class="rv-row" style="--hc:${esc(r.h.color)}"><div class="top"><b><span class="h-dot"></span>${esc(r.h.name)}</b><span class="muted">${fmtExact(r.dn)} of ${fmtMin(r.pl)} · ${r.met}/${r.goals} days${streakOf(r.h, now) >= 2 && thisWeek ? ` · <span class="streak">${flameSVG('xs')} ${streakOf(r.h, now)}</span>` : ''}</span></div><div class="bar thin"><i style="width:${r.pl > 0 ? clamp(r.dn / r.pl * 100, 0, 100) : (r.dn > 0 ? 100 : 0)}%"></i></div></div>`).join('')}</div>` : '<p class="hint">No habits were active this week.</p>'}
       ${best.dn >= 1 ? `<p style="font-size:14px">Your strongest day: <b>${WEEKDAY[best.d.getDay()]}</b>, with ${fmtExact(best.dn)}.${sorted.length && sorted[0].pl > 0 ? ` Most on track: <b>${esc(sorted[0].h.name)}</b>.` : ''}</p>` : ''}
       <div class="field"><label class="lbl" for="rv-good">What went well?</label><textarea id="rv-good" data-rv="good" maxlength="1000" style="min-height:64px">${esc(rev.good || '')}</textarea></div>
       <div class="field"><label class="lbl" for="rv-next">One thing to try next week</label><textarea id="rv-next" data-rv="next" maxlength="1000" style="min-height:64px" placeholder="e.g. Do Spanish right after lunch, not at night">${esc(rev.next || '')}</textarea></div>
@@ -1575,24 +1999,29 @@ const ICON = {
 };
 function focusKey(k) { if (!k) return false; const el = document.querySelector('[data-fk="' + k + '"]'); if (el) { el.focus({preventScroll: true}); return true; } return false; }
 function renderPlanner() {
-  const v = $('#view-planner'); STREAKS = new Map();
+  const v = $('#view-planner'); STREAKS = new Map(); OSTREAK = null;
   const fk = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.fk : null;
   if (!S.loaded) { v.innerHTML = '<div class="wrap"><div class="loading">Loading your habits…</div></div>'; return; }
   resetCache();
   const now = new Date(); const hs = S.plan.habits; const V = viewInfo(now), vd = V.vd;
-  const vis = hs.filter(h => activeOn(h, V.k));
+  const vis = hs.filter(h => activeOn(h, V.k)), live = vis.filter(h => !pausedOn(h, V.k)), pz = vis.filter(h => pausedOn(h, V.k));
+  const nArch = hs.filter(h => h.archived).length, noLive = !hs.some(h => !h.archived);
+  const pzHTML = pz.length ? `<div class="sub-head"><h2 class="eyebrow">Paused · ${pz.length}</h2><span class="hint">Paused days have no goal, so streaks stay safe.</span></div>` + pz.map(h => pausedRowHTML(h, now)).join('') : '';
+  const archHTML = nArch ? `<div class="arch-foot"><button class="linkbtn" data-act="archived" data-fk="archived">Archived habits (${nArch})</button></div>` : '';
   const rel = V.when === 'today' ? 'Today' : V.k === dkey(addDays(sod(now), -1)) ? 'Yesterday' : V.k === dkey(addDays(sod(now), 1)) ? 'Tomorrow' : V.when === 'past' ? 'Past day' : 'Upcoming day';
   const banner = V.when === 'today' ? '' : `<div class="viewbar ${V.when}" role="status"><span>${V.when === 'past' ? 'You’re looking back at a past day. Times shown are what you logged.' : 'You’re looking ahead. These are the goals planned for that day.'}</span><button class="btn sm" data-act="view-today" data-fk="vtoday">Back to today</button></div>`;
   v.innerHTML = `<div class="wrap">
     <div class="dayhead">
       <div><p class="eyebrow">${rel}</p><h1>${WEEKDAY[vd.getDay()]}, ${MONTH_FULL[vd.getMonth()]} ${vd.getDate()}${vd.getFullYear() !== now.getFullYear() ? ', ' + vd.getFullYear() : ''}</h1></div>
-      <div class="daystats" id="daystats">${dayStatsHTML(now)}</div>
+      <div class="dh-right">${hs.length ? flameBadgeHTML(now) : ''}<div class="daystats" id="daystats">${dayStatsHTML(now)}</div></div>
     </div>
     ${banner}
     ${nudge().on ? `<div id="nudge-board">${nudgeHTML(now)}</div>` : ''}
     <div class="layout">
       <section class="list" aria-label="Your habits">
-        ${hs.length ? `<div class="head-actions"><button class="btn primary" data-act="new-habit" data-fk="new">${ICON.plus} New habit</button>${V.when !== 'future' && vis.length ? `<button class="btn" data-act="settle" data-fk="settle-day">${ICON.check} Settle up ${V.when === 'today' ? 'today' : 'this day'}</button>` : ''}</div>` + (vis.length ? vis.map(h => cardHTML(h, now)).join('') : `<div class="empty"><p class="eyebrow">Nothing here yet</p><h2>No habits had started on this day</h2><p>Habits show up from their start date onward. To record time from before then, open a habit and set an earlier start date.</p></div>`) : emptyHTML()}
+        ${hs.length && !(noLive && V.when !== 'past') ? `<div class="head-actions"><button class="btn primary" data-act="new-habit" data-fk="new">${ICON.plus} New habit</button>${V.when !== 'future' && live.length ? `<button class="btn" data-act="settle" data-fk="settle-day">${ICON.check} Settle up ${V.when === 'today' ? 'today' : 'this day'}</button>` : ''}</div>` + (vis.length ? live.map(h => cardHTML(h, now)).join('') + pzHTML : `<div class="empty"><p class="eyebrow">Nothing here yet</p><h2>No habits had started on this day</h2><p>Habits show up from their start date onward. To record time from before then, open a habit and set an earlier start date.</p></div>`) : emptyHTML()}
+        ${archHTML}
+        ${hs.length ? `<div class="panel hist-panel" id="hist-panel">${historyPanelHTML(now)}</div>` : ''}
       </section>
       <aside class="aside">
         <div class="panel" id="timer-panel">${timerHTML(now)}</div>
@@ -1601,7 +2030,9 @@ function renderPlanner() {
       </aside>
     </div></div>`;
   updateDateNav(now); applyNudgeChrome();
+  const hw = $('#hist-panel .hm-wide'); if (hw) hw.scrollLeft = hw.scrollWidth;
   focusKey(fk);
+  checkStreakGrow(now);
 }
 function dayStatsHTML(now) {
   const V = viewInfo(now);
@@ -1646,7 +2077,7 @@ function cardHTML(h, now) {
   else {
     const sameP = dkey(st.pp.b.s) === dkey(ppc(h, now).b.s);
     const label = h.period === 'weekly' ? (sameP ? 'This week' : 'Week of ' + fmtShort(st.pp.b.s)) : h.period === 'monthly' ? MONTH_FULL[vd.getMonth()] : String(vd.getFullYear());
-    note = `${label}${V.when === 'past' ? ' by that day' : ''}: <b>${fmtExact(st.periodDone)}</b> of ${fmtMin(st.pp.target)}${st.pp.prorated ? ` <span class="muted">(prorated from ${fmtShort(fromKey(startKey(h)))})</span>` : ''}`;
+    note = `${label}${V.when === 'past' ? ' by that day' : ''}: <b>${fmtExact(st.periodDone)}</b> of ${fmtMin(st.pp.target)}${st.pp.prorated ? ` <span class="muted">(prorated from ${fmtShort(fromKey(startKey(h)))})</span>` : ''}${st.pp.pausedDays ? ` <span class="muted">(${st.pp.pausedDays} paused day${st.pp.pausedDays > 1 ? 's' : ''} left out)</span>` : ''}`;
   }
   if (st.credit >= 1) note += ` · <span class="ahead">${fmtMin(st.credit)} ${isToday ? 'of today ' : ''}covered by extra time</span>`;
   const pausedHere = isToday && S.plan.paused && S.plan.paused.habitId === h.id && !S.plan.paused.forDay;
@@ -1658,7 +2089,7 @@ function cardHTML(h, now) {
   if (Math.abs(ms) >= 1 / 60) note += ms > 0 ? ` · includes ${fmtExact(ms)} added by hand` : ` · adjusted −${fmtExact(-ms)}`;
   return `<article class="habit ${running ? 'running' : ''}" style="--hc:${esc(h.color)}" data-card="${h.id}">
     <div class="h-top"><span class="h-dot"></span>
-      <div class="h-title"><h3 class="h-name">${esc(h.name)}</h3><div class="h-meta">${PLABEL[h.period]} · ${fmtMin(h.target)} per ${PNOUN[h.period]}${(() => { const n = isToday ? streakOf(h, now) : 0; return n >= 2 ? ` · <span class="streak" title="Days in a row you met the goal">🔥 ${n} days in a row</span>` : ''; })()}</div></div>
+      <div class="h-title"><h3 class="h-name">${esc(h.name)}</h3><div class="h-meta">${PLABEL[h.period]} · ${fmtMin(h.target)} per ${PNOUN[h.period]}${(() => { const n = isToday ? streakOf(h, now) : 0; return n >= 2 ? ` · <span class="streak" title="Days in a row you met the goal">${flameSVG('xs')} ${n} days in a row</span>` : ''; })()}</div></div>
       <span class="pill ${stt.cls}">${stt.txt}</span>
       <button class="icon-btn" data-act="edit" data-id="${h.id}" data-fk="edit-${h.id}" aria-label="Edit ${esc(h.name)}">${ICON.edit}</button>
     </div>
@@ -1694,7 +2125,7 @@ function timerHTML(now) {
   }
   if (!h) {
     let next = null; const nm = now.getHours() * 60 + now.getMinutes();
-    S.plan.habits.forEach(x => { if (x.period !== 'daily') return; x.slots.forEach(s => { const m = tmin(s.start); if (tmin(s.end) > nm && (!next || m < next.m)) next = {m, h: x, s}; }); });
+    const tk0 = dkey(now); liveHabits().forEach(x => { if (x.period !== 'daily' || !activeOn(x, tk0) || pausedOn(x, tk0)) return; x.slots.forEach(s => { const m = tmin(s.start); if (tmin(s.end) > nm && (!next || m < next.m)) next = {m, h: x, s}; }); });
     return `<div class="idle"><svg class="orb" viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="22" cy="22" rx="19" ry="8" fill="none" stroke="var(--line)" stroke-width="2" transform="rotate(-24 22 22)"/><circle cx="22" cy="22" r="8" fill="var(--surface-2)" stroke="var(--line)" stroke-width="2"/></svg>
       <h3>No timer running</h3><p class="muted">Press Start on a habit, or tap one of its time slots. The timer keeps going if you switch tabs.</p>
       ${next ? `<p class="hint">Next slot: <b>${esc(next.h.name)}</b> at <span class="mono">${esc(next.s.start)}</span></p>` : ''}</div>`;
@@ -1740,7 +2171,7 @@ function weekChartHTML(now) {
     <button class="btn sm ${dowIdx(now) >= 5 || dowIdx(now) === 0 ? 'primary' : ''}" style="justify-self:start" data-act="review" data-fk="review">${dowIdx(now) === 0 ? 'Review last week' : dowIdx(now) >= 5 ? 'Review your week' : 'Week review'}</button>`;
 }
 function bankHTML(now) {
-  const items = S.plan.habits.map(h => {
+  const items = liveHabits().map(h => {
     const srcs = bankSources(h, now), total = srcs.reduce((s, x) => s + x.min, 0);
     return {h, srcs, total};
   }).filter(x => x.total >= 1);
@@ -1912,7 +2343,7 @@ function updateActive(h) {
   const st = stats(h, now);
   if (nudge().on && (now.getSeconds() % 5 === 0)) { const nb = $('#nudge-board'); if (nb && !nb.contains(document.activeElement)) nb.innerHTML = nudgeHTML(now); }
   if (st.today >= st.goal || now.getSeconds() % 15 === 0) { const bp = $('#bank-panel'); if (bp) bp.innerHTML = bankHTML(now); }
-  if (now.getSeconds() % 15 === 0) { const wc = $('#week-panel'); if (wc) wc.innerHTML = weekChartHTML(now); }
+  if (now.getSeconds() % 15 === 0) { const wc = $('#week-panel'); if (wc) wc.innerHTML = weekChartHTML(now); const hp = $('#hist-panel'); if (hp) hp.innerHTML = historyPanelHTML(now); }
   focusKey(fk);
 }
 
@@ -1929,7 +2360,7 @@ function openEditor(hid) {
   ED = {h, isNew: !hid, ref: new Date(), confirmDel: false, targetTouched: !!hid, err: ''};
   renderEditor(); setTimeout(() => { const n = $('#ed-name'); if (n) n.focus(); }, 30);
 }
-function closeModal() { $('#modal-root').innerHTML = ''; FB = null; RV = null; ED = null; BK = null; SU = null; AJ = null; document.body.style.overflow = ''; }
+function closeModal() { $('#modal-root').innerHTML = ''; HV = null; AR = null; FB = null; RV = null; ED = null; BK = null; SU = null; AJ = null; document.body.style.overflow = ''; }
 function renderEditor() {
   const h = ED.h, back = $('.modal-back'), sc = back ? back.scrollTop : 0;
   const daily = h.period === 'daily';
@@ -1973,6 +2404,7 @@ function renderEditor() {
         <div class="snd-row"><label class="lbl" for="ed-sound">Sound</label><select id="ed-sound">${SOUNDS.map(s => `<option value="${s.id}" ${h.celebrate.sound === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}</select>
           <button type="button" class="btn sm" data-act="preview-cele">Preview</button></div>
       </section>
+      ${ED.isNew ? '' : breakBoxHTML(h)}
       ${ED.err ? `<p class="err" role="alert">${esc(ED.err)}</p>` : ''}
     </div>
     <div class="m-foot">
@@ -1982,6 +2414,15 @@ function renderEditor() {
   </div></div>`;
   document.body.style.overflow = 'hidden';
   const nb = $('.modal-back'); if (nb) nb.scrollTop = sc;
+}
+function breakBoxHTML(h) {
+  const tk = dkey(new Date()), p = pauseAt(h, tk), tmr = dkey(addDays(sod(new Date()), 1));
+  return `<section class="plan-box break-box">
+    <div class="plan-head"><div><h3>Take a break</h3><p class="hint">Pause when life gets busy: paused days have no goal, so your streak stays safe. Archive a habit you’re done with: it leaves your planner, but its history stays.</p></div></div>
+    ${p ? `<div class="pa-row"><span class="pill">${ICON.pause} ${esc(pauseText(h, tk))}</span><button type="button" class="btn sm primary" data-act="ed-unpause">${ICON.play} Resume now</button></div>`
+      : `<div class="pa-row"><label class="lbl" for="pa-len">Pause for</label><select id="pa-len"><option value="0">Until I resume it</option><option value="3">3 days</option><option value="7" selected>1 week</option><option value="14">2 weeks</option><option value="30">1 month</option><option value="date">Until a date…</option></select><input type="date" id="pa-date" min="${tmr}" value="${dkey(addDays(sod(new Date()), 7))}" hidden aria-label="Back on"><button type="button" class="btn sm" data-act="ed-pause">${ICON.pause} Pause from today</button></div>`}
+    <div class="pa-row"><button type="button" class="btn sm" data-act="ed-archive">Archive habit</button><span class="hint">Bring it back any time from “Archived habits” under your list.</span></div>
+  </section>`;
 }
 function allocHTML() {
   const h = ED.h, tk = dkey(new Date());
@@ -2042,7 +2483,7 @@ function refreshAlloc() {
 }
 function rerenderAlloc() { const a = $('#alloc'); if (a) a.innerHTML = allocHTML(); const sm = $('#alloc-sum'); if (sm) sm.innerHTML = allocSummary(); }
 function autoSlots(h) { const st = h.slots[0] ? tmin(h.slots[0].start) : 540; h.slots = [{start: tstr(st), end: tstr(Math.min(1439, st + Math.max(5, h.target)))}]; }
-function saveHabit() {
+function saveHabit(msg) {
   const h = ED.h; h.name = (h.name || '').trim();
   if (!h.name) { ED.err = 'Give the habit a name.'; renderEditor(); $('#ed-name').focus(); return; }
   if (!(h.target > 0)) { ED.err = 'Set a total time above zero.'; renderEditor(); $('#ed-th').focus(); return; }
@@ -2057,8 +2498,9 @@ function saveHabit() {
   if (i >= 0) { h.bank = S.plan.habits[i].bank || h.bank; S.plan.habits[i] = h; } else S.plan.habits.push(h);
   const wasNew = ED.isNew; closeModal();
   if (S.plan.active && S.plan.active.habitId === h.id) armGoal();
-  Store.savePlan(); renderPlanner(); toast(wasNew ? 'Added ' + h.name + '.' : 'Saved ' + h.name + '.');
-  focusKey('edit-' + h.id);
+  if (h.archived || pausedOn(h, dkey(new Date()))) stopIfRunning(h.id);
+  Store.savePlan(); renderPlanner(); toast(typeof msg === 'string' ? msg : wasNew ? 'Added ' + h.name + '.' : 'Saved ' + h.name + '.');
+  focusKey('edit-' + h.id) || focusKey('new');
 }
 function deleteHabit() {
   const id = ED.h.id, name = ED.h.name;
@@ -2189,17 +2631,30 @@ function acctChipInner(p) {
   const guest = !p || p.mode !== 'account', nm = guest ? 'Guest' : p.name || 'You';
   return `<span class="av${guest ? ' guest' : ''}" aria-hidden="true">${guest ? '★' : esc(nm.trim().charAt(0).toUpperCase())}</span><span class="nm">${esc(nm)}</span>`;
 }
+/* v0.13: the account chip opens a small menu, with a clear way back to the welcome screen */
+function acctMenu(open) {
+  const m = $('#acct-menu'), c = $('#acct-chip'); if (!m || !c) return;
+  if (!open) { m.hidden = true; c.setAttribute('aria-expanded', 'false'); return; }
+  const p = acctProfile(), acc = p && p.mode === 'account';
+  m.innerHTML = `<div class="am-who">${acctChipInner(p)}<small>${acc ? esc(p.email || '') : 'Saved in this browser'}</small></div>
+    <button type="button" role="menuitem" data-act="acct-welcome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg>Back to welcome screen</button>
+    ${acc ? '' : '<button type="button" role="menuitem" data-act="acct-login">Log in or create an account</button>'}
+    <button type="button" role="menuitem" data-act="account">Account settings</button>
+    ${acc ? '<button type="button" role="menuitem" data-act="acct-out" class="am-out">Log out</button>' : ''}`;
+  m.hidden = false; c.setAttribute('aria-expanded', 'true');
+  const f = m.querySelector('[role=menuitem]'); if (f) f.focus();
+}
 function renderAcct() {
   const c = $('#acct-chip'), p = acctProfile(); if (!c) return;
   c.hidden = !p; if (!p) return;
   c.innerHTML = acctChipInner(p);
   const label = p.mode === 'account' ? 'Account: ' + (p.name || p.email) : 'Using Orbit as a guest';
-  c.title = label; c.setAttribute('aria-label', label + '. Open account settings');
+  c.title = label; c.setAttribute('aria-label', label + '. Account menu');
 }
 function acctBoxHTML() {
   const p = acctProfile(), acc = p && p.mode === 'account';
   return `<div class="acct-box"><span class="acct-chip">${acctChipInner(p)}</span>
-    <div class="head-actions">${acc ? '' : '<button type="button" class="btn sm" data-act="acct-login">Log in</button>'}<button type="button" class="btn sm ghost" data-act="acct-out">${acc ? 'Log out' : 'Show welcome screen'}</button></div></div>
+    <div class="head-actions">${acc ? '' : '<button type="button" class="btn sm" data-act="acct-login">Log in</button>'}<button type="button" class="btn sm" data-act="acct-welcome">Back to welcome screen</button>${acc ? '<button type="button" class="btn sm ghost" data-act="acct-out">Log out</button>' : ''}</div></div>
     <p class="hint">${acc ? `Logged in as ${esc(p.email || p.name)} (preview). Accounts aren’t connected to a server yet, so your habits are still saved in this browser only.` : 'You’re using Orbit as a guest. Your habits are saved in this browser, on this device.'} Logging out doesn’t delete any habits.</p>`;
 }
 if (WC) WC.onEnter((p, msg) => { renderAcct(); if (msg) toast(msg); });
@@ -2438,6 +2893,7 @@ function goSlide(i) {
 /* ---------- about: developer log (shared, editors post) ---------- */
 /* Developer log for the GitHub version: add a new entry at the top of this list, then commit. */
 const DEVLOG = [
+  {"id": "v0-13-streak-flame", "kind": "Feature", "version": "v0.13", "createdAt": "2026-12-14T10:00:00.000Z", "title": "Streak flame, pause & archive, and History", "body": "Three things to keep you going.\n• Streak flame: a flame at the top of the planner shows how many days in a row you've reached at least one habit's goal. It lights up once today counts, and a small celebration pops up each time your streak grows, with bigger ones at 3, 7, 30 and 100 days. Rest days don't break it.\n• Pause and archive: open a habit and choose Take a break. A paused habit has no goal on paused days, so your streaks stay safe, and it comes back by itself on the date you pick (or when you press Resume). Archive a habit you're done with: it leaves your planner, but its history stays. Find it again under Archived habits.\n• History: a heatmap of your past months under your habits. Brighter squares mean more goals reached, and gold means every goal that day. Open history for a full year, a month view with the time for each day, your best streak, and a view for each habit. Tap a day to open it.\n• Back to the welcome screen: tap your name (or Guest) at the top to open a small menu with Back to welcome screen. From there, Back to my planner brings you straight back."},
   {"id": "v0-12-welcome", "kind": "Feature", "version": "v0.12", "createdAt": "2026-12-14T08:00:00.000Z", "title": "A starry welcome screen", "body": "Orbit now opens with a welcome screen under a night sky full of twinkling stars, with the odd shooting star.\n• Log in or create an account, with email or Google. This is a preview for now: accounts aren't connected to a server yet, your password is never saved or sent, and your habits stay in this browser. Real sign-in and sync across devices are planned for a later version.\n• Continue as guest: no account needed, go straight to your planner.\n• \"Skip this screen next time\" is on by default, so you only see it once. Untick it to see the welcome screen again on your next visit.\n• Your name (or Guest) now shows in the top bar. Tap it, or open Settings → Account, to log in, log out or bring the welcome screen back. Logging out never deletes your habits.\n• If you log in with a nickname, the Feedback board fills it in for you."},
   {"id": "v0-11-feedback", "kind": "Feature", "version": "v0.11", "createdAt": "2026-12-14T06:00:00.000Z", "title": "Feedback board", "body": "A new Feedback button sits in the top-right corner, next to Settings. It opens a board where everyone who uses Orbit can share ideas and report problems, and read each other's notes.\n• Leave a note: pick Idea, Something's not working or Other, and write as much as you like.\n• Your name or nickname is optional. If you add one, choose who sees it: everyone, only the developer (other users see Anonymous), or nobody.\n• Notes you posted are marked You.\n• Only your note is shared. Your habits and times stay on your device.\n• Half-written notes are kept, so closing the window doesn't lose them."},
   {"id": "v0-10-start-easier", "kind": "Feature", "version": "v0.10", "createdAt": "2026-11-09T01:00:00.000Z", "title": "Reminders, Just 5 min, Inbox and Week review", "body": "Four ways to make starting easier.\n• Reminders: Settings → Reminders sends a notification when a daily time slot starts (or 5 or 10 minutes before), while Orbit is open. \"Add slots to my calendar\" puts them in your phone's calendar with alerts, so they work even when Orbit is closed.\n• Just 5 min: a button next to Start. The timer runs with a small goal of five minutes, then asks if you want to keep going.\n• Inbox: a quick notepad in the right column for thoughts and to-dos that don't belong to a habit yet. Tick them off, then clear them.\n• Streaks and Week review: habit cards show how many days in a row you've met the goal. Week review (under This week) sums up your week, compares it with the week before, and gives you space to note what went well and what to try next."},
@@ -2513,6 +2969,7 @@ async function submitDevlog() {
 /* ---------- events ---------- */
 document.addEventListener('click', e => {
   const pop = $('#calpop'); if (pop && !pop.hidden && !e.target.closest('#datenav')) openCal(false);
+  const am = $('#acct-menu'); if (am && !am.hidden && !e.target.closest('.acct-wrap')) acctMenu(false);
   const el = e.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act, id = el.dataset.id, v = el.dataset.v;
   if (act === 'close-back' && e.target !== el) return;
@@ -2522,9 +2979,11 @@ document.addEventListener('click', e => {
     case 'jump-log': $('#devlog').scrollIntoView({behavior: 'smooth'}); break;
     case 'settings': openSettings(); break;
     case 'feedback': openFeedback(); break;
-    case 'account': openSettings(); break;
-    case 'acct-login': closeModal(); if (WC) WC.open('login'); break;
-    case 'acct-out': closeModal(); if (WC) { WC.signOut(); renderAcct(); } break;
+    case 'account': acctMenu(false); openSettings(); break;
+    case 'acct-menu': acctMenu($('#acct-menu').hidden); break;
+    case 'acct-welcome': acctMenu(false); closeModal(); if (WC) WC.open('choose'); break;
+    case 'acct-login': acctMenu(false); closeModal(); if (WC) WC.open('login'); break;
+    case 'acct-out': acctMenu(false); closeModal(); if (WC) { WC.signOut(); renderAcct(); } break;
     case 'fb-open': if (FB) { FB.open = true; renderFeedback(); const m = $('#fb-msg'); if (m) m.focus(); } break;
     case 'fb-cancel': if (FB) { FB.open = false; FB.sendErr = ''; renderFeedback(); } break;
     case 'fb-kind': if (FB) { FB.kind = v; fbSave({draftKind: v}); renderFeedback(); } break;
@@ -2614,6 +3073,28 @@ document.addEventListener('click', e => {
       break;
     }
     case 'save-habit': saveHabit(); break;
+    case 'history': openHistory(null); break;
+    case 'hist-open-habit': openHistory(id); break;
+    case 'hist-habit': if (HV) { HV.hid = id || null; renderHistory(); focusKey(''); } break;
+    case 'hist-month': if (HV) { const n = new Date(HV.m.getFullYear(), HV.m.getMonth() + +v, 1); if (n <= sod(new Date())) { HV.m = n; renderHistory(); } } break;
+    case 'hist-day': closeModal(); setView(el.dataset.k); window.scrollTo({top: 0, behavior: 'smooth'}); break;
+    case 'sc-close': closeStreakCele(); break;
+    case 'ed-pause': if (ED) {
+      const sel = $('#pa-len').value, tk = dkey(new Date());
+      const until = sel === 'date' ? $('#pa-date').value : +sel ? dkey(addDays(sod(new Date()), +sel)) : null;
+      if (sel === 'date' && !(until > tk)) { ED.err = 'Pick a day after today to come back.'; renderEditor(); break; }
+      pauseHabit(ED.h, until); saveHabit('Paused ' + (ED.h.name || '').trim() + (until ? ' until ' + fmtShort(fromKey(until)) : '') + '. Your streak is safe.');
+    } break;
+    case 'ed-unpause': if (ED) { resumeHabit(ED.h); saveHabit('Welcome back! ' + (ED.h.name || '').trim() + ' is active again.'); } break;
+    case 'ed-archive': if (ED) { ED.h.archived = dkey(new Date()); saveHabit('Archived ' + (ED.h.name || '').trim() + '. Its history is kept.'); } break;
+    case 'unpause': { const h = habit(id); if (!h) break; resumeHabit(h); Store.savePlan(); renderPlanner(); focusKey('start-' + id); toast('Welcome back! ' + h.name + ' is active again.'); break; }
+    case 'archived': openArchived(); break;
+    case 'ar-restore': { const h = habit(id); if (!h) break; const tk = dkey(new Date());
+      if (h.archived < tk) { h.pauses = h.pauses || []; h.pauses.push({from: h.archived, to: tk}); }  // the archived days count as paused, so they don't show as missed
+      h.archived = null; Store.savePlan(); renderPlanner(); if (S.plan.habits.some(x => x.archived)) { renderArchived(); focusKey('archived'); } else { closeModal(); focusKey('edit-' + id); } toast('Restored ' + h.name + '.'); break; }
+    case 'ar-del': if (AR) { AR.confirm = id; renderArchived(); focusKey('ar-yes-' + id); } break;
+    case 'ar-del-no': if (AR) { const c = AR.confirm; AR.confirm = null; renderArchived(); focusKey('ar-d-' + c); } break;
+    case 'ar-del-yes': { const h = habit(id); if (!h) break; S.plan.habits = S.plan.habits.filter(x => x.id !== id); Store.savePlan(); renderPlanner(); AR.confirm = null; renderArchived(); toast('Deleted ' + h.name + '.'); break; }
     case 'del-habit': ED.confirmDel = true; renderEditor(); break;
     case 'del-cancel': ED.confirmDel = false; renderEditor(); break;
     case 'del-confirm': deleteHabit(); break;
@@ -2628,8 +3109,9 @@ document.addEventListener('click', e => {
   }
 });
 $('#celebrate').addEventListener('click', closeCele);
+$('#streak-cele').addEventListener('click', e => { if (e.target.id === 'streak-cele') closeStreakCele(); });
 document.addEventListener('submit', e => { if (e.target.id === 'dl-form') { e.preventDefault(); submitDevlog(); } else if (e.target.id === 'inbox-form') { e.preventDefault(); addInbox(); } });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#celebrate').hidden) closeCele(); else if (!$('#calpop').hidden) { openCal(false); $('#cal-btn').focus(); } else if ($('.modal-back')) closeModal(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#acct-menu').hidden) { acctMenu(false); $('#acct-chip').focus(); } else if (!$('#streak-cele').hidden) closeStreakCele(); else if (!$('#celebrate').hidden) closeCele(); else if (!$('#calpop').hidden) { openCal(false); $('#cal-btn').focus(); } else if ($('.modal-back')) closeModal(); } });
 document.addEventListener('input', e => {
   if (e.target.dataset && e.target.dataset.fb && FB) { fbInput(e.target); return; }
   const t = e.target;
@@ -2677,6 +3159,7 @@ document.addEventListener('change', e => {
   if (t.id === 'set-remind') { setReminders(t.checked); return; }
   if (t.id === 'set-lead') { S.plan.settings.remind.lead = +t.value; Store.savePlan(); return; }
   if (t.dataset.inbox) { const x = S.plan.inbox.find(y => y.id === t.dataset.inbox); if (x) { x.done = t.checked; Store.savePlan(); renderInbox(); } return; }
+  if (t.id === 'pa-len') { $('#pa-date').hidden = t.value !== 'date'; return; }
   if (!ED) return; const h = ED.h;
   if (t.name === 'ongoal') h.onGoal = t.value;
   else if (t.id === 'ed-carry') h.carryExtra = t.checked;
